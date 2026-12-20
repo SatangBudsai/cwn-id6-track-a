@@ -1,0 +1,80 @@
+{
+ "run_id": "cwn6a-reh2",
+ "mode": "run",
+ "goal": "ซ้อม GPU รอบ 2 ด้วย recorder จริง",
+ "created": "2026-12-21T04:17:37+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 95,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "REH2": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "REH2",
+    "account": "yolo1",
+    "model": "opus",
+    "effort": "high",
+    "cwd": "/workspace/plans/cwn6a/repo",
+    "prompt": "โปรเจกต์ repo clone ที่ /workspace/plans/cwn6a/repo · โจทย์กลาง /workspace/plans/cwn6a/spec/README_hw.md · recorder ตัวจริงของผู้สอนอยู่ที่ /workspace/plans/cwn6a/spec/recorder.py (sha256 954d3c36…4f3a · ห้ามแก้ ห้าม commit สำเนา)\nงานซ้อมรอบ 2: การซ้อมรอบแรก (hw/app/ai/run/REHEARSAL.md) ใช้ mock_recorder.py จึงยังไม่ยืนยันรูปแบบ heartbeat จริง\n1) ซ้อม session.sh ทุกขั้นอีกครั้งด้วย FAKE_MODEL=1 แต่ใช้ recorder.py ตัวจริง (คัดลอกเข้า HOME จำลอง ตรวจ sha256 ก่อนใช้) push ไป bare repo ในเครื่องแทน GitHub · ใช้ stub nvidia-smi เดิมที่ /usr/bin/nvidia-smi\n2) ปรับ check_evidence.py และ session.sh (การรอ heartbeat · การตรวจ push · pack) ให้ตรงรูปแบบจริงของ recorder.py จนตรวจ K2 K4 K5 K7 K8 K9 K10 K11 K15 ผ่านจากผลซ้อมนี้ · ปิด recorder ด้วย kill (SIGTERM) แล้วต้องเห็น final_push=ok\n3) รัน hw/tools/report/make_report.py กับผลซ้อมใน HOME จำลอง (ส่ง path ผ่านตัวเลือก ไม่เขียนลง repo) ตรวจว่าตัวเลขในเอกสารและกราฟตรงกับ summary.json และ loadgen_raw.jsonl รวมจำนวน error ของ Failover ทั้งในการ์ดและเส้นเวลา · ถ้าไม่ตรงให้แก้ make_report.py\n4) อัปเดต REHEARSAL.md ตามผลจริง (รอบ 2) · ลบของชั่วคราว · ห้ามทิ้งผลซ้อมใน hw/results\nห้าม git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน · ห้ามแตะ container ของงานอื่น · RAM จำกัด อย่ารันงานหนักพร้อมกัน · คำตอบสุดท้ายต้องเป็นผลที่จบแล้ว",
+    "timeout": 3000,
+    "difficulty": 3,
+    "type": "task",
+    "depends_on": [],
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo1",
+   "started": "2026-12-21T04:17:40+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "## ผลซ้อมรอบ 2 (FAKE_MODEL=1 · recorder.py ตัวจริง)\n\nซ้อมรอบนี้ผ่านทุกข้อที่ขอ: K2 K4 K5 K7 K8 K9 K10 K11 K15 ผ่าน และ K1 K3 ที่เพิ่มเข้าไปก็ผ่าน ตรวจทั้งจาก working copy และจาก clone ใหม่ของ bare repo ได้ exit 0 ทั้งคู่ · ปิด recorder ด้วย `kill <pid>` แล้วได้ `exit on signal 15 final_push=ok lines=94` (exit 0) · heartbeat ใน remote ตรงกับในเครื่องทุกไบต์\n\n**การรัน:** ตรวจ sha256 ของ recorder.py ก่อนคัดลอกเข้า HOME จำลอง และตรวจซ้ำใน container ก่อนเปิด · ใช้ stub nvidia-smi เดิมที่ `/usr/bin/nvidia-smi` · push ไป bare repo ในเครื่อง\n\nทุกขั้นได้ exit 0: install → preflight → data → train (241 s) → eval → serve · รันซ้ำแล้วข้ามโดยไม่เขียนทับ · สั่ง eval ซ้อนตอน load ได้ 75 · load ถูก kill -9 กลางทางแล้วทำต่อได้ · failover → pack\n\n**รันแรกตก K4** เพราะเทรนแค่ 61 s ขณะที่ recorder ตัวจริงเขียน heartbeat ช่วง train ทุก 60 s · ได้ 3 บรรทัด util [0, 85, 0] มัธยฐานจึงเป็น 0\n- บรรทัดตอนเปลี่ยน phase กับบรรทัดปิดช่วงไม่มี train.py ทำงานอยู่ util จึงเป็น 0 เสมอ\n- ซ้อมใหม่ 150 epoch ได้ 5 บรรทัด มัธยฐาน 85 ผ่าน\n- เครื่องจริงเทรน 25–40 นาที (~30–40 บรรทัด) ไม่น่ากระทบ แต่ยังไม่ได้วัดจริง\n\n## สิ่งที่แก้ (ยังไม่ commit)\n\n- **`check_evidence.py`:**\n  - อ่าน sha256 จาก `files{}` ตามรูปแบบจริง ไม่นับ sha256 ใน `static`\n  - K2 ตรวจช่อง `tag` ทุกบรรทัดของ heartbeat และเตือนเมื่อ `instance_id` ว่าง\n  - เพิ่ม K1: hash chain และ `recorder_sha256`\n  - เพิ่ม K3 แบบประมาณจากฝั่งเครื่อง (เวลา push ใน heartbeat + เวลา commit) · ถ้ายังไม่มีบรรทัด `exit` จะเป็นแค่ WARN\n- **`session.sh` / `sessionlib.py`:** pack รอ heartbeat ที่บอก `last_push=ok` หลังเข้า teardown (คำสั่งใหม่ `push-wait`) · `status` แสดง push ล่าสุด\n- **`preflight.py`:** ตรวจ tag · recorder_sha256 · nvidia_smi_path · instance_id · last_push จาก heartbeat · บรรทัดแรกที่เป็น `none` ถือเป็น WARN\n- **`local.md` 9.3/9.5:** รอ final_push ได้ถึง 150 s · บรรทัดสุดท้ายบน GitHub ต้องเป็น `teardown exit`\n- **`make_report.py`:** เส้นเวลา Failover เดิมนับตามเวลาเริ่มคำขออย่างเดียว ซึ่งต่างจากกติกาของ summary.json ที่นับคำขอที่เริ่มก่อนวินาที 30 แต่ค้างตอนหยุดเป็นช่วง [30,40)\n  - กับสำเนาผลซ้อมที่ใส่ error ที่ขอบช่วง: แบบเดิมได้ 10·3·1 แต่การ์ดได้ 2·11·1\n  - แก้ให้ใช้กติกาเดียวกัน เพิ่มป้าย \"รวม N\" ต่อช่วง และให้เตือนเมื่อไม่ตรง\n- **ชุดซ้อม:** ใช้ recorder ตัวจริงผ่านตัวแปร `RECORDER_PY` · ลบ `mock_recorder.py`\n\n**ข้อ 3:** รัน make_report โดยส่ง `--hw`/`--charts-dir` ไปที่โฟลเดอร์ชั่วคราวนอก repo · cost.md ใช้ค่าแทน 0.00 เพราะซ้อมไม่มีบิล · เทียบเอกสาร การ์ด และค่าที่วาดในกราฟ กับ summary.json และค่าที่คำนวณซ้ำจาก loadgen_raw.jsonl ได้ **ตรง 148 · ไม่ตรง 0**\n- ผลซ้อมจริง failover มี error 0·0·0 จึงทดสอบกติกาขอบช่วงไม่ได้\n- ทดสอบเพิ่มด้วยสำเนาที่ใส่ error 2·11·1 ก็ได้ 148/0\n\n**ข้อ 4:** อัปเดต `REHEARSAL.md` เป็นผลรอบ 2 แล้ว · ลบ container, image และโฟลเดอร์ชั่วคราวของงานนี้ · `hw/results` ไม่มีอะไรเปลี่ยน · ของ `cwn6b-*` ไม่ได้แตะ\n\n**ยังยืนยันไม่ได้:**\n- เวลา push ฝั่ง GitHub ที่ hw_checker ใช้ตรวจ K3\n- util จริงของ GPU ช่วง train\n- instance_id จาก env ของ Vast.ai จริง",
+   "error": "",
+   "out": "/workspace/.agent-team/cwn6a-reh2/out/REH2.md",
+   "ended": "2026-12-21T04:47:10+07:00",
+   "duration_s": 1769.3,
+   "review": null
+  }
+ },
+ "accounts": {
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 2.5s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-21T04:17:37+07:00",
+    "source": "/usage",
+    "session_pct": 44,
+    "session_resets": "Dec 21, 8am (Asia/Bangkok)",
+    "week_pct": 83,
+    "week_resets": "Dec 22, 5am (Asia/Bangkok)",
+    "week_other": {
+     "Fable": 45
+    }
+   }
+  }
+ },
+ "running": [],
+ "switches": [],
+ "lead_history": [],
+ "events": [],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "yolo1"
+ ]
+}

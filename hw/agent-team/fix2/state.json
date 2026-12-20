@@ -1,0 +1,187 @@
+{
+ "run_id": "cwn6a-fix2",
+ "mode": "run",
+ "goal": "แก้บั๊ก สคริปต์ GPU และรายงาน CoolerCheck",
+ "created": "2026-12-21T03:01:14+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 95,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "FIX2": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "FIX2",
+    "account": "yolo1",
+    "difficulty": 3,
+    "model": "opus",
+    "effort": "high",
+    "timeout": 2700,
+    "depends_on": [],
+    "cwd": "/workspace/plans/cwn6a/repo",
+    "prompt": "โปรเจกต์ CoolerCheck (hw-6a-6ne9uh) · repo clone ที่ /workspace/plans/cwn6a/repo (ต้นฉบับโค้ดตอนนี้คือ /workspace/plans/cwn6a/repo/hw/app) · โจทย์กลาง /workspace/plans/cwn6a/spec/README_hw.md · โจทย์ข้อนี้ /workspace/plans/cwn6a/spec/PROBLEM.md · สเปก /workspace/plans/cwn6a/spec/DESIGN.md\nกติกาการทำงาน: ห้าม git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน · ห้ามแตะ container ของงานอื่น · ห้ามแก้ recorder.py · ห้ามเปลี่ยนกติกาธุรกิจ · ห้ามเปิดหรือแก้ hw/docs/BUGS-SECRET.md และส่วน BUG_MODE · เครื่องมี RAM จำกัด อย่ารันงานหนักพร้อมกัน · รายงานเฉพาะผลที่รันจริง · คำตอบสุดท้ายต้องเป็นผลที่จบแล้ว\nงานอื่นรันพร้อมกันใน repo เดียวกัน แก้เฉพาะไฟล์ที่งานนี้ระบุ\nงานแก้บั๊ก (ไฟล์ใน hw/app/nginx hw/app/docker-compose.yml hw/app/ai/train hw/app/ai/serve hw/app/ai/eval และ hw/app/TEST.md):\n1) NGINX โหมดจำลองต้องตอบ 401 เมื่อ Authorization ไม่มีหรือ key ไม่ตรงกับค่าจริงตาม DESIGN (ตอนนี้รับ key อะไรก็ได้) โดย key มาจาก AI_API_KEY มีค่าเริ่มต้นของโหมดจำลอง ต้องยังเปิดเว็บได้ด้วย cp .env.example .env && docker compose up -d --build อย่างเดียว ห้ามใส่ key จริงในไฟล์ที่ commit · ทดสอบ 3 กรณี ไม่มี/ผิด/ถูก\n2) train.py และ eval_val.py เก็บ best.pt กับ baseline.pt ไว้ที่ ~/cc-work/release ซึ่ง recorder ไม่ได้เฝ้า ทำให้ K5 ไม่ผ่าน ให้ไฟล์ release จริงอยู่ที่ <hw>/results/train/weights/ (เขียนแบบไฟล์ชั่วคราวแล้ว rename) และแก้ทุกจุดที่อ้างที่เก่า (check_outputs · eval_hidden · cluster.sh · README) แล้วรัน train.py --smoke ให้ check_outputs ผ่านครบ\n3) ทดสอบใน git clone ชั่วคราวตามโครง hw/app จริง (COMPOSE_PROJECT_NAME=cwn6a-fix2 พอร์ตไม่ชน) รัน test/smoke.mjs V1-V17 ครบ แล้ว down -v และลบของชั่วคราว · บันทึกใน TEST.md",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo1",
+   "started": "2026-12-21T03:01:18+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "ทำครบทั้ง 3 ข้อแล้ว และทุกอย่างผ่านเมื่อรันจริง: smoke V1–V17 ได้ 17/17, train.py --smoke ผ่าน check_outputs 80 ข้อ ไม่มี FAIL · ไม่ได้ commit/push ใน repo จริง\n\n**1) NGINX ตอบ 401 เมื่อ key ไม่ตรง**\n- เอา `map` เดิมที่รับ `Bearer` ตามด้วยอะไรก็ได้ออก แล้วให้ `nginx.conf` ใช้ `include /etc/nginx/api_key.conf;` แบบเดียวกับ DESIGN และ `ai/serve/nginx.conf`\n- เพิ่มไฟล์ใหม่ `nginx/templates/api_key.conf.template` ซึ่งมีแค่ชื่อตัวแปร `${AI_API_KEY}` ไม่มี key จริง ตอนเริ่ม container ตัว image nginx จะแทนค่าให้เอง\n- ใน `docker-compose.yml` ส่ง `AI_API_KEY` จาก `.env` ให้ทั้ง nginx และ web ใช้ค่าเดียวกัน ถ้าไม่ตั้งไว้จะใช้ `mock-key` ดังนั้น `cp .env.example .env && docker compose up -d --build` ยังเปิดเว็บได้ตามเดิม\n- ทดสอบผ่าน docker network:\n\n| กรณี | ผล |\n|---|---|\n| ไม่มี Authorization | 401 |\n| key ผิด | 401 |\n| key ถูก | 200 |\n| ตัวพิมพ์ต่าง / มีตัวอักษรต่อท้าย / ไม่มีคำ `Bearer` | 401 ทุกกรณี |\n| `/healthz` ไม่ใส่ key | 200 |\n\n- ลองเปลี่ยน key ใน `.env` เป็นค่าอื่นด้วย: `mock-key` เดิมได้ 401 และ key ใหม่ได้ 200 ส่วน V2 และ V15 ยังผ่าน (ใช้ key ใหม่ได้)\n\n**2) ย้ายไฟล์ release ไปที่ `results/train/weights/`**\n- `train.py` และ `eval_val.py` เขียน `best.pt` กับ `baseline.pt` ไว้ที่ `<hw>/results/train/weights/` เขียนลงไฟล์ชั่วคราวก่อนแล้ว rename และไม่สร้าง `~/cc-work/release` อีก\n- `check_outputs.py` ค่าเริ่มของ `--release` เปลี่ยนเป็น `<out>/weights` ตอนนี้ต้องมีไฟล์ทั้งสองจริง (เดิมถ้าไม่มีไฟล์ก็ข้ามไปเงียบ ๆ) และจะ FAIL ถ้าโฟลเดอร์ผิดหรือมีไฟล์ชั่วคราวค้าง ทดสอบแล้วว่าจับได้ทั้ง 3 กรณี\n- แก้ทุกจุดที่ชี้ที่อยู่เก่า: `eval_hidden.py` (docstring และค่าเริ่มของ `--up`), `cluster.sh` และ `server.py` (ค่าเริ่ม `MODEL_PATH`)\n- เรื่อง README: ไม่พบ README ไฟล์ไหนอ้างที่อยู่เก่า จึงแก้คำอธิบายวิธีใช้ใน docstring ของสคริปต์แทน\n- train.py --smoke บน CPU ใช้เวลา 20.9 วินาที ผ่าน 80 ข้อไม่มี FAIL · รันแบบไม่ใส่ `--out` ใน clone ก็ได้ไฟล์ที่ `hw/results/train/weights/` และ git ignore ไว้แล้ว\n\n**3) ทดสอบใน git clone ชั่วคราว**\n- clone repo แล้ววางไฟล์ที่แก้ทับ จากนั้น commit เฉพาะใน repo ชั่วคราวใน /tmp แล้ว clone ต่ออีกชั้น\n- เปิดด้วย `COMPOSE_PROJECT_NAME=cwn6a-fix2` และพอร์ตเว็บแบบสุ่ม ทั้ง 5 service ขึ้น healthy\n- smoke V1–V17 ผ่าน 17/17 รวม V16 ที่หยุด mock-ai-1 จริงระหว่างทดสอบ\n- เก็บกวาดแล้ว: `down -v`, ลบ image 3 ตัว, ตรวจว่าไม่เหลือ container, volume หรือ network ของ fix2, ลบโฟลเดอร์ใน /tmp และ `__pycache__`\n- บันทึกผลทั้งหมดไว้ใน `hw/app/TEST.md` หัวข้อ 7\n\n**ข้อจำกัด**\n- K5 จะยืนยันได้จริงก็ต่อเมื่อรันกับ recorder บนเครื่อง GPU ซึ่งไม่ได้ทำ เพราะห้ามเช่าเครื่อง\n- key ของโหมดจำลองต้องใช้เฉพาะ `A-Z a-z 0-9 . _ ~ + / = -` ถ้ามี `\"` หรือ `$` ปน nginx น่าจะเปิดไม่ขึ้น แต่กรณีนี้ยังไม่ได้ทดสอบ",
+   "error": "",
+   "out": "/workspace/.agent-team/cwn6a-fix2/out/FIX2.md",
+   "ended": "2026-12-21T03:08:35+07:00",
+   "duration_s": 436.9,
+   "review": null
+  },
+  "RETEST": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "RETEST",
+    "account": "yolo1",
+    "difficulty": 3,
+    "model": "sonnet",
+    "effort": "high",
+    "timeout": 2700,
+    "depends_on": [
+     "FIX2"
+    ],
+    "cwd": "/workspace/plans/cwn6a/repo",
+    "prompt": "โปรเจกต์ CoolerCheck (hw-6a-6ne9uh) · repo clone ที่ /workspace/plans/cwn6a/repo (ต้นฉบับโค้ดตอนนี้คือ /workspace/plans/cwn6a/repo/hw/app) · โจทย์กลาง /workspace/plans/cwn6a/spec/README_hw.md · โจทย์ข้อนี้ /workspace/plans/cwn6a/spec/PROBLEM.md · สเปก /workspace/plans/cwn6a/spec/DESIGN.md\nกติกาการทำงาน: ห้าม git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน · ห้ามแตะ container ของงานอื่น · ห้ามแก้ recorder.py · ห้ามเปลี่ยนกติกาธุรกิจ · ห้ามเปิดหรือแก้ hw/docs/BUGS-SECRET.md และส่วน BUG_MODE · เครื่องมี RAM จำกัด อย่ารันงานหนักพร้อมกัน · รายงานเฉพาะผลที่รันจริง · คำตอบสุดท้ายต้องเป็นผลที่จบแล้ว\nงานอื่นรันพร้อมกันใน repo เดียวกัน แก้เฉพาะไฟล์ที่งานนี้ระบุ\nงานทดสอบซ้ำหลังแก้บั๊ก TC-FR12-1 (NGINX รับ key ผิด): เปิดเว็บจากโค้ดที่แก้แล้วด้วย cd /workspace/plans/cwn6a/repo/hw/app && COMPOSE_PROJECT_NAME=cwn6a-qa WEB_PORT=3471 BUG_MODE=0 docker compose up -d --build\n1) รันชุด hw/test/e2e ทั้งชุด 1 รอบ (regression) ไม่เขียนทับ GIF เดิมของข้อที่ผลไม่เปลี่ยน · ทำ GIF ใหม่เฉพาะข้อที่ผลเปลี่ยน ให้เพดานเดิม\n2) อัปเดต hw/test/TEST-REPORT.md ตามผลจริง: สรุปจำนวน ตารางรายข้อ Exit Criteria และประวัติบั๊กที่พบแล้วแก้ (ก่อนแก้/หลังแก้ พร้อมหลักฐาน) · TC-FR11-1 ยังไม่ผ่านได้เพราะรอผลระยะ M/C ให้เขียนตามจริง ห้ามแก้ค่าที่คาดเพื่อให้ผ่าน\n3) ปรับหน้าแรกของ TEST-REPORT.md ให้อ่านจบใน 1 นาที: ข้อสรุป ตารางตัวเลขหลัก และลิงก์ไปรายละเอียด · รันสคริปต์ตรวจนับ TC = GIF = รายงาน · เปิดเว็บทิ้งไว้ให้งานถัดไป",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "FIX2"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-21T03:08:36+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "high",
+   "value": "ผลรันซ้ำ: 60 จาก 61 ข้อผ่าน และบั๊ก NGINX รับ key ผิด (TC-FR12-1) หายแล้ว เว็บยังเปิดทิ้งไว้ที่ http://127.0.0.1:3471 (project `cwn6a-qa`, ทั้ง 5 service healthy, `/api/health` ตอบ 200)\n\n- **ผลทั้งชุด 1 รอบ:** รัน 61 ข้อใช้เวลา 7.1 นาที P1 ผ่านครบ 49/49 P2 ผ่าน 11/12 ข้ออื่น 60 ข้อผลเหมือนรอบก่อน จึงไม่มี regression\n- **TC-FR12-1:** เดิมไม่ผ่านเพราะ `Bearer wrong` ได้ 200 ตอนนี้ได้ 401 ผ่านครบ 7/7 ข้อตรวจ\n- **TC-FR11-1:** ยังไม่ผ่านเหมือนเดิม เพราะยังไม่มีไฟล์ผลระยะ M/C ทั้ง 5 ไฟล์ ไม่ได้แก้ค่าที่คาด\n- **GIF:** ทำใหม่เฉพาะ TC-FR12-1 เทียบไบต์กับสำเนาก่อนรันแล้ว ต่างกัน 1 ไฟล์ ฉากท้ายเปิดดูแล้ว GIF ก่อนแก้เก็บไว้ที่ `hw/evidence/bug-history/TC-FR12-1-before-fix.gif`\n- **Exit Criteria:** ผ่าน 5 จาก 6 ข้อ เท่าเดิม ข้อที่ไม่ผ่านคือ E4 (FR-11 ไม่มี TC ที่ผ่าน จึงได้ 29/30) E2 ขยับเป็น 60/61 และไม่เหลือบั๊กเว็บที่เปิดอยู่\n- **สคริปต์ตรวจนับ:** แผน 61 = สคริปต์ 61 = รายงาน 61 = GIF 61 และเพดาน GIF ผ่านทุกข้อ (GIF รวม 36.06 MB) รันซ้ำหลังเขียนรายงานเสร็จก็ผ่านเหมือนเดิม\n\n**รายงาน `hw/test/TEST-REPORT.md`:** หน้าแรกสรุปข้อสรุปและตารางตัวเลขหลักก่อน/หลังแก้ พร้อมลิงก์ไปหัวข้อรายละเอียด ตารางรายข้อมีคอลัมน์ 3 รอบ ส่วนใหม่คือประวัติบั๊ก F-1 เทียบก่อนแก้/หลังแก้ พร้อมหลักฐาน\n\n**ข้อจำกัดที่ต้องรู้**\n- โค้ดที่รอบนี้ทดสอบยังไม่ได้ commit ตามกติกา `build-stamp` จึงยังขึ้น `b26a726`\n- หลังแก้รันทั้งชุดแค่ 1 รอบ E6 จึงอิงรอบ 1–2 ก่อนแก้ ซึ่งผลเหมือนกัน\n- ไม่ได้ทดสอบ key ที่มีอักขระ `\"` หรือ `$` และไม่ได้รันซ้ำการเปลี่ยน key ใน `.env`\n\n**ไฟล์ที่แก้นอกจากรายงาน (ในโฟลเดอร์ `hw/test/e2e/scripts/`):** `report-table.mjs` ให้แสดงรอบที่ 3 และ `check-counts.mjs` ให้อ่านเฉพาะคอลัมน์ \"ใช้ตัดสิน\" ผลรันดิบอยู่ที่ `e2e/reports/run3.json` และ `run3-retest.log`",
+   "error": "",
+   "out": "/workspace/.agent-team/cwn6a-fix2/out/RETEST.md",
+   "ended": "2026-12-21T03:18:36+07:00",
+   "duration_s": 600.7,
+   "review": null
+  },
+  "GPURUN": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "GPURUN",
+    "account": "yolo1",
+    "difficulty": 3,
+    "model": "opus",
+    "effort": "high",
+    "timeout": 3600,
+    "depends_on": [
+     "FIX2"
+    ],
+    "cwd": "/workspace/plans/cwn6a/repo",
+    "prompt": "โปรเจกต์ CoolerCheck (hw-6a-6ne9uh) · repo clone ที่ /workspace/plans/cwn6a/repo (ต้นฉบับโค้ดตอนนี้คือ /workspace/plans/cwn6a/repo/hw/app) · โจทย์กลาง /workspace/plans/cwn6a/spec/README_hw.md · โจทย์ข้อนี้ /workspace/plans/cwn6a/spec/PROBLEM.md · สเปก /workspace/plans/cwn6a/spec/DESIGN.md\nกติกาการทำงาน: ห้าม git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน · ห้ามแตะ container ของงานอื่น · ห้ามแก้ recorder.py · ห้ามเปลี่ยนกติกาธุรกิจ · ห้ามเปิดหรือแก้ hw/docs/BUGS-SECRET.md และส่วน BUG_MODE · เครื่องมี RAM จำกัด อย่ารันงานหนักพร้อมกัน · รายงานเฉพาะผลที่รันจริง · คำตอบสุดท้ายต้องเป็นผลที่จบแล้ว\nงานอื่นรันพร้อมกันใน repo เดียวกัน แก้เฉพาะไฟล์ที่งานนี้ระบุ\nงานสคริปต์รัน GPU ครบวงจร สร้าง hw/app/ai/run/ เท่านั้น (ถ้าต้องแก้ไฟล์อื่นใน hw/app/ai หรือ hw/app/dashboard เพราะเจอบั๊กจริง ให้แก้ได้และบันทึก) อ่านหัวข้อ ระบบหลักฐาน · การวัด Serving · การวัดคุณภาพ · K1-K15 ในโจทย์กลางให้ละเอียดก่อน\nเครื่องที่เช่า: image pytorch/pytorch CUDA 12.x · 2 GPU 24 GB เท่ากัน · แอปอยู่ ~/hw/app · HW_ROOT=~/hw · ชุดวัดผลลับอยู่ ~/hidden_eval (นอก results) · recorder ถูกเปิดก่อนแล้ว\n1) hw/app/ai/run/session.sh <step> มีขั้น: install · preflight · data · train · eval · serve · load · failover · pack และ all-until-serve · ทุกขั้นเขียน ~/hw/PHASE ตรงตามตารางก่อนเริ่มงาน · รันซ้ำหลังหลุดได้โดยไม่เขียนทับผลที่สมบูรณ์ · มี log แยกนอก results · ออก exit code จริง · รันผ่าน nohup/tmux ได้\n   preflight ตรวจ: torch.cuda.is_available และ 2 GPU · /usr/bin/nvidia-smi · ดิสก์ว่าง · nginx ffmpeg · recorder ยังทำงานและ push ล่าสุดสำเร็จ · nonce และ tag ตรง · ไฟล์ hidden_eval ตรง manifest.csv ทุก sha256\n   install ติดตั้งและดาวน์โหลดโมเดลตั้งแต่ช่วง setup เพื่อไม่กินเวลา train · pin รุ่นที่เข้ากันได้\n   train จำกัดให้ช่วง train ทั้งช่วงไม่เกิน 55 นาที และมีค่าเริ่มต้นที่คาดว่าจบใน 25-40 นาทีบน RTX 3090 เพราะงบจำกัด\n   eval วัด validation (สูตร status_agreement) และชุดลับ baseline กับ trained ผ่าน NGINX แบบที่ 3 รวมไม่เกิน 60 นาที\n   load และ failover เรียกสคริปต์เดิมให้ครบตามกติกา แล้วรัน summarize.py --check\n   pack รวมวิดีโอ timelapse ด้วย ffmpeg ตามโจทย์ก่อนเข้า teardown และตรวจว่า weights อยู่ใน heartbeat แล้ว\n2) hw/app/ai/run/local.md: ลำดับคำสั่งฝั่งเครื่องเรา (Windows 11 + Git Bash มี python node ssh scp) แบบคัดลอกวางได้: ส่งไฟล์ · tunnel · dashboard · capture · ต่อเว็บ AI_MODE=gpu · ดึงผลกลับ · ลบเครื่อง · backcheck · ห้ามใส่ key จริง\n3) ซ้อมจริงทุกขั้นด้วย FAKE_MODEL=1 ในโฟลเดอร์ HOME จำลองนอก repo (ข้าม GPU และใช้ข้อมูลสังเคราะห์ ย่อเวลาได้เฉพาะโหมดซ้อม) พร้อม recorder จำลองหรือ stub nvidia-smi แล้วเขียน hw/app/ai/run/check_evidence.py ที่ตรวจ K2 K4 K5 K7 K8 K9 K10 K11 K15 จากไฟล์ผลจริงได้เอง รันกับผลซ้อมแล้วแสดงผลจริง · ลบของชั่วคราวเมื่อเสร็จ ไม่ให้ผลซ้อมหลงเหลือใน hw/results",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "FIX2"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-21T03:08:36+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "I've built everything under `hw/app/ai/run/` and rehearsed all steps with FAKE_MODEL=1. Every step exited 0, and `check_evidence.py` passes all 9 checks (K2 K4 K5 K7 K8 K9 K10 K11 K15) on the rehearsal output. Nothing was committed and no files outside `run/` were changed. The rehearsal had no real GPU and no real recorder, so the real-run gaps below still apply.\n\n**1) `session.sh <step>`**\n- **Steps:** install · preflight · data · train · eval · serve · load · failover · pack · all-until-serve, plus a `status` command. Each step writes `~/hw/PHASE` per the table before it starts.\n- **Re-running:** a step whose results are complete is skipped. A step left half-done will not overwrite on its own; you have to pass `FORCE=1`. PHASE never moves backwards.\n- **Locking:** if another step is still running, a second one refuses to start and exits 75.\n- **Logs and exit codes:** logs go to `~/hw-run/logs`, outside results. Exit codes are 0 ok, 1 failed, 2 bad usage, 3 failover ran but did not pass, 75 another step is running. It runs under nohup or tmux.\n- **preflight:** checks everything you listed. Beyond that it checks the running recorder's sha256 and its arguments, that the machine clock is UTC, and that the API key matches.\n- **install:** pins `ultralytics==8.4.250`, `fastapi==0.168.3` and `uvicorn==0.58.0`, and keeps the image's own torch. It also downloads the yolo11s/yolo11n weights during setup.\n- **train:** the whole train phase stays under 55 minutes. Defaults are 40 epoch · imgsz 960 · batch 16, with a 50-minute budget for train.py. Before starting and after the last line of `train-log.csv`, it waits for a heartbeat that records phase train (needed for K5). When done it moves PHASE to eval straight away.\n- **eval:** validation, then hidden set baseline → trained through NGINX config 3. It stays within 60 minutes and moves PHASE to serve when done.\n- **load / failover:** call the existing scripts, then `summarize.py --check`.\n- **pack:** makes `train.mp4` / `eval.mp4` with ffmpeg, checks the results are complete and contain no key. It waits until the weights' sha256 appears in the heartbeat, then writes teardown.\n\n**2) `local.md`** — copy-paste commands for Windows Git Bash covering every step you listed. All secrets come from `.env`; no real keys. I added `backcheck.py` to record `vast_backcheck.mp4`. It blurs email, balance and keys but leaves the instance's line-item amounts visible.\n\n**3) Rehearsal and `check_evidence.py`** — run in a separate Docker container with HOME in `/tmp` outside the repo. It used a stand-in recorder, a stub nvidia-smi, and 200 synthetic hidden images. train.py and eval_val.py ran for real on CPU.\n\n| Test | Result |\n|---|---|\n| all-until-serve via nohup (install → serve) | exit 0 |\n| all-until-serve again | every step skipped, sha256 of results unchanged |\n| run eval while load is running | 75 |\n| load killed with kill -9 at 22 s, then rerun | resumed from c1 n=2 · capacity c1 4 · c2 8 · c3 64 · CHECK OK |\n| failover | stopped GPU 1 at second 30.01 · error 0 in every window |\n| pack | exit 0 → teardown |\n| check_evidence (working copy and a fresh clone) | all 9 checks PASS |\n| tampered copies of the results | 12/12 cases flagged FAIL |\n\nThe rehearsal found two bugs in my own code, both fixed:\n- **Lock:** the lock's file descriptor was inherited by nginx and the servers, so every step after the first got 75. It now uses a pid file.\n- **Install:** reading the torch version via `pip freeze` would wrongly abort on conda-based images. It now uses `importlib.metadata`.\n\nAll rehearsal leftovers (container, image, temp folder, `__pycache__`) are deleted. Full numbers are in `run/REHEARSAL.md`.\n\n**Not confirmed by the rehearsal:**\n- **Training time:** the 25–40 minutes on an RTX 3090 is an estimate, not measured.\n- **Heartbeat format:** I didn't open the real `recorder.py`. `check_evidence` reads the heartbeat loosely, so run it on the rented machine before deleting it (local.md step 9.3).\n- **Real Vast.ai pages:** `backcheck.py` and capture have not been run against the real Vast.ai pages. Watch the video once before pushing.\n- **apt/pip on the real image:** the install was only tested as a `pip --dry-run` against a CPU venv, not on the actual pytorch image.",
+   "error": "",
+   "out": "/workspace/.agent-team/cwn6a-fix2/out/GPURUN.md",
+   "ended": "2026-12-21T03:42:15+07:00",
+   "duration_s": 2019.0,
+   "review": null
+  },
+  "REPORTGEN": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "REPORTGEN",
+    "account": "yolo1",
+    "difficulty": 3,
+    "model": "sonnet",
+    "effort": "high",
+    "timeout": 2700,
+    "depends_on": [],
+    "cwd": "/workspace/plans/cwn6a/repo",
+    "prompt": "โปรเจกต์ CoolerCheck (hw-6a-6ne9uh) · repo clone ที่ /workspace/plans/cwn6a/repo (ต้นฉบับโค้ดตอนนี้คือ /workspace/plans/cwn6a/repo/hw/app) · โจทย์กลาง /workspace/plans/cwn6a/spec/README_hw.md · โจทย์ข้อนี้ /workspace/plans/cwn6a/spec/PROBLEM.md · สเปก /workspace/plans/cwn6a/spec/DESIGN.md\nกติกาการทำงาน: ห้าม git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน · ห้ามแตะ container ของงานอื่น · ห้ามแก้ recorder.py · ห้ามเปลี่ยนกติกาธุรกิจ · ห้ามเปิดหรือแก้ hw/docs/BUGS-SECRET.md และส่วน BUG_MODE · เครื่องมี RAM จำกัด อย่ารันงานหนักพร้อมกัน · รายงานเฉพาะผลที่รันจริง · คำตอบสุดท้ายต้องเป็นผลที่จบแล้ว\nงานอื่นรันพร้อมกันใน repo เดียวกัน แก้เฉพาะไฟล์ที่งานนี้ระบุ\nงานออกแบบรายงานให้อ่านง่ายและสวย สร้าง hw/tools/report/ เท่านั้น: make_report.py (python + matplotlib) อ่านไฟล์ผลดิบจริงแล้วสร้างกราฟกับเอกสาร ห้ามพิมพ์ตัวเลขผลด้วยมือและห้ามมีตัวเลขสมมติ ถ้าไฟล์ผลยังไม่มีให้หยุดพร้อมบอกว่าขาดไฟล์ใด\nเอกสารที่สร้าง (ภาษาไทย · Markdown ที่แสดงบน GitHub ได้ทั้งโหมดสว่างและมืด):\n- hw/results/train/COMPARE.md: ตาราง Baseline กับโมเดลที่เทรนบน validation ตามทศนิยมของโจทย์ คำนวณจาก val_predictions.jsonl · กราฟ loss และ metric · Overfitting อ้างค่า ≥ 2 epoch จากล็อก · ช่องรายการชุดลับที่ตอบผิด (3-10 id) ให้คนตรวจด้วยตาเติมผ่านไฟล์ JSON แยก ห้ามเดา\n- hw/results/serving/SERVING.md: ความจุ 3 แบบ · อัตราส่วน c2÷c1 c3÷c2 · p95 · throughput · error · ค่าที่ตั้งจริง · Failover 3 ช่วง · คอขวดอ้างตัวเลข ≥ 2 ค่า\n- hw/DELIVERY.md: หน้าเดียวที่ผู้บริหารอ่านจบใน 1 นาทีด้านบน (ข้อสรุปส่งมอบได้/ไม่ได้ · การ์ดตัวเลขหลักเป็นตาราง · ภาพสรุป 1 ภาพ) แล้วตามด้วยตาราง User Story → Requirement → Test Case → ผล ครบทุก Must · ผล Serving · สิ่งที่ยังไม่ผ่านตามจริง · ต้นทุน · ลิงก์หลักฐาน · เทียบ Exit Criteria จาก TEST-PLAN กับ TEST-REPORT และ summary.json\nกราฟ: ชุดสีเดียวทั้งหมด แยกได้สำหรับคนตาบอดสี · มีชื่อแกน หน่วย และตัวเลขกำกับ · ไม่ใช้แกน y คู่ · ฟอนต์ไทยแสดงถูก · พื้นหลังทึบอ่านได้ทั้งสองโหมด · กราฟที่อ่านไฟล์ผลเขียนที่ hw/evidence/charts/ ห้ามแก้ไฟล์ใดที่เครื่องเช่าสร้างใน hw/results\nทดสอบด้วยข้อมูลสังเคราะห์ใน /tmp เท่านั้น เปิดดูภาพทุกภาพด้วยตาแล้วแก้จนอ่านง่าย · ห้ามทิ้งเอกสารหรือภาพที่มาจากข้อมูลสังเคราะห์ไว้ใน repo · เก็บภาพตัวอย่างไว้ที่ /workspace/plans/cwn6a/report-preview/ ให้หัวหน้าตรวจ",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo1",
+   "started": "2026-12-21T03:01:18+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "high",
+   "value": "`make_report.py` เขียนเสร็จและทดสอบกับข้อมูลสังเคราะห์ใน `/tmp` แล้ว แต่ยังสร้างเอกสารจริงไม่ได้ เพราะไฟล์ผลดิบยังไม่มีใน repo (ดูข้อ \"ที่ยังทำไม่ได้\" ด้านล่าง)\n\n**สิ่งที่ส่งมอบ**\n- สคริปต์อยู่ที่ `hw/tools/report/` มี `make_report.py`, `README.md`, `requirements.txt` และ `hidden-wrong-ids.template.json` ซึ่งเป็นแม่แบบไฟล์ id ชุดลับที่ให้คนกรอก\n- สคริปต์สร้างเอกสาร 3 ฉบับและกราฟ 7 ภาพ:\n  - `hw/results/train/COMPARE.md`\n  - `hw/results/serving/SERVING.md`\n  - `hw/DELIVERY.md`\n  - กราฟทั้งหมดที่ `hw/evidence/charts/` (`train_loss`, `train_metric`, `val_compare`, `serving_capacity`, `serving_levels`, `serving_failover`, `delivery_summary`)\n- ตัวเลขทุกตัวคำนวณจากไฟล์ผลตอนรัน ค่าที่ฝังในสคริปต์มีแค่เกณฑ์จากโจทย์ (80.0, 5.0, 60 นาที, 10 epoch, 486 ภาพ validation, 200 ภาพชุดลับ)\n- ถ้าไฟล์ผลขาด สคริปต์หยุดด้วย exit 2 พร้อมรายชื่อไฟล์ที่ขาด และไม่เขียนอะไรเลย\n- `status_agreement` และ WAPE คำนวณใหม่จาก `val_predictions.jsonl` ปัดครึ่งขึ้นทศนิยม 1 ตำแหน่ง ตามสูตรโจทย์ และตรวจด้วยว่า `answer` ตรงกับการนับกรอบจาก `raw`\n- ส่วน Overfitting อ้างค่า train_loss และ val_loss ของ ≥ 2 epoch จากล็อก ส่วนคอขวดของ Serving อ้างตัวเลข ≥ 2 ค่าจาก `summary.json`\n- ชุดลับ: สคริปต์ไม่เดาว่า id ไหนผิด อ่านจาก `hw/results/train/hidden-wrong-ids.json` ที่คนตรวจด้วยตาเติมเอง และเตือนถ้าไม่ครบ 3–10 id หรือ id ไม่อยู่ใน manifest\n- ข้อสรุป \"ส่งมอบได้/ไม่ได้\" ใน `DELIVERY.md` คำนวณจากเกณฑ์ที่เขียนไว้ในเอกสาร ไม่ได้ตัดสินด้วยมือ\n\n**ที่ทดสอบ**\n- ทดสอบกับข้อมูลสังเคราะห์ใน `/tmp/synth` และ `/tmp/synth2` โดยใช้ `TEST-PLAN`, `TEST-REPORT` และ `REQUIREMENTS` ของจริงที่คัดลอกมา สร้างเอกสารและกราฟได้ครบทั้ง 7 ภาพ\n- เปิดดูทุกภาพด้วยตาและแก้ป้ายตัวเลขที่ชนกัน, ตัวเลขแกนที่ซ้อนกัน และ legend ที่ทับแท่ง จนอ่านได้\n- ชุดสีผ่าน `validate_palette.js` ในโหมดสว่าง ตาบอดสีแยกได้ ไม่มีแกน y คู่ ฟอนต์ไทย (Garuda) แสดงถูก พื้นทึบ `#fcfcfb` อ่านได้ทั้งสองโหมดของ GitHub แต่ไม่ได้เปิดดูบน GitHub จริง\n- ทดสอบกรณีขอบด้วย: c1 ความจุ 0 (อัตราส่วนขึ้น NA), ไม่มี `serving-config.json`, ไฟล์ id ชุดลับไม่ครบเกณฑ์, ไฟล์ id ชุดลับไม่มีเลย และ val_loss ที่ไม่ขึ้น\n- รันกับ repo จริงแล้วหยุดที่ exit 2 และบอกว่าขาด 14 ไฟล์ (ผลจากเครื่องเช่า, `cost.md`) ไม่มีไฟล์ถูกเขียน\n- ภาพและเอกสารตัวอย่างอยู่ที่ `/workspace/plans/cwn6a/report-preview/` (มี README บอกว่าเป็นข้อมูลสังเคราะห์) ใน repo ไม่มีไฟล์สังเคราะห์เหลือ `hw/evidence/` มีเฉพาะ `gif/` เดิม และ `hw/tools/` เป็นของงานนี้\n\n**ที่ยังทำไม่ได้ / ต้องเติม**\n- เอกสารจริงยังไม่ถูกสร้าง ต้องรอไฟล์ผลจากเครื่องเช่า: `val_predictions.jsonl`, `train-config.json`, `train-log.csv`, `val-log.csv`, `model-card.json`, `quality/predictions.jsonl`, `quality/baseline_predictions.jsonl`, `summary.json`, `failover_timeline.json`, `nginx.conf`, `nginx_c1.conf`, `nginx_c2.conf`, `loadgen_raw.jsonl` และ `cost.md`\n- ค่า `MAX_BATCH` ของ c2/c3 ไม่มีบันทึกที่ไหนใน `results/serving/` (ตัวสคริปต์ `cluster.sh` แค่พิมพ์ออกหน้าจอ) ต้องเก็บลงไฟล์ `results/serving/serving-config.json` ไม่เช่นนั้น SERVING.md จะเตือนว่าไม่มีบันทึกและไม่เดาค่า ซึ่งทำให้ข้อ C5 ขาดค่าที่ตั้งจริง\n- `hidden-wrong-ids.json` คนต้องเปิดดูภาพแล้วเติมเอง\n- `heartbeat.jsonl` อยู่บน branch `evidence-live` สคริปต์จึงไม่อ่าน SERVING.md ระบุไว้ว่าข้อสังเกตคอขวดมาจาก `summary.json` อย่างเดียว ยังไม่ยืนยันว่าเป็น GPU หรือ CPU\n\n**ข้อควรรู้ก่อนรัน:** `TEST-REPORT.md` ปัจจุบันยังบันทึก TC-FR11-1 และ TC-FR12-1 ว่าไม่ผ่าน (E4 = 29/30) ถ้ารันตอนนี้ `DELIVERY.md` จะสรุป \"ส่งมอบยังไม่ได้\" ตามรายงานนั้น ต้องให้งานทดสอบรันและอัปเดต TEST-REPORT ใหม่หลังมีไฟล์ผลก่อน",
+   "error": "",
+   "out": "/workspace/.agent-team/cwn6a-fix2/out/REPORTGEN.md",
+   "ended": "2026-12-21T03:13:49+07:00",
+   "duration_s": 750.7,
+   "review": null
+  }
+ },
+ "accounts": {
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 2.5s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-21T03:01:16+07:00",
+    "source": "/usage",
+    "session_pct": 0,
+    "session_resets": "Dec 21, 8am (Asia/Bangkok)",
+    "week_pct": 80,
+    "week_resets": "Dec 22, 5am (Asia/Bangkok)",
+    "week_other": {
+     "Fable": 45
+    }
+   }
+  }
+ },
+ "running": [],
+ "switches": [],
+ "lead_history": [],
+ "events": [],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "yolo1"
+ ]
+}
