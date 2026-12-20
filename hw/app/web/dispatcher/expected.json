@@ -1,0 +1,479 @@
+{
+  "cases": [
+    {
+      "id": "G4-mixed-u10-n10",
+      "input": {
+        "rule": "G4",
+        "setup": "POST /api/test/reset (last_seq=0, urgent_streak=0) → POST /api/test/dispatcher {\"paused\":true} → normal batch 10 items N1..N10 → urgent batch 5 items U1..U5 → urgent batch 5 items U6..U10 → POST /api/test/dispatcher {\"paused\":false}",
+        "queued_before_resume": {
+          "urgent": 10,
+          "normal": 10
+        },
+        "urgent_streak_start": 0,
+        "simulatePicks_args": [
+          10,
+          10,
+          0
+        ]
+      },
+      "expected": {
+        "groups": [
+          "urgent",
+          "urgent",
+          "urgent",
+          "urgent",
+          "normal",
+          "urgent",
+          "urgent",
+          "urgent",
+          "urgent",
+          "normal",
+          "urgent",
+          "urgent",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal",
+          "normal"
+        ],
+        "order_by_seq": [
+          "U1",
+          "U2",
+          "U3",
+          "U4",
+          "N1",
+          "U5",
+          "U6",
+          "U7",
+          "U8",
+          "N2",
+          "U9",
+          "U10",
+          "N3",
+          "N4",
+          "N5",
+          "N6",
+          "N7",
+          "N8",
+          "N9",
+          "N10"
+        ],
+        "run_lengths": "ด4 ป1 ด4 ป1 ด2 ป8",
+        "urgent_streak_after_each_pick": [
+          1,
+          2,
+          3,
+          4,
+          0,
+          1,
+          2,
+          3,
+          4,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "seq_of_urgent": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12
+        ],
+        "seq_of_normal": [
+          5,
+          10,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "max_urgent_run_while_normal_waiting": 4,
+        "all_urgent_seq_less_than_seq_of_N3": true,
+        "last_seq_after": 20,
+        "urgent_streak_after": 0
+      },
+      "reason": "G4 (DESIGN 6.3): มีทั้งด่วนและปกติรอ → urgent_streak < 4 ? ด่วน : ปกติ · หยิบด่วน streak+1 หยิบปกติ streak=0 · ขั้นที่ 1–4 streak 0→4 จึงหยิบด่วน U1–U4 · ขั้นที่ 5 streak=4 ต้องหยิบปกติ N1 (streak→0) · ขั้นที่ 6–9 ด่วน U5–U8 (U5 จากชุดแรก U6–U8 จากชุดที่สอง เรียง submitted_at,id) · ขั้นที่ 10 ปกติ N2 · ขั้นที่ 11–12 ด่วน U9–U10 (streak 2 แต่ด่วนหมด) · ขั้นที่ 13–20 ไม่มีด่วนรอ → ปกติ N3–N10 · ตรงตัวอย่าง V9 ใน DESIGN 6.3 และ TEST-DATA หัวข้อ 2 แถว G4 · ในกลุ่มเดียวกันเรียงตามเวลาที่รับ (N1 รับก่อน U1 แต่ G4 เลือกกลุ่มก่อน แล้วจึงเรียงเวลาในกลุ่ม) · seq ให้ใต้ FOR UPDATE บน dispatcher_state จึงเรียงตามลำดับหยิบจริงแม้มีตัวส่ง 16 ตัว"
+    },
+    {
+      "id": "G4-urgent-only-7",
+      "input": {
+        "rule": "G4",
+        "setup": "POST /api/test/reset → paused=true → urgent batch 5 items U1..U5 → urgent batch 2 items U6..U7 (ชุดด่วนละไม่เกิน 5 ตาม G3 จึงแบ่ง 5+2) → paused=false · ไม่มีรายการปกติรอเลย",
+        "queued_before_resume": {
+          "urgent": 7,
+          "normal": 0
+        },
+        "urgent_streak_start": 0,
+        "simulatePicks_args": [
+          7,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "groups": [
+          "urgent",
+          "urgent",
+          "urgent",
+          "urgent",
+          "urgent",
+          "urgent",
+          "urgent"
+        ],
+        "order_by_seq": [
+          "U1",
+          "U2",
+          "U3",
+          "U4",
+          "U5",
+          "U6",
+          "U7"
+        ],
+        "run_lengths": "ด7",
+        "urgent_streak_after_each_pick": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "seq_of_urgent": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "last_seq_after": 7,
+        "urgent_streak_after": 7,
+        "violates_G4": false
+      },
+      "reason": "G4 (DESIGN 6.3): ไม่มีปกติรอ → เลือกกลุ่มด่วนเสมอโดยไม่ดู urgent_streak · ค่าขอบ G4 'ไม่มีปกติรอ → ด่วนติดกันกี่รายการก็ได้' · streak ยังบวก 1 ทุกครั้งที่หยิบด่วน (DESIGN 6.3 'หยิบด่วน → urgent_streak + 1') จึงจบที่ 7 ไม่ถูกตัดที่ 4 · เรียงตาม submitted_at,id ภายในกลุ่ม U1..U7 · ชุดด่วน 5+2 ตาม G3"
+    },
+    {
+      "id": "G4-carried-streak-4-then-normal-1",
+      "input": {
+        "rule": "G4",
+        "setup": "รอบก่อนหยิบด่วนติดกัน 4 รายการแล้วหยุด Dispatcher → dispatcher_state: last_seq=4, urgent_streak=4 · ยังค้างด่วน U5,U6,U7 (รับก่อน) · จากนั้นส่งชุดปกติ 1 รายการ N1 (รับทีหลังด่วนทั้งหมด) → paused=false",
+        "queued_before_resume": {
+          "urgent": 3,
+          "normal": 1
+        },
+        "urgent_streak_start": 4,
+        "last_seq_start": 4,
+        "simulatePicks_args": [
+          3,
+          1,
+          4
+        ]
+      },
+      "expected": {
+        "groups": [
+          "normal",
+          "urgent",
+          "urgent",
+          "urgent"
+        ],
+        "order_by_seq": [
+          "N1",
+          "U5",
+          "U6",
+          "U7"
+        ],
+        "seq": {
+          "N1": 5,
+          "U5": 6,
+          "U6": 7,
+          "U7": 8
+        },
+        "urgent_streak_after_each_pick": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "last_seq_after": 8,
+        "urgent_streak_after": 3,
+        "note_if_no_urgent_waiting": "ถ้าไม่มีด่วนค้าง หยิบ N1 เป็น seq 5 และ urgent_streak → 0 เช่นกัน · ถ้า streak ค้างมากกว่า 4 (เช่น 7 จากกรณี G4-urgent-only-7) ผลเหมือนกัน คือรายการถัดไปต้องเป็นปกติ"
+      },
+      "reason": "G4 (DESIGN 6.3): urgent_streak เก็บถาวรในแถว dispatcher_state (DESIGN 6 · 6.3) ไม่ถูกล้างเมื่อหยุดหรือเปิด Dispatcher (ล้างเฉพาะ /api/test/reset · DESIGN 7 ส่วนที่ 3) · ขั้นที่ 1 มีทั้งคู่รอ และ streak=4 ไม่น้อยกว่า 4 → ต้องหยิบปกติ N1 แม้ด่วนรับก่อน (ค่าขอบ G4 'ด่วนติดกัน 4 → ถัดไปต้องเป็นปกติ') streak→0 seq=last_seq+1=5 · ขั้นที่ 2–4 ไม่มีปกติรอ → ด่วน U5–U7 streak 1,2,3 seq 6–8 · หากหยิบด่วนก่อนจะเป็นด่วนติดกัน 5 ขณะมีปกติรอ = ผิดกติกา G4"
+    },
+    {
+      "id": "G5-fail2-poison-ok",
+      "input": {
+        "rule": "G5",
+        "setup": "POST /api/test/reset → ชุดเดียวกัน (ปกติ) 3 ไฟล์ · mock: 'poison' → HTTP 500 ทุกครั้ง · 'fail2' → HTTP 500 เมื่อ X-Attempt=1 หรือ 2 และตอบปกติเมื่อ X-Attempt=3",
+        "files": [
+          "a9_f7_s5_fail2.jpg",
+          "a9_f7_s5_poison.jpg",
+          "a9_f7_s5.jpg"
+        ]
+      },
+      "expected": {
+        "items": [
+          {
+            "file": "a9_f7_s5_fail2.jpg",
+            "x_attempt_sent": [
+              1,
+              2,
+              3
+            ],
+            "http_per_attempt": [
+              500,
+              500,
+              200
+            ],
+            "attempts": 3,
+            "status": "OK",
+            "cola": 9,
+            "fanta": 7,
+            "sprite": 5,
+            "total": 21,
+            "seq_count": 1
+          },
+          {
+            "file": "a9_f7_s5_poison.jpg",
+            "x_attempt_sent": [
+              1,
+              2,
+              3
+            ],
+            "http_per_attempt": [
+              500,
+              500,
+              500
+            ],
+            "attempts": 3,
+            "status": "ERROR",
+            "fourth_attempt": false,
+            "seq_count": 1,
+            "resubmit_allowed": true
+          },
+          {
+            "file": "a9_f7_s5.jpg",
+            "x_attempt_sent": [
+              1
+            ],
+            "http_per_attempt": [
+              200
+            ],
+            "attempts": 1,
+            "status": "OK",
+            "cola": 9,
+            "fanta": 7,
+            "sprite": 5,
+            "total": 21,
+            "seq_count": 1
+          }
+        ]
+      },
+      "reason": "G5 (DESIGN 6.4): attempts+1 บันทึกก่อนส่งทุกครั้งและแนบ X-Attempt · ไม่สำเร็จ (HTTP ไม่ใช่ 200) และยังไม่ครบ 3 → รอ 300 ms ส่งใหม่โดยตัวส่งเดิม ไม่กลับเข้าคิว seq จึงไม่เปลี่ยน · fail2: ครั้ง 1 500 → ครั้ง 2 500 → ครั้ง 3 200 → attempts=3 ได้ผลปกติ · poison: 500 สามครั้ง → ครบ 3 → ERROR attempts=3 ห้ามมีครั้งที่ 4 (ค่าขอบ G5) · ผู้ส่งงานส่ง ERROR ใหม่ได้ (FR-04 · DESIGN 6.4) · สถานะจาก a9_f7_s5: T=9+7+5=21 ≥ 20 → R1 OK · N=5 ไม่ใช่ 0 (R2 ไม่เข้า) ไม่ใช่ 1–2 (R3 ไม่เข้า) · T ไม่ใช่ 0 และไม่เกิน 45 (R4 ไม่เข้า) → G7 ได้ OK · ตรง TEST-DATA หัวข้อ 2 แถว G5: OK attempts 3 · ERROR attempts 3 · OK attempts 1"
+    },
+    {
+      "id": "G6-cap-199-200-201",
+      "input": {
+        "rule": "G6",
+        "setup": "POST /api/test/reset → paused=true (P ไม่ลดระหว่างทดสอบ) → ส่งชุดปกติตามลำดับ: 30 ×6 → 19 → 1 → 1 → ชุดด่วน 5 · แล้วกรณีสูตร: ที่ P=200 ส่งชุดปกติ 8 และ 9",
+        "steps": [
+          {
+            "step": 1,
+            "batch": "normal",
+            "n": 30,
+            "P_before": 0
+          },
+          {
+            "step": 2,
+            "batch": "normal",
+            "n": 30,
+            "P_before": 30
+          },
+          {
+            "step": 3,
+            "batch": "normal",
+            "n": 30,
+            "P_before": 60
+          },
+          {
+            "step": 4,
+            "batch": "normal",
+            "n": 30,
+            "P_before": 90
+          },
+          {
+            "step": 5,
+            "batch": "normal",
+            "n": 30,
+            "P_before": 120
+          },
+          {
+            "step": 6,
+            "batch": "normal",
+            "n": 30,
+            "P_before": 150
+          },
+          {
+            "step": 7,
+            "batch": "normal",
+            "n": 19,
+            "P_before": 180
+          },
+          {
+            "step": 8,
+            "batch": "normal",
+            "n": 1,
+            "P_before": 199
+          },
+          {
+            "step": 9,
+            "batch": "normal",
+            "n": 1,
+            "P_before": 200
+          },
+          {
+            "step": 10,
+            "batch": "urgent",
+            "n": 5,
+            "P_before": 200
+          },
+          {
+            "step": 11,
+            "batch": "normal",
+            "n": 8,
+            "P_before": 200
+          },
+          {
+            "step": 12,
+            "batch": "normal",
+            "n": 9,
+            "P_before": 200
+          }
+        ]
+      },
+      "expected": {
+        "results": [
+          {
+            "step": 1,
+            "P_plus_n": 30,
+            "http": 201,
+            "accepted": true,
+            "P_after": 30
+          },
+          {
+            "step": 2,
+            "P_plus_n": 60,
+            "http": 201,
+            "accepted": true,
+            "P_after": 60
+          },
+          {
+            "step": 3,
+            "P_plus_n": 90,
+            "http": 201,
+            "accepted": true,
+            "P_after": 90
+          },
+          {
+            "step": 4,
+            "P_plus_n": 120,
+            "http": 201,
+            "accepted": true,
+            "P_after": 120
+          },
+          {
+            "step": 5,
+            "P_plus_n": 150,
+            "http": 201,
+            "accepted": true,
+            "P_after": 150
+          },
+          {
+            "step": 6,
+            "P_plus_n": 180,
+            "http": 201,
+            "accepted": true,
+            "P_after": 180
+          },
+          {
+            "step": 7,
+            "P_plus_n": 199,
+            "http": 201,
+            "accepted": true,
+            "P_after": 199
+          },
+          {
+            "step": 8,
+            "P_plus_n": 200,
+            "http": 201,
+            "accepted": true,
+            "P_after": 200
+          },
+          {
+            "step": 9,
+            "P_plus_n": 201,
+            "http": 429,
+            "accepted": false,
+            "retry_after": 60,
+            "minutes": 1,
+            "rows_inserted": 0,
+            "P_after": 200
+          },
+          {
+            "step": 10,
+            "P_plus_n": null,
+            "http": 201,
+            "accepted": true,
+            "counted_in_P": false,
+            "P_after": 200
+          },
+          {
+            "step": 11,
+            "P_plus_n": 208,
+            "http": 429,
+            "accepted": false,
+            "retry_after": 60,
+            "minutes": 1,
+            "rows_inserted": 0,
+            "P_after": 200
+          },
+          {
+            "step": 12,
+            "P_plus_n": 209,
+            "http": 429,
+            "accepted": false,
+            "retry_after": 120,
+            "minutes": 2,
+            "rows_inserted": 0,
+            "P_after": 200
+          }
+        ],
+        "summary": "199 → รับ · 200 → รับ · 201 → 429 Retry-After: 60 · ด่วน 5 → รับ · เกิน 8 → 60 · เกิน 9 → 120"
+      },
+      "reason": "G6 (DESIGN 6.2): P = count(items ปกติ ที่ QUEUED+PROCESSING) ใต้ pg_advisory_xact_lock(3430) · รับเมื่อ P+n ≤ 200 · 30×6=180 ทุกขั้น ≤ 200 รับ · 180+19=199 ≤ 200 รับ · 199+1=200 ≤ 200 รับ (เท่ากับเส้น) · 200+1=201 > 200 → 429 ไม่บันทึกแถว Retry-After = max(60, ⌈(201−200)/8⌉×60) = max(60, 1×60) = 60 · ชุดด่วนไม่ถูกนับใน P และไม่ถูกปฏิเสธด้วย G6 (ผ่าน G3 เพราะ 5 ≤ 5) → รับ P คง 200 · สูตร: เกิน 8 → ⌈8/8⌉=1 → 60 · เกิน 9 → ⌈9/8⌉=2 → 120 · ตรง TEST-DATA หัวข้อ 2 แถว G6 และ G6 สูตร · FR-03 · Dispatcher ถูกหยุดจึงไม่มีรายการเปลี่ยนสถานะออกจาก QUEUED ระหว่างทดสอบ"
+    }
+  ]
+}

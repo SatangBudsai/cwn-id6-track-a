@@ -1,0 +1,169 @@
+PASS V1 health · seed 4 บัญชี · login-error · build-stamp (707 ms)
+   ✓ /api/health → 200 {"status":"ok"}
+   ✓ service web: web healthy
+   ✓ service db: db healthy
+   ✓ service nginx: nginx healthy
+   ✓ service mock-ai-0: mock-ai-0 healthy
+   ✓ service mock-ai-1: mock-ai-1 healthy
+   ✓ login staff1 → 200 home=/submit
+   ✓ cookie HttpOnly+SameSite=Lax: cc_session=…; Path=/; Expires=Mon, 21 Dec 2026 04:57:19 GMT; Max-Age=43200; HttpOnly; SameSite=lax
+   ✓ login staff2 → 200 home=/submit
+   ✓ login reviewer1 → 200 home=/results
+   ✓ login admin1 → 200 home=/telemetry
+   ✓ รหัสผิด/ชื่อผิด → 401/401
+   ✓ ข้อความไม่บอกว่าช่องใดผิด: {"error":"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"}
+   ✓ /login มี login-username
+   ✓ /login มี login-password
+   ✓ /login มี login-submit
+   ✓ /login มี build-stamp
+   ✓ /login แสดง login-error ฝั่ง client (ตรวจที่ API 401)
+   ✓ build-stamp มี STUDENT_TAG และ AI_MODE (hw-6a-6ne9uh)
+   ✓ /submit (staff1) มี submit-files
+   ✓ /submit (staff1) มี submit-urgent
+   ✓ /submit (staff1) มี submit-send
+   ✓ /submit (staff1) มี build-stamp
+   ✓ /report (reviewer1) มี report-date
+   ✓ /report (reviewer1) มี report-export-csv
+   ✓ /report (reviewer1) มี report-row
+   ✓ /report (reviewer1) มี build-stamp
+   ✓ /telemetry (admin1) มี telemetry-pending
+   ✓ /telemetry (admin1) มี build-stamp
+   ✓ /results (reviewer1) 200 มี build-stamp
+   ✓ /logo.svg → 200
+PASS V2 R1 สต็อกรวม (744 ms)
+   ✓ a3_f3_s3.jpg → ALERT (คาด ALERT) cola=3 fanta=3 sprite=3 total=9
+   ✓ a4_f3_s3.jpg → WARN (คาด WARN) cola=4 fanta=3 sprite=3 total=10
+   ✓ a5_f3_s3.jpg → WARN (คาด WARN) cola=5 fanta=3 sprite=3 total=11
+   ✓ a7_f6_s6.jpg → WARN (คาด WARN) cola=7 fanta=6 sprite=6 total=19
+   ✓ a8_f6_s6.jpg → OK (คาด OK) cola=8 fanta=6 sprite=6 total=20
+   ✓ a9_f6_s6.jpg → OK (คาด OK) cola=9 fanta=6 sprite=6 total=21
+PASS V3 R2 ยี่ห้อหมด (0 ms)
+   ✓ a12_f12_s0.jpg → ALERT (คาด ALERT) cola=12 fanta=12 sprite=0 total=24
+PASS V4 R3 ยี่ห้อใกล้หมด (0 ms)
+   ✓ a12_f12_s1.jpg → WARN (คาด WARN) cola=12 fanta=12 sprite=1 total=25
+   ✓ a12_f12_s2.jpg → WARN (คาด WARN) cola=12 fanta=12 sprite=2 total=26
+   ✓ a12_f12_s3.jpg → OK (คาด OK) cola=12 fanta=12 sprite=3 total=27
+   ✓ a12_f12_s4.jpg → OK (คาด OK) cola=12 fanta=12 sprite=4 total=28
+PASS V5 R4 ภาพใช้ไม่ได้ (1 ms)
+   ✓ a0_f0_s0.jpg → INVALID (คาด INVALID) cola=0 fanta=0 sprite=0 total=0
+   ✓ a1_f0_s0.jpg → ALERT (คาด ALERT) cola=1 fanta=0 sprite=0 total=1
+   ✓ a1_f1_s0.jpg → ALERT (คาด ALERT) cola=1 fanta=1 sprite=0 total=2
+   ✓ a20_f18_s6.jpg → OK (คาด OK) cola=20 fanta=18 sprite=6 total=44
+   ✓ a20_f19_s6.jpg → OK (คาด OK) cola=20 fanta=19 sprite=6 total=45
+   ✓ a20_f20_s6.jpg → INVALID (คาด INVALID) cola=20 fanta=20 sprite=6 total=46
+PASS V6 G7 ลำดับสถานะ (0 ms)
+   ✓ a0_f0_s0_pri.jpg → INVALID (คาด INVALID) cola=0 fanta=0 sprite=0 total=0
+   ✓ a30_f15_s1.jpg → INVALID (คาด INVALID) cola=30 fanta=15 sprite=1 total=46
+   ✓ cooler.jpg → OK (คาด OK) cola=8 fanta=8 sprite=8 total=24
+PASS V7 G1 ขนาดชุด · G2 ขนาด/ชนิดไฟล์ (575 ms)
+   ✓ 0 ไฟล์ → 422
+   ✓ 1 ไฟล์ → 201
+   ✓ 29 ไฟล์ → 201
+   ✓ 30 ไฟล์ → 201
+   ✓ 31 ไฟล์ → 422 ไม่มีแถวใหม่
+   ✓ JPG 5242879 ไบต์ → 201 (คาด 201) แถว 60→62
+   ✓ JPG 5242880 ไบต์ → 201 (คาด 201) แถว 62→64
+   ✓ JPG 5242881 ไบต์ → 422 (คาด 422) แถว 64→64
+   ✓ note.txt ปน JPG 2 → 422 "G2" ไม่มีแถวใหม่
+   ✓ เริ่มจาก reset ว่าง (0)
+PASS V8 G3 ชุดด่วน ≤ 5 (203 ms)
+   ✓ ด่วน 4 → 201 (คาด 201) แถว 0→4
+   ✓ ด่วน 5 → 201 (คาด 201) แถว 4→9
+   ✓ ด่วน 6 → 422 (คาด 422) แถว 9→9
+   ✓ แถวที่รับเป็น urgent ทั้งหมด
+PASS V9 G4 ลำดับ 4:1 ตาม data-seq (767 ms)
+   ✓ ครบ 20 รายการ
+   ✓ ลำดับ ด4 ป1 ด4 ป1 ด2 ป8 (คาด ด4 ป1 ด4 ป1 ด2 ป8)
+   ✓ seq 1..20 ต่อเนื่อง (1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20)
+   ✓ order_by_seq ตรง expected.json (U1,U2,U3,U4,N1,U5,U6,U7,U8,N2,U9,U10,N3,N4,N5,N6,N7,N8,N9,N10)
+PASS V10 G5 ลองซ้ำ ≤ 3 · ERROR · ส่งใหม่ (4635 ms)
+   ✓ submit → 201
+   ✓ a9_f7_s5_fail2.jpg → OK attempts=3 (คาด OK/3)
+   ✓ a9_f7_s5_poison.jpg → ERROR attempts=3 (คาด ERROR/3)
+   ✓ a9_f7_s5.jpg → OK attempts=1 (คาด OK/1)
+   ✓ resubmit รายการ OK ไม่ได้ → 409
+   ✓ resubmit รายการ ERROR → 201
+   ✓ หลังส่งใหม่ → ERROR attempts=3 seq 2→2
+PASS V11 G6 เพดาน 200 · 429 Retry-After (634 ms)
+   ✓ ปกติ 30×6 + 19 = 199 → รับ (201)
+   ✓ +1 = 200 → 201
+   ✓ +1 = 201 → 429 Retry-After=60 ไม่มีแถวใหม่
+   ✓ P=200 ส่งปกติ 8 → 429 Retry-After=60 (คาด 60)
+   ✓ P=200 ส่งปกติ 9 → 429 Retry-After=120 (คาด 120)
+   ✓ ด่วน 5 ขณะ P=200 → 201
+   ✓ telemetry pending = 200 (คาด 200)
+PASS V12 G8 แก้ผล · สิทธิ์ · เหตุผล ≥ 10 (610 ms)
+   ✓ รายการตั้งต้น ALERT
+   ✓ staff1 แก้ผล → 403
+   ✓ admin1 แก้ผล → 403
+   ✓ ไม่ล็อกอิน แก้ผล → 401
+   ✓ เหตุผล 9 ตัว → 422 สถานะคง ALERT
+   ✓ เหตุผล 10 ตัว (มีช่องว่างหัวท้าย) → 200
+   ✓ เหตุผล 11 ตัว → 200
+   ✓ แก้เป็น ERROR → 422
+   ✓ หลังแก้ status=WARN original_status=ALERT
+   ✓ last_override {"from_status":"OK","to_status":"WARN","reason":"ขวดถูกบัง12","by":"reviewer1","at":"2026-12-20T16:57:28.268Z"}
+PASS V13 G9 อัตราปกติ · G10 สีแดง · G11 CSV (527 ms)
+   ✓ /api/report → 200 rows=2 date=2026-12-20
+   ✓ U1 OK 3 จาก 5 → 60.0 none total=5
+   ✓ U2 INVALID 2 → NA none
+   ✓ CSV header date,unit,total,ok,warn,alert,invalid,error,ok_rate
+   ✓ CSV มีแถว 2026-12-20,U1,5,3,1,1,0,0,60.0
+   ✓ CSV มีแถว 2026-12-20,U2,2,0,0,0,2,0,NA
+   ✓ /report SSR มี report-row U1 60.0 และ U2 NA
+   ✓ วันไม่มีรายการ → 2 แถว NA
+PASS V14 G12 สิทธิ์ หน้า/API/SQL (839 ms)
+   ✓ staff1 เห็น U1
+   ✓ staff2 เห็น U2
+   ✓ reviewer1 เห็น 2
+   ✓ staff1 อ่านรายการ U2 → 403
+   ✓ staff1 อ่านภาพ U2 → 403
+   ✓ anon GET /api/items → 401 (คาด 401)
+   ✓ admin1 GET /api/items → 403 (คาด 403)
+   ✓ staff1 GET /api/report → 403 (คาด 403)
+   ✓ admin1 GET /api/report → 403 (คาด 403)
+   ✓ staff1 GET /api/telemetry → 403 (คาด 403)
+   ✓ reviewer1 GET /api/telemetry → 403 (คาด 403)
+   ✓ reviewer1 POST /api/submit → 403 (คาด 403)
+   ✓ admin1 POST /api/submit → 403 (คาด 403)
+   ✓ anon GET /api/report.csv → 401 (คาด 401)
+   ✓ anon /results → 307 /login
+   ✓ staff1 /report → 307 /login
+   ✓ staff1 /telemetry → 307 /login
+   ✓ reviewer1 /telemetry → 307 /login
+   ✓ reviewer1 /submit → 307 /login
+   ✓ admin1 /results → 307 /login
+   ✓ admin1 /report → 307 /login
+PASS V15 least_conn 2 upstream · upstream_stats (798 ms)
+   ✓ ชุด 30 รายการจบใน 623 ms (≤ 60000)
+   ✓ data-upstream ต่างกัน 2 ค่า: 172.19.0.4:8000 172.19.0.2:8000
+   ✓ ทุกแถวมี request_id
+   ✓ telemetry [["172.19.0.2:8000","up",15],["172.19.0.4:8000","up",15]]
+   ✓ data-upstream ตรงกับ upstream-row
+   ✓ nginx.conf มี least_conn
+PASS V16 failover proxy_next_upstream · connect 2s (14592 ms)
+   ✓ proxy_next_upstream error timeout non_idempotent
+   ✓ proxy_connect_timeout 2s
+   ✓ upstream mock-ai-0 และ mock-ai-1
+   ✓ หยุด mock-ai-1 แล้วส่ง 10 → OK,OK,OK,OK,OK,OK,OK,OK,OK,OK
+   ✓ ทุกรายการสำเร็จครั้งแรก (nginx failover ไม่ใช่ Dispatcher retry): attempts=1,1,1,1,1,1,1,1,1,1
+   ✓ telemetry มี upstream down: [["172.19.0.2:8000","up",10],["172.19.0.4:8000","down",0]]
+   ✓ web ยังตอบหลัง failover
+PASS V17 BUG_MODE =0 (ค่าขอบถูกต้อง) (1487 ms)
+   ✓ BUG-01 a8_f6_s6 → OK (คาด OK)
+   ✓ BUG-02 a20_f20_s6 → INVALID (คาด INVALID)
+   ✓ รายการทั่วไป a9_f6_s6 → OK (OK ทั้งสองโหมด)
+   ✓ BUG-03 G4 → ด4 ป1 ด4 ป1 ด2 ป8 (คาด ด4 ป1 ด4 ป1 ด2 ป8)
+   ✓ /login ไม่บอกว่าเปิด BUG_MODE
+
+SUMMARY 17/17 pass · BASE=http://127.0.0.1:32770
+FAILED: -
+PASS V17 BUG_MODE =1 (ต้องเห็นบั๊ก 3 ข้อ) (1595 ms)
+   ✓ BUG-01 a8_f6_s6 → WARN (คาด WARN)
+   ✓ BUG-02 a20_f20_s6 → OK (คาด OK)
+   ✓ รายการทั่วไป a9_f6_s6 → OK (OK ทั้งสองโหมด)
+   ✓ BUG-03 G4 → ด5 ป1 ด5 ป9 (คาด ด5 ป1 ด5 ป9)
+   ✓ /login ไม่บอกว่าเปิด BUG_MODE
+
+SUMMARY 1/1 pass · BASE=http://127.0.0.1:32771 · --bug
+FAILED: -

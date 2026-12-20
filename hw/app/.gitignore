@@ -1,0 +1,9 @@
+# ห้าม commit ค่าลับ · มีได้เฉพาะ .env.example
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+__pycache__/
+*.pyc
+logs/*.log

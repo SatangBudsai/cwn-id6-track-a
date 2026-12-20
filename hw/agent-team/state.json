@@ -1,0 +1,552 @@
+{
+ "run_id": "cwn6a-20261220-222722",
+ "mode": "run",
+ "goal": "สร้างระบบ CoolerCheck (แทร็ก A นับขวด 3 ยี่ห้อ) ป้ายเครื่อง hw-6a-6ne9uh: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx · mock-ai-0 · mock-ai-1) เปิดด้วย docker compose 3 คำสั่ง และชุด AI: เทรน YOLO11s · FastAPI micro-batching บน 2 GPU · วัดผล · loadgen · failover · Live Training Dashboard ตามสเปกใน /workspace/plans/cwn6a/spec/ ทุกข้อ",
+ "created": "2026-12-20T22:27:22+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 80,
+  "gate_timeout": 0,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "B01": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B01",
+    "depends_on": [],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/cwn6a/app",
+    "timeout": 1200,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (แทร็ก A นับขวด 3 ยี่ห้อ) ป้ายเครื่อง hw-6a-6ne9uh: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx · mock-ai-0 · mock-ai-1) เปิดด้วย docker compose 3 คำสั่ง และชุด AI: เทรน YOLO11s · FastAPI micro-batching บน 2 GPU · วัดผล · loadgen · failover · Live Training Dashboard ตามสเปกใน /workspace/plans/cwn6a/spec/ ทุกข้อ\nคุณรับผิดชอบบล็อก B01 (1 ใน 13 บล็อก): โครง Docker Compose และ Next.js\nรายละเอียดงาน: อ่านก่อนเริ่ม: /workspace/plans/cwn6a/spec/DESIGN.md และ /workspace/plans/cwn6a/spec/REQUIREMENTS.md · สร้าง docker-compose.yml · .env.example (ค่าตาม DESIGN หัวข้อ 7 ส่วนที่ 1) · web/Dockerfile · web/package.json (Next.js App Router + TypeScript + pg ล็อกรุ่นด้วย package-lock.json) · หน้าเปล่าพอร์ต 3430 · /api/health ที่ต่อฐานข้อมูลจริง · healthcheck ทุก service · mount .git แบบอ่านอย่างเดียวตาม DESIGN 6.8 · ห้ามใส่ key หรือรหัสผ่านจริงในไฟล์ใด อ่านจาก environment เท่านั้น · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6a-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน\nไฟล์ผลที่ต้องเขียน: /workspace/plans/cwn6a/app/docker-compose.yml (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/cwn6a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): docker compose config ผ่าน และมี service web db nginx mock-ai-0 mock-ai-1 ครบ\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะไฟล์ที่ระบุในรายละเอียดงานของบล็อกนี้ (ไฟล์หลัก docker-compose.yml)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo1",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo1",
+   "started": "2026-12-20T22:27:25+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "งานเบื้องหลังนั้นเสร็จแล้ว (exit 0) และผมได้ทดสอบกับ cleanup เสร็จไปแล้วก่อนหน้านี้ ไม่มีอะไรต้องทำเพิ่ม\n\nสรุปเดิมยังใช้ได้: เขียน `/workspace/plans/cwn6a/app/docker-compose.yml` (พร้อม `.env.example` และ `web/`) และผ่านเกณฑ์ `docker compose config` กับ service ครบทั้ง 5 ตัว",
+   "error": "",
+   "out": "/workspace/.agent-team/cwn6a-20261220-222722/out/B01.md",
+   "ended": "2026-12-20T22:31:38+07:00",
+   "duration_s": 253.1,
+   "review": null
+  },
+  "B13": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "debate",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B13",
+    "depends_on": [],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/cwn6a/app",
+    "timeout": 1200,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (แทร็ก A นับขวด 3 ยี่ห้อ) ป้ายเครื่อง hw-6a-6ne9uh: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx · mock-ai-0 · mock-ai-1) เปิดด้วย docker compose 3 คำสั่ง และชุด AI: เทรน YOLO11s · FastAPI micro-batching บน 2 GPU · วัดผล · loadgen · failover · Live Training Dashboard ตามสเปกใน /workspace/plans/cwn6a/spec/ ทุกข้อ\nคุณรับผิดชอบบล็อก B13 (1 ใน 13 บล็อก): ค่าคาดหวังของ Dispatcher\nรายละเอียดงาน: อ่าน /workspace/plans/cwn6a/spec/REQUIREMENTS.md /workspace/plans/cwn6a/spec/DESIGN.md หัวข้อ 6 และ /workspace/plans/cwn6a/spec/TEST-DATA.md · คำนวณด้วยมือทีละขั้น ห้ามเดา: (1) ลำดับหยิบงานเมื่อค้างด่วน 4 ปกติ 1 ด่วน 4 ปกติ 1 ด่วน 2 ปกติ 8 ตามตัวอย่างใน TEST-DATA (2) ลำดับเมื่อมีด่วนอย่างเดียว 7 รายการ (3) ลำดับเมื่อ urgent_streak=4 ค้างมาจากรอบก่อนแล้วมีปกติเข้ามา 1 (4) attempts และสถานะสุดท้ายของ fail2 และ poison (5) รับหรือปฏิเสธเมื่อ P+n เท่ากับ 199 200 201 พร้อม Retry-After · โครง JSON: {\"cases\":[{\"id\",\"input\",\"expected\",\"reason\"}]} · ผู้ตัดสินต้องใส่ JSON ฉบับเต็มที่ถูกในช่อง answer\nผลของบล็อกนี้คือเนื้อหาของไฟล์ /workspace/plans/cwn6a/app/web/dispatcher/expected.json — ตอบเป็นเนื้อหาไฟล์ฉบับเต็มในคำตอบ ไม่ต้องเขียนไฟล์เอง (ระบบบันทึกคำตอบที่ถูกลงไฟล์นี้ให้)\nเกณฑ์เสร็จ (ต้องตรวจได้): JSON ล้วน มีครบ 5 กรณี ทุกกรณีมี input expected และ reason ที่อ้างรหัส BR หรือหัวข้อ DESIGN\nห้ามแก้หรือลบไฟล์ใด ๆ ใน app/\nตอบเนื้อหาไฟล์ฉบับเต็มเท่านั้น",
+    "type": "debate",
+    "accounts": [
+     "yolo1",
+     "yolo1"
+    ],
+    "judge": "yolo1",
+    "judge_difficulty": 3,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [],
+   "error": "",
+   "value": "{\n  \"cases\": [\n    {\n      \"id\": \"G4-mixed-u10-n10\",\n      \"input\": {\n        \"rule\": \"G4\",\n        \"setup\": \"POST /api/test/reset (last_seq=0, urgent_streak=0) → POST /api/test/dispatcher {\\\"paused\\\":true} → normal batch 10 items N1..N10 → urgent batch 5 items U1..U5 → urgent batch 5 items U6..U10 → POST /api/test/dispatcher {\\\"paused\\\":false}\",\n        \"queued_before_resume\": { \"urgent\": 10, \"normal\": 10 },\n        \"urgent_streak_start\": 0,\n        \"simulatePicks_args\": [10, 10, 0]\n      },\n      \"expected\": {\n        \"groups\": [\"urgent\", \"urgent\", \"urgent\", \"urgent\", \"normal\", \"urgent\", \"urgent\", \"urgent\", \"urgent\", \"normal\", \"urgent\", \"urgent\", \"normal\", \"normal\", \"normal\", \"normal\", \"normal\", \"normal\", \"normal\", \"normal\"],\n        \"order_by_seq\": [\"U1\", \"U2\", \"U3\", \"U4\", \"N1\", \"U5\", \"U6\", \"U7\", \"U8\", \"N2\", \"U9\", \"U10\", \"N3\", \"N4\", \"N5\", \"N6\", \"N7\", \"N8\", \"N9\", \"N10\"],\n        \"run_lengths\": \"ด4 ป1 ด4 ป1 ด2 ป8\",\n        \"urgent_streak_after_each_pick\": [1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0],\n        \"seq_of_urgent\": [1, 2, 3, 4, 6, 7, 8, 9, 11, 12],\n        \"seq_of_normal\": [5, 10, 13, 14, 15, 16, 17, 18, 19, 20],\n        \"max_urgent_run_while_normal_waiting\": 4,\n        \"all_urgent_seq_less_than_seq_of_N3\": true,\n        \"last_seq_after\": 20,\n        \"urgent_streak_after\": 0\n      },\n      \"reason\": \"G4 (DESIGN 6.3): มีทั้งด่วนและปกติรอ → urgent_streak < 4 ? ด่วน : ปกติ · หยิบด่วน streak+1 หยิบปกติ streak=0 · ขั้นที่ 1–4 streak 0→4 จึงหยิบด่วน U1–U4 · ขั้นที่ 5 streak=4 ต้องหยิบปกติ N1 (streak→0) · ขั้นที่ 6–9 ด่วน U5–U8 (U5 จากชุดแรก U6–U8 จากชุดที่สอง เรียง submitted_at,id) · ขั้นที่ 10 ปกติ N2 · ขั้นที่ 11–12 ด่วน U9–U10 (streak 2 แต่ด่วนหมด) · ขั้นที่ 13–20 ไม่มีด่วนรอ → ปกติ N3–N10 · ตรงตัวอย่าง V9 ใน DESIGN 6.3 และ TEST-DATA หัวข้อ 2 แถว G4 · ในกลุ่มเดียวกันเรียงตามเวลาที่รับ (N1 รับก่อน U1 แต่ G4 เลือกกลุ่มก่อน แล้วจึงเรียงเวลาในกลุ่ม) · seq ให้ใต้ FOR UPDATE บน dispatcher_state จึงเรียงตามลำดับหยิบจริงแม้มีตัวส่ง 16 ตัว\"\n    },\n    {\n      \"id\": \"G4-urgent-only-7\",\n      \"input\": {\n        \"rule\": \"G4\",\n        \"setup\": \"POST /api/test/reset → paused=true → urgent batch 5 items U1..U5 → urgent batch 2 items U6..U7 (ชุดด่วนละไม่เกิน 5 ตาม G3 จึงแบ่ง 5+2) → paused=false · ไม่มีรายการปกติรอเลย\",\n        \"queued_before_resume\": { \"urgent\": 7, \"normal\": 0 },\n        \"urgent_streak_start\": 0,\n        \"simulatePicks_args\": [7, 0, 0]\n      },\n      \"expected\": {\n        \"groups\": [\"urgent\", \"urgent\", \"urgent\", \"urgent\", \"urgent\", \"urgent\", \"urgent\"],\n        \"order_by_seq\": [\"U1\", \"U2\", \"U3\", \"U4\", \"U5\", \"U6\", \"U7\"],\n        \"run_lengths\": \"ด7\",\n        \"urgent_streak_after_each_pick\": [1, 2, 3, 4, 5, 6, 7],\n        \"seq_of_urgent\": [1, 2, 3, 4, 5, 6, 7],\n        \"last_seq_after\": 7,\n        \"urgent_streak_after\": 7,\n        \"violates_G4\": false\n      },\n      \"reason\": \"G4 (DESIGN 6.3): ไม่มีปกติรอ → เลือกกลุ่มด่วนเสมอโดยไม่ดู urgent_streak · ค่าขอบ G4 'ไม่มีปกติรอ → ด่วนติดกันกี่รายการก็ได้' · streak ยังบวก 1 ทุกครั้งที่หยิบด่วน (DESIGN 6.3 'หยิบด่วน → urgent_streak + 1') จึงจบที่ 7 ไม่ถูกตัดที่ 4 · เรียงตาม submitted_at,id ภายในกลุ่ม U1..U7 · ชุดด่วน 5+2 ตาม G3\"\n    },\n    {\n      \"id\": \"G4-carried-streak-4-then-normal-1\",\n      \"input\": {\n        \"rule\": \"G4\",\n        \"setup\": \"รอบก่อนหยิบด่วนติดกัน 4 รายการแล้วหยุด Dispatcher → dispatcher_state: last_seq=4, urgent_streak=4 · ยังค้างด่วน U5,U6,U7 (รับก่อน) · จากนั้นส่งชุดปกติ 1 รายการ N1 (รับทีหลังด่วนทั้งหมด) → paused=false\",\n        \"queued_before_resume\": { \"urgent\": 3, \"normal\": 1 },\n        \"urgent_streak_start\": 4,\n        \"last_seq_start\": 4,\n        \"simulatePicks_args\": [3, 1, 4]\n      },\n      \"expected\": {\n        \"groups\": [\"normal\", \"urgent\", \"urgent\", \"urgent\"],\n        \"order_by_seq\": [\"N1\", \"U5\", \"U6\", \"U7\"],\n        \"seq\": { \"N1\": 5, \"U5\": 6, \"U6\": 7, \"U7\": 8 },\n        \"urgent_streak_after_each_pick\": [0, 1, 2, 3],\n        \"last_seq_after\": 8,\n        \"urgent_streak_after\": 3,\n        \"note_if_no_urgent_waiting\": \"ถ้าไม่มีด่วนค้าง หยิบ N1 เป็น seq 5 และ urgent_streak → 0 เช่นกัน · ถ้า streak ค้างมากกว่า 4 (เช่น 7 จากกรณี G4-urgent-only-7) ผลเหมือนกัน คือรายการถัดไปต้องเป็นปกติ\"\n      },\n      \"reason\": \"G4 (DESIGN 6.3): urgent_streak เก็บถาวรในแถว dispatcher_state (DESIGN 6 · 6.3) ไม่ถูกล้างเมื่อหยุดหรือเปิด Dispatcher (ล้างเฉพาะ /api/test/reset · DESIGN 7 ส่วนที่ 3) · ขั้นที่ 1 มีทั้งคู่รอ และ streak=4 ไม่น้อยกว่า 4 → ต้องหยิบปกติ N1 แม้ด่วนรับก่อน (ค่าขอบ G4 'ด่วนติดกัน 4 → ถัดไปต้องเป็นปกติ') streak→0 seq=last_seq+1=5 · ขั้นที่ 2–4 ไม่มีปกติรอ → ด่วน U5–U7 streak 1,2,3 seq 6–8 · หากหยิบด่วนก่อนจะเป็นด่วนติดกัน 5 ขณะมีปกติรอ = ผิดกติกา G4\"\n    },\n    {\n      \"id\": \"G5-fail2-poison-ok\",\n      \"input\": {\n        \"rule\": \"G5\",\n        \"setup\": \"POST /api/test/reset → ชุดเดียวกัน (ปกติ) 3 ไฟล์ · mock: 'poison' → HTTP 500 ทุกครั้ง · 'fail2' → HTTP 500 เมื่อ X-Attempt=1 หรือ 2 และตอบปกติเมื่อ X-Attempt=3\",\n        \"files\": [\"a9_f7_s5_fail2.jpg\", \"a9_f7_s5_poison.jpg\", \"a9_f7_s5.jpg\"]\n      },\n      \"expected\": {\n        \"items\": [\n          {\n            \"file\": \"a9_f7_s5_fail2.jpg\",\n            \"x_attempt_sent\": [1, 2, 3],\n            \"http_per_attempt\": [500, 500, 200],\n            \"attempts\": 3,\n            \"status\": \"OK\",\n            \"cola\": 9, \"fanta\": 7, \"sprite\": 5, \"total\": 21,\n            \"seq_count\": 1\n          },\n          {\n            \"file\": \"a9_f7_s5_poison.jpg\",\n            \"x_attempt_sent\": [1, 2, 3],\n            \"http_per_attempt\": [500, 500, 500],\n            \"attempts\": 3,\n            \"status\": \"ERROR\",\n            \"fourth_attempt\": false,\n            \"seq_count\": 1,\n            \"resubmit_allowed\": true\n          },\n          {\n            \"file\": \"a9_f7_s5.jpg\",\n            \"x_attempt_sent\": [1],\n            \"http_per_attempt\": [200],\n            \"attempts\": 1,\n            \"status\": \"OK\",\n            \"cola\": 9, \"fanta\": 7, \"sprite\": 5, \"total\": 21,\n            \"seq_count\": 1\n          }\n        ]\n      },\n      \"reason\": \"G5 (DESIGN 6.4): attempts+1 บันทึกก่อนส่งทุกครั้งและแนบ X-Attempt · ไม่สำเร็จ (HTTP ไม่ใช่ 200) และยังไม่ครบ 3 → รอ 300 ms ส่งใหม่โดยตัวส่งเดิม ไม่กลับเข้าคิว seq จึงไม่เปลี่ยน · fail2: ครั้ง 1 500 → ครั้ง 2 500 → ครั้ง 3 200 → attempts=3 ได้ผลปกติ · poison: 500 สามครั้ง → ครบ 3 → ERROR attempts=3 ห้ามมีครั้งที่ 4 (ค่าขอบ G5) · ผู้ส่งงานส่ง ERROR ใหม่ได้ (FR-04 · DESIGN 6.4) · สถานะจาก a9_f7_s5: T=9+7+5=21 ≥ 20 → R1 OK · N=5 ไม่ใช่ 0 (R2 ไม่เข้า) ไม่ใช่ 1–2 (R3 ไม่เข้า) · T ไม่ใช่ 0 และไม่เกิน 45 (R4 ไม่เข้า) → G7 ได้ OK · ตรง TEST-DATA หัวข้อ 2 แถว G5: OK attempts 3 · ERROR attempts 3 · OK attempts 1\"\n    },\n    {\n      \"id\": \"G6-cap-199-200-201\",\n      \"input\": {\n        \"rule\": \"G6\",\n        \"setup\": \"POST /api/test/reset → paused=true (P ไม่ลดระหว่างทดสอบ) → ส่งชุดปกติตามลำดับ: 30 ×6 → 19 → 1 → 1 → ชุดด่วน 5 · แล้วกรณีสูตร: ที่ P=200 ส่งชุดปกติ 8 และ 9\",\n        \"steps\": [\n          { \"step\": 1, \"batch\": \"normal\", \"n\": 30, \"P_before\": 0 },\n          { \"step\": 2, \"batch\": \"normal\", \"n\": 30, \"P_before\": 30 },\n          { \"step\": 3, \"batch\": \"normal\", \"n\": 30, \"P_before\": 60 },\n          { \"step\": 4, \"batch\": \"normal\", \"n\": 30, \"P_before\": 90 },\n          { \"step\": 5, \"batch\": \"normal\", \"n\": 30, \"P_before\": 120 },\n          { \"step\": 6, \"batch\": \"normal\", \"n\": 30, \"P_before\": 150 },\n          { \"step\": 7, \"batch\": \"normal\", \"n\": 19, \"P_before\": 180 },\n          { \"step\": 8, \"batch\": \"normal\", \"n\": 1, \"P_before\": 199 },\n          { \"step\": 9, \"batch\": \"normal\", \"n\": 1, \"P_before\": 200 },\n          { \"step\": 10, \"batch\": \"urgent\", \"n\": 5, \"P_before\": 200 },\n          { \"step\": 11, \"batch\": \"normal\", \"n\": 8, \"P_before\": 200 },\n          { \"step\": 12, \"batch\": \"normal\", \"n\": 9, \"P_before\": 200 }\n        ]\n      },\n      \"expected\": {\n        \"results\": [\n          { \"step\": 1, \"P_plus_n\": 30, \"http\": 201, \"accepted\": true, \"P_after\": 30 },\n          { \"step\": 2, \"P_plus_n\": 60, \"http\": 201, \"accepted\": true, \"P_after\": 60 },\n          { \"step\": 3, \"P_plus_n\": 90, \"http\": 201, \"accepted\": true, \"P_after\": 90 },\n          { \"step\": 4, \"P_plus_n\": 120, \"http\": 201, \"accepted\": true, \"P_after\": 120 },\n          { \"step\": 5, \"P_plus_n\": 150, \"http\": 201, \"accepted\": true, \"P_after\": 150 },\n          { \"step\": 6, \"P_plus_n\": 180, \"http\": 201, \"accepted\": true, \"P_after\": 180 },\n          { \"step\": 7, \"P_plus_n\": 199, \"http\": 201, \"accepted\": true, \"P_after\": 199 },\n          { \"step\": 8, \"P_plus_n\": 200, \"http\": 201, \"accepted\": true, \"P_after\": 200 },\n          { \"step\": 9, \"P_plus_n\": 201, \"http\": 429, \"accepted\": false, \"retry_after\": 60, \"minutes\": 1, \"rows_inserted\": 0, \"P_after\": 200 },\n          { \"step\": 10, \"P_plus_n\": null, \"http\": 201, \"accepted\": true, \"counted_in_P\": false, \"P_after\": 200 },\n          { \"step\": 11, \"P_plus_n\": 208, \"http\": 429, \"accepted\": false, \"retry_after\": 60, \"minutes\": 1, \"rows_inserted\": 0, \"P_after\": 200 },\n          { \"step\": 12, \"P_plus_n\": 209, \"http\": 429, \"accepted\": false, \"retry_after\": 120, \"minutes\": 2, \"rows_inserted\": 0, \"P_after\": 200 }\n        ],\n        \"summary\": \"199 → รับ · 200 → รับ · 201 → 429 Retry-After: 60 · ด่วน 5 → รับ · เกิน 8 → 60 · เกิน 9 → 120\"\n      },\n      \"reason\": \"G6 (DESIGN 6.2): P = count(items ปกติ ที่ QUEUED+PROCESSING) ใต้ pg_advisory_xact_lock(3430) · รับเมื่อ P+n ≤ 200 · 30×6=180 ทุกขั้น ≤ 200 รับ · 180+19=199 ≤ 200 รับ · 199+1=200 ≤ 200 รับ (เท่ากับเส้น) · 200+1=201 > 200 → 429 ไม่บันทึกแถว Retry-After = max(60, ⌈(201−200)/8⌉×60) = max(60, 1×60) = 60 · ชุดด่วนไม่ถูกนับใน P และไม่ถูกปฏิเสธด้วย G6 (ผ่าน G3 เพราะ 5 ≤ 5) → รับ P คง 200 · สูตร: เกิน 8 → ⌈8/8⌉=1 → 60 · เกิน 9 → ⌈9/8⌉=2 → 120 · ตรง TEST-DATA หัวข้อ 2 แถว G6 และ G6 สูตร · FR-03 · Dispatcher ถูกหยุดจึงไม่มีรายการเปลี่ยนสถานะออกจาก QUEUED ระหว่างทดสอบ\"\n    }\n  ]\n}",
+   "started": "2026-12-20T23:36:17+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "judge": {
+    "account": "yolo1",
+    "verdict": {
+     "winner": "both",
+     "answer": "{\n  \"cases\": [\n    {\n      \"id\": \"G4-mixed-u10-n10\",\n      \"input\": {\n        \"rule\": \"G4\",\n        \"setup\": \"POST /api/test/reset (last_seq=0, urgent_streak=0) → POST /api/test/dispatcher {\\\"paused\\\":true} → normal batch 10 items N1..N10 → urgent batch 5 items U1..U5 → urgent batch 5 items U6..U10 → POST /api/test/dispatcher {\\\"paused\\\":false}\",\n        \"queued_before_resume\": { \"urgent\": 10, \"normal\": 10 },\n        \"urgent_streak_start\": 0,\n        \"simulatePicks_args\": [10, 10, 0]\n      },\n      \"expected\": {\n        \"groups\": [\"urgent\", \"urgent\", \"urgent\", \"urgent\", \"normal\", \"urgent\", \"urgent\", \"urgent\", \"urgent\", \"normal\", \"urgent\", \"urgent\", \"normal\", \"normal\", \"normal\", \"normal\", \"normal\", \"normal\", \"normal\", \"normal\"],\n        \"order_by_seq\": [\"U1\", \"U2\", \"U3\", \"U4\", \"N1\", \"U5\", \"U6\", \"U7\", \"U8\", \"N2\", \"U9\", \"U10\", \"N3\", \"N4\", \"N5\", \"N6\", \"N7\", \"N8\", \"N9\", \"N10\"],\n        \"run_lengths\": \"ด4 ป1 ด4 ป1 ด2 ป8\",\n        \"urgent_streak_after_each_pick\": [1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0],\n        \"seq_of_urgent\": [1, 2, 3, 4, 6, 7, 8, 9, 11, 12],\n        \"seq_of_normal\": [5, 10, 13, 14, 15, 16, 17, 18, 19, 20],\n        \"max_urgent_run_while_normal_waiting\": 4,\n        \"all_urgent_seq_less_than_seq_of_N3\": true,\n        \"last_seq_after\": 20,\n        \"urgent_streak_after\": 0\n      },\n      \"reason\": \"G4 (DESIGN 6.3): มีทั้งด่วนและปกติรอ → urgent_streak < 4 ? ด่วน : ปกติ · หยิบด่วน streak+1 หยิบปกติ streak=0 · ขั้นที่ 1–4 streak 0→4 จึงหยิบด่วน U1–U4 · ขั้นที่ 5 streak=4 ต้องหยิบปกติ N1 (streak→0) · ขั้นที่ 6–9 ด่วน U5–U8 (U5 จากชุดแรก U6–U8 จากชุดที่สอง เรียง submitted_at,id) · ขั้นที่ 10 ปกติ N2 · ขั้นที่ 11–12 ด่วน U9–U10 (streak 2 แต่ด่วนหมด) · ขั้นที่ 13–20 ไม่มีด่วนรอ → ปกติ N3–N10 · ตรงตัวอย่าง V9 ใน DESIGN 6.3 และ TEST-DATA หัวข้อ 2 แถว G4 · ในกลุ่มเดียวกันเรียงตามเวลาที่รับ (N1 รับก่อน U1 แต่ G4 เลือกกลุ่มก่อน แล้วจึงเรียงเวลาในกลุ่ม) · seq ให้ใต้ FOR UPDATE บน dispatcher_state จึงเรียงตามลำดับหยิบจริงแม้มีตัวส่ง 16 ตัว\"\n    },\n    {\n      \"id\": \"G4-urgent-only-7\",\n      \"input\": {\n        \"rule\": \"G4\",\n        \"setup\": \"POST /api/test/reset → paused=true → urgent batch 5 items U1..U5 → urgent batch 2 items U6..U7 (ชุดด่วนละไม่เกิน 5 ตาม G3 จึงแบ่ง 5+2) → paused=false · ไม่มีรายการปกติรอเลย\",\n        \"queued_before_resume\": { \"urgent\": 7, \"normal\": 0 },\n        \"urgent_streak_start\": 0,\n        \"simulatePicks_args\": [7, 0, 0]\n      },\n      \"expected\": {\n        \"groups\": [\"urgent\", \"urgent\", \"urgent\", \"urgent\", \"urgent\", \"urgent\", \"urgent\"],\n        \"order_by_seq\": [\"U1\", \"U2\", \"U3\", \"U4\", \"U5\", \"U6\", \"U7\"],\n        \"run_lengths\": \"ด7\",\n        \"urgent_streak_after_each_pick\": [1, 2, 3, 4, 5, 6, 7],\n        \"seq_of_urgent\": [1, 2, 3, 4, 5, 6, 7],\n        \"last_seq_after\": 7,\n        \"urgent_streak_after\": 7,\n        \"violates_G4\": false\n      },\n      \"reason\": \"G4 (DESIGN 6.3): ไม่มีปกติรอ → เลือกกลุ่มด่วนเสมอโดยไม่ดู urgent_streak · ค่าขอบ G4 'ไม่มีปกติรอ → ด่วนติดกันกี่รายการก็ได้' · streak ยังบวก 1 ทุกครั้งที่หยิบด่วน (DESIGN 6.3 'หยิบด่วน → urgent_streak + 1') จึงจบที่ 7 ไม่ถูกตัดที่ 4 · เรียงตาม submitted_at,id ภายในกลุ่ม U1..U7 · ชุดด่วน 5+2 ตาม G3\"\n    },\n    {\n      \"id\": \"G4-carried-streak-4-then-normal-1\",\n      \"input\": {\n        \"rule\": \"G4\",\n        \"setup\": \"รอบก่อนหยิบด่วนติดกัน 4 รายการแล้วหยุด Dispatcher → dispatcher_state: last_seq=4, urgent_streak=4 · ยังค้างด่วน U5,U6,U7 (รับก่อน) · จากนั้นส่งชุดปกติ 1 รายการ N1 (รับทีหลังด่วนทั้งหมด) → paused=false\",\n        \"queued_before_resume\": { \"urgent\": 3, \"normal\": 1 },\n        \"urgent_streak_start\": 4,\n        \"last_seq_start\": 4,\n        \"simulatePicks_args\": [3, 1, 4]\n      },\n      \"expected\": {\n        \"groups\": [\"normal\", \"urgent\", \"urgent\", \"urgent\"],\n        \"order_by_seq\": [\"N1\", \"U5\", \"U6\", \"U7\"],\n        \"seq\": { \"N1\": 5, \"U5\": 6, \"U6\": 7, \"U7\": 8 },\n        \"urgent_streak_after_each_pick\": [0, 1, 2, 3],\n        \"last_seq_after\": 8,\n        \"urgent_streak_after\": 3,\n        \"note_if_no_urgent_waiting\": \"ถ้าไม่มีด่วนค้าง หยิบ N1 เป็น seq 5 และ urgent_streak → 0 เช่นกัน · ถ้า streak ค้างมากกว่า 4 (เช่น 7 จากกรณี G4-urgent-only-7) ผลเหมือนกัน คือรายการถัดไปต้องเป็นปกติ\"\n      },\n      \"reason\": \"G4 (DESIGN 6.3): urgent_streak เก็บถาวรในแถว dispatcher_state (DESIGN 6 · 6.3) ไม่ถูกล้างเมื่อหยุดหรือเปิด Dispatcher (ล้างเฉพาะ /api/test/reset · DESIGN 7 ส่วนที่ 3) · ขั้นที่ 1 มีทั้งคู่รอ และ streak=4 ไม่น้อยกว่า 4 → ต้องหยิบปกติ N1 แม้ด่วนรับก่อน (ค่าขอบ G4 'ด่วนติดกัน 4 → ถัดไปต้องเป็นปกติ') streak→0 seq=last_seq+1=5 · ขั้นที่ 2–4 ไม่มีปกติรอ → ด่วน U5–U7 streak 1,2,3 seq 6–8 · หากหยิบด่วนก่อนจะเป็นด่วนติดกัน 5 ขณะมีปกติรอ = ผิดกติกา G4\"\n    },\n    {\n      \"id\": \"G5-fail2-poison-ok\",\n      \"input\": {\n        \"rule\": \"G5\",\n        \"setup\": \"POST /api/test/reset → ชุดเดียวกัน (ปกติ) 3 ไฟล์ · mock: 'poison' → HTTP 500 ทุกครั้ง · 'fail2' → HTTP 500 เมื่อ X-Attempt=1 หรือ 2 และตอบปกติเมื่อ X-Attempt=3\",\n        \"files\": [\"a9_f7_s5_fail2.jpg\", \"a9_f7_s5_poison.jpg\", \"a9_f7_s5.jpg\"]\n      },\n      \"expected\": {\n        \"items\": [\n          {\n            \"file\": \"a9_f7_s5_fail2.jpg\",\n            \"x_attempt_sent\": [1, 2, 3],\n            \"http_per_attempt\": [500, 500, 200],\n            \"attempts\": 3,\n            \"status\": \"OK\",\n            \"cola\": 9, \"fanta\": 7, \"sprite\": 5, \"total\": 21,\n            \"seq_count\": 1\n          },\n          {\n            \"file\": \"a9_f7_s5_poison.jpg\",\n            \"x_attempt_sent\": [1, 2, 3],\n            \"http_per_attempt\": [500, 500, 500],\n            \"attempts\": 3,\n            \"status\": \"ERROR\",\n            \"fourth_attempt\": false,\n            \"seq_count\": 1,\n            \"resubmit_allowed\": true\n          },\n          {\n            \"file\": \"a9_f7_s5.jpg\",\n            \"x_attempt_sent\": [1],\n            \"http_per_attempt\": [200],\n            \"attempts\": 1,\n            \"status\": \"OK\",\n            \"cola\": 9, \"fanta\": 7, \"sprite\": 5, \"total\": 21,\n            \"seq_count\": 1\n          }\n        ]\n      },\n      \"reason\": \"G5 (DESIGN 6.4): attempts+1 บันทึกก่อนส่งทุกครั้งและแนบ X-Attempt · ไม่สำเร็จ (HTTP ไม่ใช่ 200) และยังไม่ครบ 3 → รอ 300 ms ส่งใหม่โดยตัวส่งเดิม ไม่กลับเข้าคิว seq จึงไม่เปลี่ยน · fail2: ครั้ง 1 500 → ครั้ง 2 500 → ครั้ง 3 200 → attempts=3 ได้ผลปกติ · poison: 500 สามครั้ง → ครบ 3 → ERROR attempts=3 ห้ามมีครั้งที่ 4 (ค่าขอบ G5) · ผู้ส่งงานส่ง ERROR ใหม่ได้ (FR-04 · DESIGN 6.4) · สถานะจาก a9_f7_s5: T=9+7+5=21 ≥ 20 → R1 OK · N=5 ไม่ใช่ 0 (R2 ไม่เข้า) ไม่ใช่ 1–2 (R3 ไม่เข้า) · T ไม่ใช่ 0 และไม่เกิน 45 (R4 ไม่เข้า) → G7 ได้ OK · ตรง TEST-DATA หัวข้อ 2 แถว G5: OK attempts 3 · ERROR attempts 3 · OK attempts 1\"\n    },\n    {\n      \"id\": \"G6-cap-199-200-201\",\n      \"input\": {\n        \"rule\": \"G6\",\n        \"setup\": \"POST /api/test/reset → paused=true (P ไม่ลดระหว่างทดสอบ) → ส่งชุดปกติตามลำดับ: 30 ×6 → 19 → 1 → 1 → ชุดด่วน 5 · แล้วกรณีสูตร: ที่ P=200 ส่งชุดปกติ 8 และ 9\",\n        \"steps\": [\n          { \"step\": 1, \"batch\": \"normal\", \"n\": 30, \"P_before\": 0 },\n          { \"step\": 2, \"batch\": \"normal\", \"n\": 30, \"P_before\": 30 },\n          { \"step\": 3, \"batch\": \"normal\", \"n\": 30, \"P_before\": 60 },\n          { \"step\": 4, \"batch\": \"normal\", \"n\": 30, \"P_before\": 90 },\n          { \"step\": 5, \"batch\": \"normal\", \"n\": 30, \"P_before\": 120 },\n          { \"step\": 6, \"batch\": \"normal\", \"n\": 30, \"P_before\": 150 },\n          { \"step\": 7, \"batch\": \"normal\", \"n\": 19, \"P_before\": 180 },\n          { \"step\": 8, \"batch\": \"normal\", \"n\": 1, \"P_before\": 199 },\n          { \"step\": 9, \"batch\": \"normal\", \"n\": 1, \"P_before\": 200 },\n          { \"step\": 10, \"batch\": \"urgent\", \"n\": 5, \"P_before\": 200 },\n          { \"step\": 11, \"batch\": \"normal\", \"n\": 8, \"P_before\": 200 },\n          { \"step\": 12, \"batch\": \"normal\", \"n\": 9, \"P_before\": 200 }\n        ]\n      },\n      \"expected\": {\n        \"results\": [\n          { \"step\": 1, \"P_plus_n\": 30, \"http\": 201, \"accepted\": true, \"P_after\": 30 },\n          { \"step\": 2, \"P_plus_n\": 60, \"http\": 201, \"accepted\": true, \"P_after\": 60 },\n          { \"step\": 3, \"P_plus_n\": 90, \"http\": 201, \"accepted\": true, \"P_after\": 90 },\n          { \"step\": 4, \"P_plus_n\": 120, \"http\": 201, \"accepted\": true, \"P_after\": 120 },\n          { \"step\": 5, \"P_plus_n\": 150, \"http\": 201, \"accepted\": true, \"P_after\": 150 },\n          { \"step\": 6, \"P_plus_n\": 180, \"http\": 201, \"accepted\": true, \"P_after\": 180 },\n          { \"step\": 7, \"P_plus_n\": 199, \"http\": 201, \"accepted\": true, \"P_after\": 199 },\n          { \"step\": 8, \"P_plus_n\": 200, \"http\": 201, \"accepted\": true, \"P_after\": 200 },\n          { \"step\": 9, \"P_plus_n\": 201, \"http\": 429, \"accepted\": false, \"retry_after\": 60, \"minutes\": 1, \"rows_inserted\": 0, \"P_after\": 200 },\n          { \"step\": 10, \"P_plus_n\": null, \"http\": 201, \"accepted\": true, \"counted_in_P\": false, \"P_after\": 200 },\n          { \"step\": 11, \"P_plus_n\": 208, \"http\": 429, \"accepted\": false, \"retry_after\": 60, \"minutes\": 1, \"rows_inserted\": 0, \"P_after\": 200 },\n          { \"step\": 12, \"P_plus_n\": 209, \"http\": 429, \"accepted\": false, \"retry_after\": 120, \"minutes\": 2, \"rows_inserted\": 0, \"P_after\": 200 }\n        ],\n        \"summary\": \"199 → รับ · 200 → รับ · 201 → 429 Retry-After: 60 · ด่วน 5 → รับ · เกิน 8 → 60 · เกิน 9 → 120\"\n      },\n      \"reason\": \"G6 (DESIGN 6.2): P = count(items ปกติ ที่ QUEUED+PROCESSING) ใต้ pg_advisory_xact_lock(3430) · รับเมื่อ P+n ≤ 200 · 30×6=180 ทุกขั้น ≤ 200 รับ · 180+19=199 ≤ 200 รับ · 199+1=200 ≤ 200 รับ (เท่ากับเส้น) · 200+1=201 > 200 → 429 ไม่บันทึกแถว Retry-After = max(60, ⌈(201−200)/8⌉×60) = max(60, 1×60) = 60 · ชุดด่วนไม่ถูกนับใน P และไม่ถูกปฏิเสธด้วย G6 (ผ่าน G3 เพราะ 5 ≤ 5) → รับ P คง 200 · สูตร: เกิน 8 → ⌈8/8⌉=1 → 60 · เกิน 9 → ⌈9/8⌉=2 → 120 · ตรง TEST-DATA หัวข้อ 2 แถว G6 และ G6 สูตร · FR-03 · Dispatcher ถูกหยุดจึงไม่มีรายการเปลี่ยนสถานะออกจาก QUEUED ระหว่างทดสอบ\"\n    }\n  ]\n}",
+     "reason": "ตรวจด้วยมือเทียบกับ REQUIREMENTS G3–G6, DESIGN 6.2–6.4, DESIGN 7 ส่วนที่ 3 และ TEST-DATA หัวข้อ 2 แล้ว A และ B ได้ค่าตรงกันทุกจุด ไม่พบค่าผิด สเปกนี้ใช้รหัสกติกา G (ไม่มีรหัส BR) ทั้งสองคำตอบจึงอ้าง G และหัวข้อ DESIGN ซึ่งตรงเจตนาของเกณฑ์ (1) ปกติ 10 + ด่วน 10 (streak เริ่ม 0) ได้ ด4 ป1 ด4 ป1 ด2 ป8 seq ของด่วนคือ 1–4, 6–9, 11–12 จึงน้อยกว่า seq 13 ของปกติรายการที่ 3 (2) ไม่มีปกติรอ → หยิบด่วน 7 รายการติดกัน streak นับขึ้นถึง 7 ไม่ถูกจำกัดที่ 4 และไม่ผิด G4 (3) streak=4 ค้างมาจากรอบก่อน แล้วมีปกติ 1 รายการ → ต้องหยิบปกติเป็น seq 5 ก่อน แม้ปกติรายการนั้นรับทีหลัง แล้วจึงหยิบด่วนต่อ (4) fail2 ได้ 500, 500, 200 → OK attempts 3 (T=21, N=5 → OK) · poison ได้ 500 สามครั้ง → ERROR attempts 3 ไม่มีครั้งที่ 4 · ไฟล์ปกติ → OK attempts 1 ค่าของ mock ตรงกับ DESIGN 7 ส่วนที่ 3 (5) P+n = 199 → 201 รับ · 200 → 201 รับ · 201 → 429 Retry-After 60 · ชุดด่วนยังรับ · ที่ P=200 ส่ง 8 → 60 และส่ง 9 → 120 ทั้งสองคำตอบเป็น JSON ที่ parse ได้ มีครบ 5 กรณี และทุกกรณีมี id, input, expected, reason ความต่างมีจุดเดียว: กรณี 3 ของ A ใช้ด่วนค้าง 2 รายการ ส่วน B ใช้ 3 รายการ ทั้งสองแบบถูก เลือกเนื้อหาของ B ไปบันทึกเพราะมี simulatePicks_args ที่ตรงกับ simulatePicks ใน web/lib/rules.ts (B ระบุว่ารันฟังก์ชันนี้แล้วได้ผลตรงกัน) และตรงกับที่ B เขียนไว้บนกระดานแล้ว (simulatePicks(3,1,4)) ทำให้ไม่ขัดกัน ข้อสังเกต: ไฟล์ของ B มีข้อความนำหน้าและครอบด้วย code fence แต่ answer นี้ใส่เฉพาะ JSON ล้วน"
+    }
+   },
+   "out": "/workspace/.agent-team/cwn6a-20261220-222722/out/B13.md",
+   "ended": "2026-12-20T23:39:51+07:00",
+   "duration_s": 213.9,
+   "review": null
+  },
+  "B03": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B03",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/cwn6a/app",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (แทร็ก A นับขวด 3 ยี่ห้อ) ป้ายเครื่อง hw-6a-6ne9uh: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx · mock-ai-0 · mock-ai-1) เปิดด้วย docker compose 3 คำสั่ง และชุด AI: เทรน YOLO11s · FastAPI micro-batching บน 2 GPU · วัดผล · loadgen · failover · Live Training Dashboard ตามสเปกใน /workspace/plans/cwn6a/spec/ ทุกข้อ\nคุณรับผิดชอบบล็อก B03 (1 ใน 13 บล็อก): Schema PostgreSQL และ seed\nรายละเอียดงาน: อ่านก่อนเริ่ม: /workspace/plans/cwn6a/spec/DESIGN.md และ /workspace/plans/cwn6a/spec/REQUIREMENTS.md · สร้าง web/db/schema.sql ตาม ER หัวข้อ 2 (index สำหรับ status+urgent+submitted_at และ unit+submitted_at) · web/db/migrate.ts รันตอนเริ่มเว็บ · seed 4 บัญชีด้วยรหัสผ่านที่ hash แล้ว เฉพาะ AI_MODE=mock · web/lib/db.ts (pool ใน globalThis) · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6a-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน\nไฟล์ผลที่ต้องเขียน: /workspace/plans/cwn6a/app/web/db/schema.sql (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/cwn6a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): รันซ้ำ 2 ครั้งบนฐานข้อมูลเปล่าและฐานข้อมูลเดิมไม่ error และมี 4 บัญชีเมื่อ AI_MODE=mock\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/cwn6a/app/docker-compose.yml (ผลของ B01: โครง Docker Compose และ Next.js)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะไฟล์ที่ระบุในรายละเอียดงานของบล็อกนี้ (ไฟล์หลัก web/db/schema.sql)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo1",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-20T22:31:39+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `/workspace/plans/cwn6a/app/web/db/schema.sql` และ `/workspace/plans/cwn6a/app/web/db/migrate.ts` แล้ว ผ่านเกณฑ์เสร็จ: ผมรัน migrate 2 ครั้งติดกันบน Postgres 16 ชั่วคราวที่เป็นฐานเปล่า แล้วรันอีก 2 ครั้งบนฐานเดิม ไม่มี error และได้ 4 บัญชีเมื่อ `AI_MODE=mock` ส่วน `lib/db.ts` ของ B01 ใช้ pool ใน globalThis อยู่แล้ว ผมเลยไม่ได้แก้\n\nผมยังไม่ได้ทดสอบกรณีฐานเปล่าที่ `AI_MODE=gpu` เพราะไม่ได้สร้างฐานเปล่าให้รอบนั้น จึงยังไม่ได้ยืนยันตรง ๆ ว่าไม่มี seed ในโหมดนั้น ผมเขียนโค้ดให้ seed เฉพาะโหมด mock เท่านั้น\n\n`migrate()` ยังไม่ได้ถูกเรียกตอนเริ่มเว็บ ต้องให้บล็อกที่ดูแล `instrumentation.ts` หรือ health เรียกมัน เพราะ `/api/health` ต้องรอให้ migrate เสร็จก่อนจึงตอบ 200",
+   "error": "",
+   "out": "/workspace/.agent-team/cwn6a-20261220-222722/out/B03.md",
+   "ended": "2026-12-20T22:33:00+07:00",
+   "duration_s": 81.2,
+   "review": null
+  },
+  "B04": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B04",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/cwn6a/app",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (แทร็ก A นับขวด 3 ยี่ห้อ) ป้ายเครื่อง hw-6a-6ne9uh: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx · mock-ai-0 · mock-ai-1) เปิดด้วย docker compose 3 คำสั่ง และชุด AI: เทรน YOLO11s · FastAPI micro-batching บน 2 GPU · วัดผล · loadgen · failover · Live Training Dashboard ตามสเปกใน /workspace/plans/cwn6a/spec/ ทุกข้อ\nคุณรับผิดชอบบล็อก B04 (1 ใน 13 บล็อก): กติกาธุรกิจและ unit test ทุกค่าขอบ\nรายละเอียดงาน: อ่านก่อนเริ่ม: /workspace/plans/cwn6a/spec/DESIGN.md และ /workspace/plans/cwn6a/spec/REQUIREMENTS.md · และ /workspace/plans/cwn6a/spec/TEST-DATA.md /workspace/plans/cwn6a/spec/BUGS-SECRET.md · เขียน web/lib/rules.ts เป็นฟังก์ชันบริสุทธิ์: R1–R4 · G7 · ตรวจ G1 G2 G3 · เลือกกลุ่มของ G4 จาก urgent_streak · Retry-After ของ G6 · ความยาวเหตุผล G8 · อัตราปกติ G9 และสีแดง G10 คิดด้วยจำนวนเต็ม · วันตาม Asia/Bangkok · CSV G11 · ตารางสิทธิ์ G12 · web/lib/rules.test.ts ใช้ node:test · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6a-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน\nไฟล์ผลที่ต้องเขียน: /workspace/plans/cwn6a/app/web/lib/rules.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/cwn6a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): unit test ครบทุกแถวของ TEST-DATA.md ผ่านทั้งหมด และ BUG_MODE=1 ทำให้ผิดเฉพาะ 3 จุดใน BUGS-SECRET.md\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/cwn6a/app/docker-compose.yml (ผลของ B01: โครง Docker Compose และ Next.js)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะไฟล์ที่ระบุในรายละเอียดงานของบล็อกนี้ (ไฟล์หลัก web/lib/rules.ts)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo1",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-20T22:31:39+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "I wrote `/workspace/plans/cwn6a/app/web/lib/rules.ts` and its tests in `web/lib/rules.test.ts`. Both done-criteria pass: `node --test web/lib/rules.test.ts` passes 46/46, covering every row of TEST-DATA.md. With `BUG_MODE=1`, only tests that hit BUG-01, BUG-02 and BUG-03 fail. That is 5 tests, not 3, because TC-PRI-2 (T=46) also hits BUG-02 and TC-G4-2 (streak 4) also hits BUG-03. TypeScript strict type-checking passes too.\n\n- **Status:** `computeStatus({cola,fanta,sprite})` returns the status (R1–R4 + G7); `countBoxes(boxes, conf_threshold)` builds the answer from the AI's boxes.\n- **Submit:** `validateBatch(files[{name,size,head}], urgent)` checks G1→G2→G3 and returns 422 on failure. `checkQueueCap(P, n, urgent)` returns `{ok:false, httpStatus:429, retryAfter, minutes}` when the queue is over the cap.\n- **Dispatcher:** `chooseGroup(urgentWaiting, normalWaiting, urgent_streak)` and `nextUrgentStreak()` handle G4; `afterFailure(attempts)` and `isSuccessfulAttempt()` handle G5.\n- **Override:** `validateOverride(role, toStatus, reason)` returns 401, 403 or 422 when it fails.\n- **Report:** `buildReport(date, byUnit)` and `buildReportRow()` give `okRate` (e.g. `'60.0'` or `'NA'`) and `dataAlert`. `countStatuses()` counts final statuses only. `toCsv(rows)` produces the CSV (G11). For dates, `bangkokDate()` gives the day of an item and `bangkokDayRange(date)` gives the time range to use in SQL.\n- **Permissions (G12):** `can`, `authorize` (null means allowed, otherwise 401 or 403), `canAccessPage`, `homePath`, and `resultScope(user)` (`'all'` or `['U1']`, used for `WHERE unit`).",
+   "error": "",
+   "out": "/workspace/.agent-team/cwn6a-20261220-222722/out/B04.md",
+   "ended": "2026-12-20T22:38:48+07:00",
+   "duration_s": 428.9,
+   "review": null
+  },
+  "B09": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B09",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/cwn6a/app",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (แทร็ก A นับขวด 3 ยี่ห้อ) ป้ายเครื่อง hw-6a-6ne9uh: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx · mock-ai-0 · mock-ai-1) เปิดด้วย docker compose 3 คำสั่ง และชุด AI: เทรน YOLO11s · FastAPI micro-batching บน 2 GPU · วัดผล · loadgen · failover · Live Training Dashboard ตามสเปกใน /workspace/plans/cwn6a/spec/ ทุกข้อ\nคุณรับผิดชอบบล็อก B09 (1 ใน 13 บล็อก): เตรียมข้อมูล เทรน และวัด validation\nรายละเอียดงาน: อ่าน /workspace/plans/cwn6a/spec/PROBLEM.md หัวข้อ 2 3 6 และ /workspace/plans/cwn6a/spec/README_hw.md หัวข้อ 'รูปแบบของไฟล์ผล' · สร้าง ai/train/prepare_data.py train.py eval_val.py · SEED คิดจาก NONCE · เขียน split.json train-config.json train-log.csv (ทุก optimizer step) val-log.csv (ทุก epoch) model-card.json curves.png DATA-CARD.md · หยุดเองก่อนครบ 55 นาที · YOLO11s imgsz ปรับได้ · บันทึก baseline.pt เมื่อจบ epoch ที่ 3 · ห้ามแตะ Test Set (ลบออกทันทีหลังดาวน์โหลด) · เลือก checkpoint และ conf_threshold จาก validation ด้วย status_agreement · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6a-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน\nไฟล์ผลที่ต้องเขียน: /workspace/plans/cwn6a/app/ai/train/train.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/cwn6a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): โหมด --smoke กับข้อมูลชุดเล็กสร้างไฟล์ครบและตรง schema ทุกช่อง ทุกบรรทัดมี tag ที่ถูก\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/cwn6a/app/docker-compose.yml (ผลของ B01: โครง Docker Compose และ Next.js)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะไฟล์ที่ระบุในรายละเอียดงานของบล็อกนี้ (ไฟล์หลัก ai/train/train.py)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo1",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-20T22:31:39+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "I wrote `ai/train/train.py` (the main file) plus `prepare_data.py`, `eval_val.py`, `check_outputs.py`, `common.py` and `requirements.txt` in `/workspace/plans/cwn6a/app/ai/train/`. It meets the done criteria: `python3 ai/train/train.py --smoke` on a small synthetic set (CPU, no GPU) writes every file, and `check_outputs.py` reports 76 PASS · 0 FAIL, with the schema, the `tag` on every line, the seed formula and recomputing the metrics from `val_predictions.jsonl` all passing. I ran it twice and got the same result both times. The real Roboflow download and a real GPU run were not tested (no API key and no GPU here); the remaining real-data paths (zip without test/, class remap, duplicate removal, NONCE checks) were tested with mock data.",
+   "error": "",
+   "out": "/workspace/.agent-team/cwn6a-20261220-222722/out/B09.md",
+   "ended": "2026-12-20T22:43:58+07:00",
+   "duration_s": 739.2,
+   "review": null
+  },
+  "B05": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B05",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/cwn6a/app",
+    "timeout": 1200,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (แทร็ก A นับขวด 3 ยี่ห้อ) ป้ายเครื่อง hw-6a-6ne9uh: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx · mock-ai-0 · mock-ai-1) เปิดด้วย docker compose 3 คำสั่ง และชุด AI: เทรน YOLO11s · FastAPI micro-batching บน 2 GPU · วัดผล · loadgen · failover · Live Training Dashboard ตามสเปกใน /workspace/plans/cwn6a/spec/ ทุกข้อ\nคุณรับผิดชอบบล็อก B05 (1 ใน 13 บล็อก): Mock AI และ NGINX โหมดจำลอง\nรายละเอียดงาน: อ่านก่อนเริ่ม: /workspace/plans/cwn6a/spec/DESIGN.md และ /workspace/plans/cwn6a/spec/REQUIREMENTS.md · สร้าง nginx/nginx.conf (least_conn · max_fails=1 fail_timeout=10s · proxy_next_upstream error timeout non_idempotent · proxy_connect_timeout 2s · log_format hw · ตรวจ API key) และ mock-ai/ ตาม DESIGN หัวข้อ 5 และ 7 ส่วนที่ 3: poison · fail2 อ่านจาก X-Attempt · MOCK_DELAY_MS · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6a-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน\nไฟล์ผลที่ต้องเขียน: /workspace/plans/cwn6a/app/nginx/nginx.conf (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/cwn6a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): curl ผ่าน nginx ได้ header X-Upstream และ X-Request-Id ล็อกตรงรูปแบบ hw และหยุด mock-ai-1 แล้วคำขอถัดไปยังได้ 200\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/cwn6a/app/docker-compose.yml (ผลของ B01: โครง Docker Compose และ Next.js)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะไฟล์ที่ระบุในรายละเอียดงานของบล็อกนี้ (ไฟล์หลัก nginx/nginx.conf)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo1",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-20T22:31:39+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "เขียน `nginx/nginx.conf`, `mock-ai/Dockerfile` และ `mock-ai/server.py` ใน `/workspace/plans/cwn6a/app/` แล้ว ผ่านเกณฑ์เสร็จ ผมทดสอบด้วย project `cwn6a-b05` และ down -v แล้ว\n\n- **ผ่านเกณฑ์:** curl ผ่าน nginx ได้ `X-Upstream` กับ `X-Request-Id` (32 ตัวอักษรฐาน 16) และล็อกอยู่ในรูปแบบ `hw` เมื่อหยุด mock-ai-1 คำขอ 3 ครั้งถัดไปได้ 200 ทั้งหมด\n- **mock:** `poison` ได้ 500 ทุกครั้ง ส่วน `fail2` ได้ 500 เมื่อ `X-Attempt` เป็น 1 และ 200 เมื่อเป็น 3 ไม่มี key ได้ 401\n- **ที่ไม่ได้ทดสอบ:** กรณีที่ nginx ลอง upstream ตัวแรกที่หยุดแล้วย้ายไปตัวถัดไป (`X-Upstream` ที่มีหลายที่อยู่) ไม่ได้เกิดในการทดสอบ ทุกคำขอไปที่ mock ตัวเดียวที่เหลืออยู่\n- **ข้อจำกัดของการตรวจ key:** compose ไม่ได้ส่ง `AI_API_KEY` เข้า nginx จึงตรวจแค่ว่ามี `Authorization: Bearer <ค่าไม่ว่าง>` ไม่ได้เทียบค่าจริง",
+   "error": "",
+   "out": "/workspace/.agent-team/cwn6a-20261220-222722/out/B05.md",
+   "ended": "2026-12-20T22:34:44+07:00",
+   "duration_s": 185.2,
+   "review": null
+  },
+  "B07": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B07",
+    "depends_on": [
+     "B03",
+     "B04"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/cwn6a/app",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (แทร็ก A นับขวด 3 ยี่ห้อ) ป้ายเครื่อง hw-6a-6ne9uh: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx · mock-ai-0 · mock-ai-1) เปิดด้วย docker compose 3 คำสั่ง และชุด AI: เทรน YOLO11s · FastAPI micro-batching บน 2 GPU · วัดผล · loadgen · failover · Live Training Dashboard ตามสเปกใน /workspace/plans/cwn6a/spec/ ทุกข้อ\nคุณรับผิดชอบบล็อก B07 (1 ใน 13 บล็อก): API ของเว็บ\nรายละเอียดงาน: อ่านก่อนเริ่ม: /workspace/plans/cwn6a/spec/DESIGN.md และ /workspace/plans/cwn6a/spec/REQUIREMENTS.md · สร้าง API: auth login/logout · submit (422 · 429 พร้อม Retry-After) · items · resubmit · override · report และ report.csv · telemetry · test/reset และ test/dispatcher (เปิดเมื่อ ENABLE_TEST_API=1 และ X-Test-Key ตรง) · เรียกกติกาจาก web/lib/rules.ts เท่านั้น ไม่เขียนตัวเลขกติกาซ้ำ · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6a-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน\nไฟล์ผลที่ต้องเขียน: /workspace/plans/cwn6a/app/web/app/api/submit/route.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/cwn6a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ทุกเส้นทางตรวจสิทธิ์ที่ server: ไม่ล็อกอินได้ 401 บทบาทผิดได้ 403 และ staff2 อ่านรายการของ U1 ไม่ได้\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/cwn6a/app/web/db/schema.sql (ผลของ B03: Schema PostgreSQL และ seed)\n- /workspace/plans/cwn6a/app/web/lib/rules.ts (ผลของ B04: กติกาธุรกิจและ unit test ทุกค่าขอบ)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะไฟล์ที่ระบุในรายละเอียดงานของบล็อกนี้ (ไฟล์หลัก web/app/api/submit/route.ts)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo1",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B03",
+    "B04"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-20T22:38:48+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "I wrote `web/app/api/submit/route.ts` and all the other API routes, and the done-criteria pass. I tested them for real in my own compose project `cwn6a-b07` and then ran `down -v` on it: not logged in gets 401 on every route, the wrong role gets 403, and staff2 gets 403 when reading, viewing the image of, or resubmitting a U1 item, while staff2's `/api/items` shows no U1 rows. Besides the routes, I added helpers under `web/lib/`: `auth.ts`, `api.ts`, `intake.ts`, `report.ts`, `telemetry.ts` and `testapi.ts`.",
+   "error": "",
+   "out": "/workspace/.agent-team/cwn6a-20261220-222722/out/B07.md",
+   "ended": "2026-12-20T22:46:45+07:00",
+   "duration_s": 476.2,
+   "review": null
+  },
+  "B06": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B06",
+    "depends_on": [
+     "B03",
+     "B04",
+     "B05",
+     "B13"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/cwn6a/app",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (แทร็ก A นับขวด 3 ยี่ห้อ) ป้ายเครื่อง hw-6a-6ne9uh: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx · mock-ai-0 · mock-ai-1) เปิดด้วย docker compose 3 คำสั่ง และชุด AI: เทรน YOLO11s · FastAPI micro-batching บน 2 GPU · วัดผล · loadgen · failover · Live Training Dashboard ตามสเปกใน /workspace/plans/cwn6a/spec/ ทุกข้อ\nคุณรับผิดชอบบล็อก B06 (1 ใน 13 บล็อก): Outbox และ Dispatcher\nรายละเอียดงาน: อ่านก่อนเริ่ม: /workspace/plans/cwn6a/spec/DESIGN.md และ /workspace/plans/cwn6a/spec/REQUIREMENTS.md · ทำ DESIGN หัวข้อ 6 ทั้งหมด: รับชุดใน transaction พร้อม advisory lock · หยิบงานโดยล็อก dispatcher_state · ส่งพร้อมกัน 16 ตัว · ลองซ้ำ 3 ครั้ง timeout 60 วินาที · กู้รายการ PROCESSING ตอนเปิดใหม่ · upstream_stats จาก X-Upstream ที่อาจมีหลายที่อยู่ · pause/resume/reset · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6a-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน · ใช้ค่าคาดหวังจากผลของ B13 ใน test ของ Dispatcher ถ้าเห็นว่าค่าใดขัดกับ DESIGN ให้รายงานพร้อมเหตุผล ห้ามแก้ให้ตรงเงียบ ๆ\nไฟล์ผลที่ต้องเขียน: /workspace/plans/cwn6a/app/web/dispatcher/index.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/cwn6a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ทดสอบกับฐานข้อมูลและ mock จริง: ลำดับ ด4 ป1 ด4 ป1 ด2 ป8 · fail2 ได้ attempts 3 · poison ได้ ERROR attempts 3 · ส่งพร้อมกันหลายชุดแล้ว P ไม่เกิน 200\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/cwn6a/app/web/db/schema.sql (ผลของ B03: Schema PostgreSQL และ seed)\n- /workspace/plans/cwn6a/app/web/lib/rules.ts (ผลของ B04: กติกาธุรกิจและ unit test ทุกค่าขอบ)\n- /workspace/plans/cwn6a/app/nginx/nginx.conf (ผลของ B05: Mock AI และ NGINX โหมดจำลอง)\n- {{file:B13}} (ผลของ B13: ค่าคาดหวังของ Dispatcher)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะไฟล์ที่ระบุในรายละเอียดงานของบล็อกนี้ (ไฟล์หลัก web/dispatcher/index.ts)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "type": "review",
+    "worker": "yolo1",
+    "reviewer": "yolo1",
+    "criteria": "ทดสอบกับฐานข้อมูลและ mock จริง: ลำดับ ด4 ป1 ด4 ป1 ด2 ป8 · fail2 ได้ attempts 3 · poison ได้ ERROR attempts 3 · ส่งพร้อมกันหลายชุดแล้ว P ไม่เกิน 200 · ไฟล์ /workspace/plans/cwn6a/app/web/dispatcher/index.ts มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+    "max_rounds": 3,
+    "review_difficulty": 3,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B03",
+    "B04",
+    "B05",
+    "B13"
+   ],
+   "error": "",
+   "value": "เขียนไฟล์ `/workspace/plans/cwn6a/app/web/dispatcher/index.ts` แล้ว และผ่านเกณฑ์เสร็จทั้ง 4 ข้อ ทดสอบกับ PostgreSQL, nginx และ mock-ai-0/1 จริงใน project `cwn6a-b06` ผ่าน 8/8 คือ ลำดับ ด4 ป1 ด4 ป1 ด2 ป8 · fail2 ได้ OK attempts 3 · poison ได้ ERROR attempts 3 · ส่ง 12 ชุดพร้อมกันรับได้ 6 ชุด แล้วส่ง 30 ชุดเดี่ยวพร้อมกันรับได้ 20 ชุด P หยุดที่ 200 ค่าของ B13 ตรงกับ DESIGN ทุกค่า ไม่มีค่าที่ขัดกัน หลังทดสอบได้สั่ง `down -v` project นี้แล้ว\n\nตอนนี้ยังไม่มีไฟล์ไหนเรียก `startDispatcher()` เมื่อเปิดเว็บ ถ้าไม่เพิ่ม รายการจะค้าง QUEUED ทั้งหมด",
+   "started": "2026-12-20T23:39:51+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "rounds": 1,
+   "out": "/workspace/.agent-team/cwn6a-20261220-222722/out/B06.md",
+   "ended": "2026-12-20T23:48:12+07:00",
+   "duration_s": 501.4,
+   "review": "APPROVED รอบ 1 โดย yolo1"
+  },
+  "B10": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B10",
+    "depends_on": [
+     "B01"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/cwn6a/app",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (แทร็ก A นับขวด 3 ยี่ห้อ) ป้ายเครื่อง hw-6a-6ne9uh: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx · mock-ai-0 · mock-ai-1) เปิดด้วย docker compose 3 คำสั่ง และชุด AI: เทรน YOLO11s · FastAPI micro-batching บน 2 GPU · วัดผล · loadgen · failover · Live Training Dashboard ตามสเปกใน /workspace/plans/cwn6a/spec/ ทุกข้อ\nคุณรับผิดชอบบล็อก B10 (1 ใน 13 บล็อก): Serving บน 2 GPU\nรายละเอียดงาน: อ่านก่อนเริ่ม: /workspace/plans/cwn6a/spec/DESIGN.md และ /workspace/plans/cwn6a/spec/REQUIREMENTS.md · สร้าง ai/serve/server.py (FastAPI micro-batching · MAX_BATCH · รอ 5 ms) · 1–4 process ต่อ GPU พอร์ต 8101–8104 และ 8201–8204 · nginx_c1.conf nginx_c2.conf nginx.conf (c3) · cluster.sh มีคำสั่ง up-c1 up-c2 up-c3 stop-gpu1 down และรอจนพร้อม · ตั้ง CUDA_VISIBLE_DEVICES ต่อกลุ่ม · API key อยู่ในไฟล์แยกที่ include · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6a-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน\nไฟล์ผลที่ต้องเขียน: /workspace/plans/cwn6a/app/ai/serve/cluster.sh (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/cwn6a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): bash -n ผ่าน · nginx -t ผ่านทั้ง 3 ไฟล์ · server ในโหมด fake model ตอบตรง contract\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/cwn6a/app/docker-compose.yml (ผลของ B01: โครง Docker Compose และ Next.js)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะไฟล์ที่ระบุในรายละเอียดงานของบล็อกนี้ (ไฟล์หลัก ai/serve/cluster.sh)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo1",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-20T22:31:39+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "I wrote `app/ai/serve/cluster.sh` plus `server.py`, `nginx_c1.conf`, `nginx_c2.conf`, `nginx.conf` and `api_key.conf.example`, and all three completion criteria pass. `bash -n` passes, `nginx -t` passes on all 3 files (NGINX 1.27 alpine and 1.26 Debian), and the server in fake-model mode answers exactly to the contract. I also ran `up-c1`/`up-c2`/`up-c3`, then `stop-gpu1` under load: all 1001 requests got 200. Then `start-gpu1` and `down` both worked. Everything was tested in my own containers only, and they are deleted.",
+   "error": "",
+   "out": "/workspace/.agent-team/cwn6a-20261220-222722/out/B10.md",
+   "ended": "2026-12-20T22:38:06+07:00",
+   "duration_s": 387.4,
+   "review": null
+  },
+  "B08": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B08",
+    "depends_on": [
+     "B07"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/cwn6a/app",
+    "timeout": 3600,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (แทร็ก A นับขวด 3 ยี่ห้อ) ป้ายเครื่อง hw-6a-6ne9uh: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx · mock-ai-0 · mock-ai-1) เปิดด้วย docker compose 3 คำสั่ง และชุด AI: เทรน YOLO11s · FastAPI micro-batching บน 2 GPU · วัดผล · loadgen · failover · Live Training Dashboard ตามสเปกใน /workspace/plans/cwn6a/spec/ ทุกข้อ\nคุณรับผิดชอบบล็อก B08 (1 ใน 13 บล็อก): หน้าเว็บทุกหน้า\nรายละเอียดงาน: อ่านก่อนเริ่ม: /workspace/plans/cwn6a/spec/DESIGN.md และ /workspace/plans/cwn6a/spec/REQUIREMENTS.md · สร้าง /login /submit /results /report /telemetry และ build-stamp ทุกหน้า · ภาษาไทย · สถานะมีคำกำกับทุกครั้ง · ใช้ได้ที่จอกว้าง 390 px · /results อัปเดตเองทุก 1 วินาที · แสดงจำนวนขวดแยก 3 ยี่ห้อและยอดรวม · หลังแก้ผลแสดงสถานะเดิม ผู้แก้ เวลา เหตุผล · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6a-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน · โลโก้อยู่ที่ /logo.svg (บล็อก B12 จะวางไฟล์ให้) ต้องไม่พังถ้ายังไม่มีไฟล์\nไฟล์ผลที่ต้องเขียน: /workspace/plans/cwn6a/app/web/app/results/page.tsx (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/cwn6a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): data-testid และ data-* ครบทุกตัวใน DESIGN หัวข้อ 7 ส่วนที่ 4 และหน้า /results แสดง 300 แถวได้\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/cwn6a/app/web/app/api/submit/route.ts (ผลของ B07: API ของเว็บ)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะไฟล์ที่ระบุในรายละเอียดงานของบล็อกนี้ (ไฟล์หลัก web/app/results/page.tsx)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo1",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B07"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-20T22:46:45+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "B08 is done and meets the completion criteria. I wrote `/workspace/plans/cwn6a/app/web/app/results/page.tsx` (main file) plus `results/ResultsTable.tsx` and `results/OverrideDialog.tsx`, the `login/`, `submit/`, `report/` and `telemetry/` pages, and shared UI in `web/app/_ui/` (build-stamp, page shell, permission check, status labels, CSS). I ran Playwright at 390 px against a stack started with `COMPOSE_PROJECT_NAME=cwn6a-b08` and a random port:\n- **Results:** `/results` shows 300 rows with every `data-testid` and `data-*` from DESIGN section 7 part 4, and nothing overflows sideways at 390 px. It refreshes itself every second.\n- **Override:** a reason that is too short shows `override-error`; a valid one shows the original status, who changed it, when, and the reason.\n- **Other pages:** `/submit` rejects an urgent batch of 6 under G3 with `submit-error`. `report-row` shows U1 and U2 with all their data attributes. `telemetry-pending` and `upstream-row` show correctly.\n- **Access:** a user without permission for a page is sent back to `/login`.\n\nThe 300 test rows were inserted straight into the database because no Dispatcher was running, so items moving through the real queue weren't tested. When finished I ran `down -v` on my project only.",
+   "error": "",
+   "out": "/workspace/.agent-team/cwn6a-20261220-222722/out/B08.md",
+   "ended": "2026-12-20T22:54:45+07:00",
+   "duration_s": 479.3,
+   "review": null
+  },
+  "B11": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B11",
+    "depends_on": [
+     "B09",
+     "B10"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/cwn6a/app",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (แทร็ก A นับขวด 3 ยี่ห้อ) ป้ายเครื่อง hw-6a-6ne9uh: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx · mock-ai-0 · mock-ai-1) เปิดด้วย docker compose 3 คำสั่ง และชุด AI: เทรน YOLO11s · FastAPI micro-batching บน 2 GPU · วัดผล · loadgen · failover · Live Training Dashboard ตามสเปกใน /workspace/plans/cwn6a/spec/ ทุกข้อ\nคุณรับผิดชอบบล็อก B11 (1 ใน 13 บล็อก): วัดชุดลับ loadgen failover และ dashboard\nรายละเอียดงาน: อ่าน /workspace/plans/cwn6a/spec/README_hw.md หัวข้อ 'การวัดคุณภาพบนชุดวัดผลลับ' 'การวัด Serving' และ 'ระบบหลักฐาน' ทั้งหมด · สร้าง ai/eval/eval_hidden.py (ลำดับ ORDER · พร้อมกัน 4 · ไม่ส่งซ้ำ) · ai/loadgen/loadgen.py (c1 c2 c3 ตามกติกาหยุด) · ai/loadgen/failover.py · ai/loadgen/summarize.py · dashboard/ (4 ช่องตามขั้นที่ 4) · dashboard/capture.py จับภาพทุก 20 วินาทีพร้อมเบลออีเมล ยอดเงิน และ key · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6a-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน\nไฟล์ผลที่ต้องเขียน: /workspace/plans/cwn6a/app/ai/loadgen/loadgen.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/cwn6a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): รันกับ mock แล้ว summary.json คำนวณซ้ำจาก loadgen_raw.jsonl ได้ตรง และนิยาม percentile ผ่านตัวอย่าง 20 ค่าในโจทย์\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/cwn6a/app/ai/train/train.py (ผลของ B09: เตรียมข้อมูล เทรน และวัด validation)\n- /workspace/plans/cwn6a/app/ai/serve/cluster.sh (ผลของ B10: Serving บน 2 GPU)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะไฟล์ที่ระบุในรายละเอียดงานของบล็อกนี้ (ไฟล์หลัก ai/loadgen/loadgen.py)\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo1",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B09",
+    "B10"
+   ],
+   "planned": "yolo1",
+   "error": "",
+   "value": "Waiting on the full run in container `cwn6a-b11-t`: c1 is done (capacity 4); c2, c3 and failover are still running. When it finishes, I'll run `summarize --check` and the NGINX log cross-check, then clean up my containers.",
+   "started": "2026-12-20T22:55:25+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "out": "/workspace/.agent-team/cwn6a-20261220-222722/out/B11.md",
+   "ended": "2026-12-20T23:35:25+07:00",
+   "duration_s": 2400.7,
+   "review": null
+  },
+  "B02": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "best_of",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B02",
+    "depends_on": [],
+    "difficulty": 2,
+    "cwd": "/workspace/plans/cwn6a/app",
+    "timeout": 1200,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (แทร็ก A นับขวด 3 ยี่ห้อ) ป้ายเครื่อง hw-6a-6ne9uh: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx · mock-ai-0 · mock-ai-1) เปิดด้วย docker compose 3 คำสั่ง และชุด AI: เทรน YOLO11s · FastAPI micro-batching บน 2 GPU · วัดผล · loadgen · failover · Live Training Dashboard ตามสเปกใน /workspace/plans/cwn6a/spec/ ทุกข้อ\nคุณรับผิดชอบบล็อก B02 (1 ใน 13 บล็อก): โลโก้\nรายละเอียดงาน: โลโก้แบนเรียบ 2 สี ไม่มีตัวอักษร: ตู้แช่เครื่องดื่มมีขวด 3 ขวด ห้ามใช้เครื่องหมายการค้าของยี่ห้อจริง · ตอบเป็นโค้ด SVG ล้วน ไม่มี code fence ไม่มีคำอธิบาย\nผลของบล็อกนี้คือเนื้อหาของไฟล์ /workspace/plans/cwn6a/app/web/public/logo.svg — ตอบเป็นเนื้อหาไฟล์ฉบับเต็มในคำตอบ ไม่ต้องเขียนไฟล์เอง (ระบบบันทึกคำตอบที่ชนะลงไฟล์นี้ให้)\nเกณฑ์เสร็จ (ต้องตรวจได้): SVG ไฟล์เดียวที่ถูกต้องตาม XML viewBox จัตุรัส 2 สี อ่านออกที่ 32 px ไม่มีตัวอักษรและไม่มีลิงก์ภายนอก\nห้ามแก้หรือลบไฟล์ใด ๆ ใน app/\nตอบเนื้อหาไฟล์ฉบับเต็มเท่านั้น",
+    "type": "best_of",
+    "accounts": [
+     "yolo1",
+     "yolo1"
+    ],
+    "judge": "yolo1",
+    "criteria": "SVG ไฟล์เดียวที่ถูกต้องตาม XML viewBox จัตุรัส 2 สี อ่านออกที่ 32 px ไม่มีตัวอักษรและไม่มีลิงก์ภายนอก",
+    "judge_difficulty": 2,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [],
+   "error": "",
+   "value": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" width=\"64\" height=\"64\">\n  <rect width=\"64\" height=\"64\" rx=\"12\" fill=\"#0B5FA5\"/>\n  <rect x=\"10\" y=\"8\" width=\"44\" height=\"48\" rx=\"4\" fill=\"#FFFFFF\"/>\n  <rect x=\"14\" y=\"12\" width=\"36\" height=\"40\" rx=\"2\" fill=\"#0B5FA5\"/>\n  <rect x=\"17\" y=\"26\" width=\"8\" height=\"22\" rx=\"2\" fill=\"#FFFFFF\"/>\n  <rect x=\"20\" y=\"20\" width=\"2\" height=\"7\" fill=\"#FFFFFF\"/>\n  <rect x=\"28\" y=\"26\" width=\"8\" height=\"22\" rx=\"2\" fill=\"#FFFFFF\"/>\n  <rect x=\"31\" y=\"20\" width=\"2\" height=\"7\" fill=\"#FFFFFF\"/>\n  <rect x=\"39\" y=\"26\" width=\"8\" height=\"22\" rx=\"2\" fill=\"#FFFFFF\"/>\n  <rect x=\"42\" y=\"20\" width=\"2\" height=\"7\" fill=\"#FFFFFF\"/>\n</svg>",
+   "started": "2026-12-20T23:36:17+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "judge": {
+    "account": "yolo1",
+    "verdict": {
+     "scores": {
+      "A": 9,
+      "B": 5
+     },
+     "best": "A",
+     "reason": "ทั้งสองคำตอบเป็น XML ที่ถูกต้อง (ตรวจด้วย parser แล้วผ่าน) มี viewBox 64x64 จัตุรัส ใช้ 2 สี ไม่มีตัวอักษร และไม่มีลิงก์ภายนอก A ชนะเพราะวาดตู้แช่เป็นกรอบขาวหนากับพื้นในสีน้ำเงิน แล้วมีขวด 3 ขวดแยกกันชัดเจนในช่องว่าง ขวดกว้าง 8 หน่วยและเว้นระยะสม่ำเสมอ จึงน่าจะยังอ่านออกที่ 32 px แม้คอขวดจะบางไปหน่อย B มีปัญหาคือขวดทั้งสามซ้อนทับกัน (x19-29, 27-37, 35-45) ที่ 32 px จึงรวมเป็นก้อนเดียว นอกจากนี้ยังมี rect ที่ opacity=0 ค้างอยู่ซึ่งเป็นโค้ดส่วนเกิน และขวดกลางสูงไม่เท่าขวดอื่นจนดูไม่เป็นระเบียบ ผมตัดสินจากการตรวจโค้ดและค่าพิกัดเท่านั้น ยังไม่ได้เรนเดอร์ภาพที่ขนาดจริง"
+    }
+   },
+   "out": "/workspace/.agent-team/cwn6a-20261220-222722/out/B02.md",
+   "ended": "2026-12-20T23:36:47+07:00",
+   "duration_s": 30.5,
+   "review": null
+  },
+  "B12": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B12",
+    "depends_on": [
+     "B02",
+     "B06",
+     "B08",
+     "B11"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/plans/cwn6a/app",
+    "timeout": 2400,
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck (แทร็ก A นับขวด 3 ยี่ห้อ) ป้ายเครื่อง hw-6a-6ne9uh: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง (nginx · mock-ai-0 · mock-ai-1) เปิดด้วย docker compose 3 คำสั่ง และชุด AI: เทรน YOLO11s · FastAPI micro-batching บน 2 GPU · วัดผล · loadgen · failover · Live Training Dashboard ตามสเปกใน /workspace/plans/cwn6a/spec/ ทุกข้อ\nคุณรับผิดชอบบล็อก B12 (1 ใน 13 บล็อก): รวมระบบและ smoke test\nรายละเอียดงาน: อ่านก่อนเริ่ม: /workspace/plans/cwn6a/spec/DESIGN.md และ /workspace/plans/cwn6a/spec/REQUIREMENTS.md · แก้จุดที่แต่ละบล็อกต่อกันไม่ลงตัว · เขียน test/smoke.mjs ที่ไล่ V1–V17 ตาม DESIGN หัวข้อ 7 ส่วนที่ 5 · รันสิ่งที่รันได้ใน container แล้วบันทึกผลจริงใน TEST.md ข้อที่ยังไม่ได้รันให้เขียนว่ายังไม่ได้รัน · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6a-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน · คัดลอก SVG จากผลของ B02 ไปที่ web/public/logo.svg และ JSON จากผลของ B13 ไปที่ web/dispatcher/expected.json (ตัด code fence ถ้ามี)\nไฟล์ผลที่ต้องเขียน: /workspace/plans/cwn6a/app/TEST.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/cwn6a/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): npm ci และ npm run build ผ่าน · unit test ผ่านทั้งหมด · สคริปต์ smoke ตรวจ V1–V17 มีครบ และ TEST.md บันทึกผลจริงรวมข้อที่ไม่ผ่าน\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- {{file:B02}} (ผลของ B02: โลโก้)\n- /workspace/plans/cwn6a/app/web/dispatcher/index.ts (ผลของ B06: Outbox และ Dispatcher)\n- /workspace/plans/cwn6a/app/web/app/results/page.tsx (ผลของ B08: หน้าเว็บทุกหน้า)\n- /workspace/plans/cwn6a/app/ai/loadgen/loadgen.py (ผลของ B11: วัดชุดลับ loadgen failover และ dashboard)\nบล็อกนี้เป็นบล็อกรวมระบบ/ทดสอบสุดท้าย (รันคนเดียว) แก้ไฟล์ของบล็อกอื่นได้เท่าที่จำเป็นเพื่อรวมและทดสอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+    "account": "yolo1",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B02",
+    "B06",
+    "B08",
+    "B11"
+   ],
+   "planned": "yolo1",
+   "error": "",
+   "value": "I wrote `/workspace/plans/cwn6a/app/TEST.md` and `/workspace/plans/cwn6a/app/test/smoke.mjs` (results log in `test/smoke-result.log`), and all the completion criteria pass. `npm ci` and `npm run build` pass, unit tests pass 46/46 + 4/4, and smoke V1–V17 passed 17/17 on 3 runs. With `BUG_MODE=1` all 3 bugs show up. The first run, before the fixes, got 15/17. Not run yet: real-browser Playwright tests (UI errors shown on the client, 390 px screen, 300 rows) and the whole AI set on GPU (training, serving, loadgen, dashboard). Python got only a `py_compile` check. My test containers were removed with `down -v`.",
+   "started": "2026-12-20T23:48:13+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "out": "/workspace/.agent-team/cwn6a-20261220-222722/out/B12.md",
+   "ended": "2026-12-21T00:00:29+07:00",
+   "duration_s": 735.7,
+   "review": null
+  }
+ },
+ "accounts": {
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 3.2s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-20T23:36:14+07:00",
+    "source": "/usage",
+    "session_pct": 33,
+    "session_resets": "Dec 21, 3am (Asia/Bangkok)",
+    "week_pct": 74,
+    "week_resets": "Dec 22, 5am (Asia/Bangkok)",
+    "week_other": {
+     "Fable": 45
+    }
+   },
+   "unusable": null,
+   "stop_reason": null
+  },
+  "yolo2": {
+   "check": "not_logged_in",
+   "check_detail": "auth status: loggedIn false",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "unusable": "ไม่ได้ล็อกอิน",
+   "stop_reason": null
+  }
+ },
+ "running": [],
+ "switches": [],
+ "lead_history": [],
+ "events": [],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "yolo1",
+  "yolo2"
+ ]
+}

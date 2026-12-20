@@ -1,0 +1,4 @@
+# ตัวอย่าง /etc/nginx/api_key.conf (include ใน server{} ของ nginx*.conf) · ไฟล์จริงไม่ commit
+# cluster.sh สร้างไฟล์จริงให้จาก AI_API_KEY (chmod 600) · แทน <AI_API_KEY> ด้วย key จริง
+set $key_ok 0;
+if ($http_authorization = "Bearer <AI_API_KEY>") { set $key_ok 1; }
