@@ -39,5 +39,7 @@ python3 hw/tools/report/make_report.py --hw /tmp/x/hw   # ชี้ hw/ อื�
 
 - `status_agreement` และ `wape_*` คำนวณใหม่จาก `val_predictions.jsonl` ตามสูตร PROBLEM §6 ปัดครึ่งขึ้นทศนิยม 1 ตำแหน่งด้วยเศษส่วนแท้ (ไม่ใช้ float) · เทียบ `answer` กับการนับกรอบจาก `raw` ด้วย
 - Serving ใช้ค่าจาก `summary.json` (รอบที่ 1 ของแต่ละขั้น) · อัตราส่วนความจุปัดครึ่งขึ้น 2 ตำแหน่ง · `loadgen_raw.jsonl` ใช้วาดเส้นเวลา Failover เท่านั้น
+  ด้วยกติกาเดียวกับ `summarize.py` (คำขอที่เริ่มก่อนวินาทีที่ 30 แต่จบหลังหยุด upstream หรือไม่จบ นับในช่วง [30, 40) → ช่อง 30–35) ·
+  ผลรวม error ต่อช่วงในเส้นเวลาต้องเท่าตารางใน `summary.json` ไม่เท่าจะเตือนทาง stderr และเขียน ⚠ ใน SERVING.md
 - ข้อสรุป "ส่งมอบได้/ไม่ได้" ใน DELIVERY.md: ได้เมื่อ Exit Criteria ใน TEST-REPORT ผ่านครบ · User Story ระดับ Must ผ่านทุกเรื่อง · ทั้ง 3 แบบมีขั้นผ่าน SLO · Failover ผ่าน · เวลาเทรน ≤ 60 นาทีและ ≥ 10 epoch · คุณภาพโมเดลไม่ต่ำกว่าเกณฑ์ (ใช้ค่าชุดลับของผู้สอนถ้ามี ไม่มีใช้ validation เป็นตัวแทนและแสดงเป็น "รอยืนยัน")
 - กราฟ: ชุดสีเดียว (ตรวจด้วย validate_palette.js) · พื้นทึบ `#fcfcfb` อ่านได้ทั้งโหมดสว่างและมืดของ GitHub · ไม่มีแกน y คู่ · ฟอนต์ไทยเลือกอัตโนมัติ (Noto Sans Thai · Sarabun · Garuda · Loma · …)

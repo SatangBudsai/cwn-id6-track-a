@@ -1,0 +1,7 @@
+# CoolerCheck · แพ็กเกจบนเครื่องที่เช่า (image pytorch/pytorch CUDA 12.x) · ติดตั้งด้วย session.sh install
+# torch / torchvision ใช้ของ image และถูกตรึงด้วย constraints (pip freeze) ไม่ให้ pip ดึงรุ่นอื่นมาทับ
+# ultralytics ตรึงรุ่นที่ train.py / eval_val.py ทดสอบแล้ว (callback optimizer_step · final_eval · strip_optimizer)
+ultralytics==8.4.250
+# server แบบ micro-batching (ai/serve/server.py) · รุ่นเดียวกับที่ทดสอบ cluster.sh ใน container B11
+fastapi==0.168.3
+uvicorn[standard]==0.58.0

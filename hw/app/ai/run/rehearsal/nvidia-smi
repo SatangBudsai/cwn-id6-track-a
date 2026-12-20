@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""nvidia-smi จำลอง (ซ้อมเท่านั้น · mount เป็น /usr/bin/nvidia-smi ใน container ซ้อม) · 2× "RTX 3090" 24 GB
+
+ค่าคิดจาก process ที่ทำงานจริงใน container:
+  GPU 0: train.py / eval_val.py ทำงาน → util 85 % mem +3000 MB · server ของพอร์ต 81xx ที่ยังมีชีวิต → +900 MB ต่อ process, util 35 %
+  GPU 1: server ของพอร์ต 82xx ที่ยังมีชีวิต → +900 MB ต่อ process, util 35 %
+รองรับ: --query-gpu=<list> --format=csv[,noheader][,nounits] · --query-compute-apps=… · -L · ไม่มีอาร์กิวเมนต์ (ตาราง)
+"""
+import os
+import sys
+from pathlib import Path
+
+UUID = ["GPU-11111111-2222-3333-4444-reh000000000", "GPU-11111111-2222-3333-4444-reh000000001"]
+RUN_DIR = Path(os.environ.get("RUN_DIR", "/tmp/hw-serve"))
+
+
+def alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
+
+
+def servers(gpu: int) -> int:
+    n = 0
+    for pf in RUN_DIR.glob(f"server_8{gpu + 1}0[1-4].pid"):
+        try:
+            n += alive(int(pf.read_text().strip()))
+        except (OSError, ValueError):
+            pass
+    return n
+
+
+def trainer_running() -> bool:
+    for d in Path("/proc").iterdir():
+        if d.name.isdigit():
+            try:
+                c = (d / "cmdline").read_bytes()
+            except OSError:
+                continue
+            if b"ai/train/train.py" in c or b"ai/train/eval_val.py" in c:
+                return True
+    return False
+
+
+def state():
+    tr = trainer_running()
+    out = []
+    for g in (0, 1):
+        s = servers(g)
+        mem = 3 + 900 * s + (3000 if tr and g == 0 else 0)
+        util = (85 if tr and g == 0 else 0) + (35 if s else 0)
+        out.append({"index": g, "uuid": UUID[g], "name": "NVIDIA GeForce RTX 3090", "utilization.gpu": min(util, 100),
+                    "memory.used": mem, "memory.total": 24576, "memory.free": 24576 - mem,
+                    "power.draw": 30 + 3 * min(util, 100), "temperature.gpu": 35 + util // 3, "pstate": "P2"})
+    return out
+
+
+def main(argv):
+    if "-L" in argv:
+        for g in state():
+            print(f"GPU {g['index']}: {g['name']} (UUID: {g['uuid']})")
+        return 0
+    q = next((x.split("=", 1)[1] for x in argv if x.startswith("--query-gpu=")), None)
+    fmt = next((x.split("=", 1)[1] for x in argv if x.startswith("--format=")), "csv")
+    if any(x.startswith("--query-compute-apps") for x in argv):
+        return 0
+    if q:
+        keys = [k.strip() for k in q.split(",")]
+        if "noheader" not in fmt:
+            print(", ".join(keys))
+        for g in state():
+            vals = []
+            for k in keys:
+                v = g.get(k, "[N/A]")
+                if "nounits" not in fmt and k.startswith("memory"):
+                    v = f"{v} MiB"
+                elif "nounits" not in fmt and k.startswith("utilization"):
+                    v = f"{v} %"
+                vals.append(str(v))
+            print(", ".join(vals))
+        return 0
+    print("NVIDIA-SMI (rehearsal stub)   Driver Version: 000.00   CUDA Version: 12.4")
+    for g in state():
+        print(f"| {g['index']}  {g['name']:<28} | {g['memory.used']:>5}MiB / {g['memory.total']}MiB | {g['utilization.gpu']:>3}% |")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
