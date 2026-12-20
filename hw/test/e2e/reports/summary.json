@@ -1,0 +1,33 @@
+{
+ "run1": {
+  "total": 61,
+  "pass": 59,
+  "p1": 49,
+  "p1pass": 49
+ },
+ "run2": {
+  "total": 61,
+  "pass": 59,
+  "p1": 49,
+  "p1pass": 49
+ },
+ "diffs": [],
+ "fails2": [
+  [
+   "TC-FR11-1",
+   [
+    "Error: มีไฟล์ hw/results/train/train-config.json: ได้ ไม่มี คาด มี",
+    "Error: มีไฟล์ hw/results/train/val-log.csv: ได้ ไม่มี คาด มี",
+    "Error: มีไฟล์ hw/results/train/model-card.json: ได้ ไม่มี คาด มี",
+    "Error: มีไฟล์ hw/results/quality/predictions.jsonl: ได้ ไม่มี คาด มี",
+    "Error: มีไฟล์ hw/results/quality/baseline_predictions.jsonl: ได้ ไม่มี คาด มี"
+   ]
+  ],
+  [
+   "TC-FR12-1",
+   [
+    "Error: Bearer wrong → HTTP"
+   ]
+  ]
+ ]
+}

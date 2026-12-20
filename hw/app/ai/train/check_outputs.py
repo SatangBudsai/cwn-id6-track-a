@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """B09 done-check: validate every results/train file against README_hw "รูปแบบของไฟล์ผล" + PROBLEM §3 §6.
 
-    python3 ai/train/check_outputs.py --out hw/results/train --release ~/cc-work/release [--nonce …] [--smoke]
+    python3 ai/train/check_outputs.py --out hw/results/train [--release <out>/weights] [--nonce …] [--smoke]
+Release weights must be real files in <out>/weights (= hw/results/train/weights, watched by recorder.py · K5).
 Exit 0 = all PASS. Standard library only.
 """
 from __future__ import annotations
@@ -44,11 +45,12 @@ def _float(s) -> float | None:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, default=C.DEFAULT_OUT)
-    ap.add_argument("--release", type=Path, default=C.DEFAULT_WORK / "release")
+    ap.add_argument("--release", type=Path, default=None, help="default <out>/weights")
     ap.add_argument("--nonce")
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args(argv)
     out, R = a.out.expanduser().resolve(), Report()
+    release = (a.release or C.release_dir(out)).expanduser().resolve()
     tag = C.get_tag()
     nonce, _ = C.resolve_nonce(a.nonce, a.smoke, tag)
     seed = C.seed_from_nonce(nonce)
@@ -140,9 +142,12 @@ def main(argv=None) -> int:
     for n, f in files.items():
         R.check(set(f) == {"name", "sha256", "bytes"} and HEX64.match(f["sha256"]) and isinstance(f["bytes"], int),
                 f"model-card files[{n}] schema")
-        p = a.release.expanduser() / n
-        if p.exists():
+        p = release / n
+        if R.check(p.is_file() and not p.is_symlink(), f"release {n} is a regular file in {release}"):
             R.check(C.sha256_file(p) == f["sha256"] and p.stat().st_size == f["bytes"], f"model-card {n} sha256/bytes match file")
+    R.check(release == C.release_dir(out), f"release folder is <out>/weights (watched by recorder · K5): {release}")
+    leftovers = sorted(p.name for p in release.glob(".*.tmp-*")) if release.is_dir() else []
+    R.check(not leftovers, f"no temp files left in weights/ {leftovers}")
     if "best.pt" in files and "baseline.pt" in files:
         R.check(files["best.pt"]["sha256"] != files["baseline.pt"]["sha256"], "best.pt differs from baseline.pt")
 

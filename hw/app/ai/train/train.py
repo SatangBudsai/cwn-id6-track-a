@@ -8,7 +8,8 @@ Writes (into --out, default hw/results/train):
   val-log.csv        1 row per epoch          : tag,ts_utc,epoch,step,val_loss,val_metric (mAP50)
   model-card.json    tag · base_model · train_seconds · best_epoch · files[name,sha256,bytes]
   curves.png
-and into <work>/release: baseline.pt (end of epoch 3) · best.pt, plus <work>/ckpt/eNNN.pt per epoch for selection.
+and into <out>/weights (= hw/results/train/weights, watched by recorder.py → sha256 in heartbeat · K5):
+  baseline.pt (end of epoch 3) · best.pt — written as temp file + rename · plus <work>/ckpt/eNNN.pt per epoch.
 
 conf_threshold / selected_checkpoint are chosen afterwards on validation by eval_val.py (status_agreement);
 until then train-config.json carries the provisional best-by-mAP checkpoint with conf_threshold=null.
@@ -149,7 +150,7 @@ class Logger:
         dst = self.ckpt_dir / f"e{ep:03d}.pt"
         strip_optimizer(trainer.last, str(dst))
         if ep == C.BASELINE_EPOCH:
-            shutil.copy2(dst, self.release / "baseline.pt")
+            C.atomic_copy(dst, self.release / "baseline.pt")
             print(f"[train] baseline.pt saved at end of epoch {ep}", flush=True)
 
     def on_fit_epoch_end(self, trainer):
@@ -187,7 +188,7 @@ def write_config(out: Path, cfg: dict) -> None:
 
 def release_files(release: Path) -> list[dict]:
     files = []
-    for name in ("best.pt", "baseline.pt"):
+    for name in C.RELEASE_NAMES:
         p = release / name
         if p.exists():
             files.append({"name": name, "sha256": C.sha256_file(p), "bytes": p.stat().st_size})
@@ -246,10 +247,12 @@ def main(argv=None) -> int:
     device = a.device or ("0" if torch.cuda.is_available() else "cpu")
     if "," in str(device):
         raise SystemExit("single GPU only: Ultralytics DDP re-launches workers without our logging callbacks")
-    ckpt_dir, release = work / "ckpt", work / "release"
-    for d in (ckpt_dir, release):
-        shutil.rmtree(d, ignore_errors=True)
-        d.mkdir(parents=True)
+    ckpt_dir, release = work / "ckpt", C.release_dir(out)
+    shutil.rmtree(ckpt_dir, ignore_errors=True)
+    ckpt_dir.mkdir(parents=True)
+    release.mkdir(parents=True, exist_ok=True)
+    for stale in [release / n for n in C.RELEASE_NAMES] + list(release.glob(".*.tmp-*")):
+        stale.unlink(missing_ok=True)  # only our own assets: weights from an earlier run must not survive
     for stale in ("val_predictions.jsonl", "val-metrics.json"):
         (out / stale).unlink(missing_ok=True)
 
@@ -293,7 +296,7 @@ def main(argv=None) -> int:
 
     wdir = work / "runs" / "train" / "weights"
     best_src = wdir / "best.pt" if (wdir / "best.pt").exists() else wdir / "last.pt"
-    shutil.copy2(best_src, release / "best.pt")
+    C.atomic_copy(best_src, release / "best.pt")
     vl = C.read_csv(out / "val-log.csv")
     best_row = max(vl, key=lambda r: float(r["val_metric"])) if vl else None
     if not (release / "baseline.pt").exists():

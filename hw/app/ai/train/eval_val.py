@@ -5,7 +5,7 @@
    val mAP50 ∪ last 3 epochs). Each is run once on all val images at conf ≥ 0.10 (raw boxes, conf 4 dp).
 2. conf_threshold grid 0.10…0.90 step 0.01 → status_agreement (PROBLEM §6). Best = max agreement, then lower
    wape_total, then wider plateau of equally-good thresholds; the threshold is the middle of that plateau.
-3. best.pt ← selected checkpoint · baseline.pt = epoch 3 (unchanged) · both evaluated with the SAME
+3. <out>/weights/best.pt ← selected checkpoint (temp file + rename) · baseline.pt = epoch 3 (unchanged) · both evaluated with the SAME
    conf_threshold and imgsz → val_predictions.jsonl (2 lines per val id: model=baseline / trained).
 4. Updates train-config.json (conf_threshold, selected_checkpoint), model-card.json (best_epoch, files),
    val-metrics.json, curves.png.
@@ -134,7 +134,6 @@ def main(argv=None) -> int:
     if cfg["tag"] != tag:
         raise SystemExit(f"train-config tag {cfg['tag']} != {tag}")
     C.seed_everything(cfg["seed"])
-    import shutil
     import torch
     device = a.device or ("0" if torch.cuda.is_available() else "cpu")
     imgsz = int(cfg["image_size"])
@@ -170,9 +169,8 @@ def main(argv=None) -> int:
     sel = max(cands, key=lambda e: (results[e]["best"]["agree"], -results[e]["best"]["wape_key"],
                                     results[e]["best"]["plateau"][1] - results[e]["best"]["plateau"][0], e))
     thr = results[sel]["best"]["thr"]
-    release = work / "release"
-    release.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(ckpts[sel], release / "best.pt")
+    release = C.release_dir(out)  # <hw>/results/train/weights · watched by recorder.py (K5)
+    C.atomic_copy(ckpts[sel], release / "best.pt")
     base = release / "baseline.pt"
     if not base.exists():
         raise SystemExit("baseline.pt missing")
@@ -210,7 +208,7 @@ def main(argv=None) -> int:
     card = C.read_json(out / "model-card.json")
     card.update({"best_epoch": sel, "files": [
         {"name": n, "sha256": C.sha256_file(release / n), "bytes": (release / n).stat().st_size}
-        for n in ("best.pt", "baseline.pt")],
+        for n in C.RELEASE_NAMES],
         "best_epoch_basis": "max val status_agreement over candidate epochs (eval_val.py)",
         "conf_threshold": thr, "image_size": imgsz})
     C.write_json(out / "model-card.json", card)

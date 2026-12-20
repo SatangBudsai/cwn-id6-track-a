@@ -1,0 +1,511 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/plans/cwn6a/repo/hw/test/e2e/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "bughunt-probe.config.ts",
+      "-g",
+      "TC-G2-2|TC-G8-3|TC-G9-1|TC-G9-2|TC-G9-3|TC-G9-5|TC-G10-1|TC-G11-1"
+    ],
+    "configFile": "/workspace/plans/cwn6a/repo/hw/test/e2e/bughunt-probe.config.ts",
+    "rootDir": "/workspace/plans/cwn6a/repo/hw/test/e2e/probe-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/plans/cwn6a/repo/hw/test/evidence/bughunt/artifacts-probe",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/plans/cwn6a/repo/hw/test/e2e/probe-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 360000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/plans/cwn6a/repo/hw/test/evidence/bughunt/artifacts-probe",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/workspace/plans/cwn6a/repo/hw/test/e2e/probe-tests",
+        "snapshotDir": "/workspace/plans/cwn6a/repo/hw/test/e2e/probe-tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 360000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3471",
+          "viewport": {
+            "width": 960,
+            "height": 600
+          },
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 960,
+              "height": 600
+            }
+          },
+          "acceptDownloads": true,
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "launchOptions": {
+            "executablePath": "/ms-playwright/chromium-1255/chrome-linux64/chrome",
+            "args": [
+              "--no-sandbox"
+            ]
+          },
+          "screenshot": "on"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/workspace/plans/cwn6a/repo/hw/test/evidence/bughunt/results-probe-t21.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "02-batch.spec.ts",
+      "file": "02-batch.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G2-2 G2 ชนิดไฟล์ txt · GIF ปลอม · PNG · .jpeg · .JPG",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6838,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:11:44.294Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/cwn6a/repo/hw/test/evidence/bughunt/artifacts-probe/02-batch-TC-G2-2-G2-ชนิดไฟ-0efc8-GIF-ปลอม-·-PNG-·-jpeg-·-JPG/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6a/repo/hw/test/evidence/bughunt/artifacts-probe/02-batch-TC-G2-2-G2-ชนิดไฟ-0efc8-GIF-ปลอม-·-PNG-·-jpeg-·-JPG/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92e1f9f210052c9b33a7-6bd2c56029412e26372d",
+          "file": "02-batch.spec.ts",
+          "line": 65,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "04-override.spec.ts",
+      "file": "04-override.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G8-3 G8 ตัวเลือกสถานะ 4 ค่า · ห้ามแก้เป็น ERROR · ห้ามแก้รายการ ERROR และ QUEUED",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7233,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:11:51.324Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/cwn6a/repo/hw/test/evidence/bughunt/artifacts-probe/04-override-TC-G8-3-G8-ตัว-807ff-มแก้รายการ-ERROR-และ-QUEUED/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6a/repo/hw/test/evidence/bughunt/artifacts-probe/04-override-TC-G8-3-G8-ตัว-807ff-มแก้รายการ-ERROR-และ-QUEUED/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "929911de0ff18b1538b8-a03f89467ec2c81a65bb",
+          "file": "04-override.spec.ts",
+          "line": 79,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "05-report.spec.ts",
+      "file": "05-report.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G9-1 G9 สูตรอัตราปกติ ตัวหารมี ALERT ไม่นับ INVALID ERROR และ NA",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6793,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:11:58.595Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/cwn6a/repo/hw/test/evidence/bughunt/artifacts-probe/05-report-TC-G9-1-G9-สูตรอ-4bf38-ไม่นับ-INVALID-ERROR-และ-NA/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6a/repo/hw/test/evidence/bughunt/artifacts-probe/05-report-TC-G9-1-G9-สูตรอ-4bf38-ไม่นับ-INVALID-ERROR-และ-NA/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f1e7574d79d2f3d990c3-20c516f1f9393cb7e2d8",
+          "file": "05-report.spec.ts",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "title": "TC-G9-2 G9 ปัดครึ่งขึ้น 33.3 · 66.7 · 6.3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7567,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:12:05.392Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/cwn6a/repo/hw/test/evidence/bughunt/artifacts-probe/05-report-TC-G9-2-G9-ปัดครึ่งขึ้น-33-3-·-66-7-·-6-3/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6a/repo/hw/test/evidence/bughunt/artifacts-probe/05-report-TC-G9-2-G9-ปัดครึ่งขึ้น-33-3-·-66-7-·-6-3/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f1e7574d79d2f3d990c3-9aff456fbfb23fcb0b6c",
+          "file": "05-report.spec.ts",
+          "line": 53,
+          "column": 1
+        },
+        {
+          "title": "TC-G9-3 G9 ใช้สถานะหลังแก้ 60.0 → 80.0 → 75.0 และ CSV",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8173,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:12:12.963Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/cwn6a/repo/hw/test/evidence/bughunt/artifacts-probe/05-report-TC-G9-3-G9-ใช้สถ-d89d5--60-0-→-80-0-→-75-0-และ-CSV/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6a/repo/hw/test/evidence/bughunt/artifacts-probe/05-report-TC-G9-3-G9-ใช้สถ-d89d5--60-0-→-80-0-→-75-0-และ-CSV/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f1e7574d79d2f3d990c3-35daa87e68c9c11585e0",
+          "file": "05-report.spec.ts",
+          "line": 72,
+          "column": 1
+        },
+        {
+          "title": "TC-G9-5 G9 ปัดด้วยจำนวนเต็ม 23 ÷ 80 = 28.8 (ไม่ใช่ 28.7)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7629,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:12:21.147Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/cwn6a/repo/hw/test/evidence/bughunt/artifacts-probe/05-report-TC-G9-5-G9-ปัดด้-247e7-ม-23-÷-80-28-8-ไม่ใช่-28-7-/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6a/repo/hw/test/evidence/bughunt/artifacts-probe/05-report-TC-G9-5-G9-ปัดด้-247e7-ม-23-÷-80-28-8-ไม่ใช่-28-7-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f1e7574d79d2f3d990c3-b6c283206a4fbba60854",
+          "file": "05-report.spec.ts",
+          "line": 125,
+          "column": 1
+        },
+        {
+          "title": "TC-G10-1 G10 สีแดงต่ำกว่า 60.0: 59.9 แดง · 60.0 · 60.1 ไม่แดง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17523,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:12:28.780Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/cwn6a/repo/hw/test/evidence/bughunt/artifacts-probe/05-report-TC-G10-1-G10-สีแ-dfadd--9-แดง-·-60-0-·-60-1-ไม่แดง/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6a/repo/hw/test/evidence/bughunt/artifacts-probe/05-report-TC-G10-1-G10-สีแ-dfadd--9-แดง-·-60-0-·-60-1-ไม่แดง/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f1e7574d79d2f3d990c3-6f30b81f2a4350e9923c",
+          "file": "05-report.spec.ts",
+          "line": 139,
+          "column": 1
+        },
+        {
+          "title": "TC-G11-1 G11 CSV ตรงกับ report-row ทั้งวันนี้และวันก่อน",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7584,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:12:46.308Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/cwn6a/repo/hw/test/evidence/bughunt/artifacts-probe/05-report-TC-G11-1-G11-CSV-929b2-rt-row-ทั้งวันนี้และวันก่อน/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6a/repo/hw/test/evidence/bughunt/artifacts-probe/05-report-TC-G11-1-G11-CSV-929b2-rt-row-ทั้งวันนี้และวันก่อน/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f1e7574d79d2f3d990c3-0c90d5e913e9928698a7",
+          "file": "05-report.spec.ts",
+          "line": 168,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-20T21:11:42.387Z",
+    "duration": 71577.218,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

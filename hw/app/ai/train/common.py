@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 from fractions import Fraction
 from pathlib import Path
 
@@ -31,6 +32,7 @@ EXPECTED_COUNTS = {"train": 1547, "val": 486}
 HW_DIR = Path(__file__).resolve().parents[3]            # …/hw  (app/ai/train → hw)
 DEFAULT_OUT = HW_DIR / "results" / "train"
 DEFAULT_WORK = Path(os.environ.get("CC_WORK", str(Path.home() / "cc-work")))
+RELEASE_NAMES = ("best.pt", "baseline.pt")  # assets of Release hw-final (PROBLEM §3)
 
 TRAIN_LOG_COLS = ["tag", "ts_utc", "step", "epoch", "train_loss", "lr", "gpu_mem_mb"]
 VAL_LOG_COLS = ["tag", "ts_utc", "epoch", "step", "val_loss", "val_metric"]
@@ -90,6 +92,38 @@ def sha256_file(path: Path, chunk: int = 1 << 20) -> str:
         for b in iter(lambda: f.read(chunk), b""):
             h.update(b)
     return h.hexdigest()
+
+
+def release_dir(out: Path) -> Path:
+    """Release weights live in <out>/weights (= <hw>/results/train/weights) — the folder recorder.py watches,
+    so the sha256 of best.pt / baseline.pt appears in a heartbeat before `teardown` (README_hw K5)."""
+    return Path(out) / "weights"
+
+
+def atomic_copy(src: Path, dst: Path) -> Path:
+    """Copy src → dst via a temp file in the same folder + fsync + os.replace (the watcher never hashes a half file)."""
+    dst = Path(dst)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst.with_name(f".{dst.name}.tmp-{os.getpid()}")
+    try:
+        with open(src, "rb") as fi, open(tmp, "wb") as fo:
+            shutil.copyfileobj(fi, fo, 1 << 20)
+            fo.flush()
+            os.fsync(fo.fileno())
+        shutil.copystat(src, tmp)
+        os.replace(tmp, dst)
+    finally:
+        if tmp.exists():
+            tmp.unlink()
+    try:  # persist the rename itself
+        fd = os.open(dst.parent, os.O_RDONLY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+    except OSError:
+        pass
+    return dst
 
 
 def write_json(path: Path, obj) -> None:

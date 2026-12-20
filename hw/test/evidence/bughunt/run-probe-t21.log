@@ -1,0 +1,16 @@
+npm notice run coolercheck-e2e@1.0.0 npx
+npm notice run 'playwright' test -c bughunt-probe.config.ts -g TC-G2-2|TC-G8-3|TC-G9-1|TC-G9-2|TC-G9-3|TC-G9-5|TC-G10-1|TC-G11-1
+
+Running 8 tests using 1 worker
+
+  ✓  1 probe-tests/02-batch.spec.ts:65:1 › TC-G2-2 G2 ชนิดไฟล์ txt · GIF ปลอม · PNG · .jpeg · .JPG (6.8s)
+  ✓  2 probe-tests/04-override.spec.ts:79:1 › TC-G8-3 G8 ตัวเลือกสถานะ 4 ค่า · ห้ามแก้เป็น ERROR · ห้ามแก้รายการ ERROR และ QUEUED (7.2s)
+  ✓  3 probe-tests/05-report.spec.ts:37:1 › TC-G9-1 G9 สูตรอัตราปกติ ตัวหารมี ALERT ไม่นับ INVALID ERROR และ NA (6.8s)
+  ✓  4 probe-tests/05-report.spec.ts:53:1 › TC-G9-2 G9 ปัดครึ่งขึ้น 33.3 · 66.7 · 6.3 (7.6s)
+  ✓  5 probe-tests/05-report.spec.ts:72:1 › TC-G9-3 G9 ใช้สถานะหลังแก้ 60.0 → 80.0 → 75.0 และ CSV (8.2s)
+  ✓  6 probe-tests/05-report.spec.ts:125:1 › TC-G9-5 G9 ปัดด้วยจำนวนเต็ม 23 ÷ 80 = 28.8 (ไม่ใช่ 28.7) (7.6s)
+  ✓  7 probe-tests/05-report.spec.ts:139:1 › TC-G10-1 G10 สีแดงต่ำกว่า 60.0: 59.9 แดง · 60.0 · 60.1 ไม่แดง (17.5s)
+  ✓  8 probe-tests/05-report.spec.ts:168:1 › TC-G11-1 G11 CSV ตรงกับ report-row ทั้งวันนี้และวันก่อน (7.6s)
+
+  8 passed (1.2m)
+EXIT 0

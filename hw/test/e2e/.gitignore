@@ -1,0 +1,10 @@
+# ห้าม commit: dependency · ผลรันดิบ · วิดีโอดิบ (GIF ที่ส่งอยู่ที่ hw/evidence/gif/)
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+runs/
+*.webm
+*.mp4
+reports/*.log
+test-results-2b/

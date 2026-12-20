@@ -1,0 +1,151 @@
+[
+ {
+  "tc": "TC-R1-5",
+  "title": "TC-R1-5 R1 T=20 · a8_f6_s6.jpg → OK",
+  "file": "01-rules.spec.ts",
+  "status": "failed",
+  "screenshot": "evidence/bughunt/screenshots/TC-R1-5.png",
+  "errors": [
+   "Error: data-status\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: \"OK\"\nReceived: \"WARN\"\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/01-rules.spec.ts:46:8",
+   "Error: data-original-status\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: \"OK\"\nReceived: \"WARN\"\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/01-rules.spec.ts:47:8",
+   "Error: แถวมีคำกำกับสถานะ (ไม่ใช้สีอย่างเดียว): ได้ a8_f6_s6.jpg U1 · ส่งเมื่อ 21/12/2569 04:03:30 · ชุด 1 ! WAR คาด มีคำ OK\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n   at fixtures.ts:237\n\n  235 |   ok(name: string, cond: boolean, actual: unknown, expected: string) {\n  236 |     this.checks.push({ name, actual: fmt(actual), expected, ok: !!cond });\n> 237 |     expect.soft(cond, `${name}: ได้ ${fmt(actual)} คาด ${expected}`).toBe(true);\n      |                                                                      ^\n  238 |     void paint(this.page, this.tc, this.caption, this.checks);\n  239 |     return !!cond;\n  240 |   }\n    at UI.ok (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:237:70)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/01-rules.spec.ts:52:8"
+  ]
+ },
+ {
+  "tc": "TC-R4-6",
+  "title": "TC-R4-6 R4 T=46 · a20_f20_s6.jpg → INVALID",
+  "file": "01-rules.spec.ts",
+  "status": "failed",
+  "screenshot": "evidence/bughunt/screenshots/TC-R4-6.png",
+  "errors": [
+   "Error: data-status\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: \"INVALID\"\nReceived: \"OK\"\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/01-rules.spec.ts:46:8",
+   "Error: data-original-status\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: \"INVALID\"\nReceived: \"OK\"\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/01-rules.spec.ts:47:8",
+   "Error: แถวมีคำกำกับสถานะ (ไม่ใช้สีอย่างเดียว): ได้ a20_f20_s6.jpg U1 · ส่งเมื่อ 21/12/2569 04:04:43 · ชุด 1 ✓ O คาด มีคำ INVALID\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n   at fixtures.ts:237\n\n  235 |   ok(name: string, cond: boolean, actual: unknown, expected: string) {\n  236 |     this.checks.push({ name, actual: fmt(actual), expected, ok: !!cond });\n> 237 |     expect.soft(cond, `${name}: ได้ ${fmt(actual)} คาด ${expected}`).toBe(true);\n      |                                                                      ^\n  238 |     void paint(this.page, this.tc, this.caption, this.checks);\n  239 |     return !!cond;\n  240 |   }\n    at UI.ok (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:237:70)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/01-rules.spec.ts:52:8"
+  ]
+ },
+ {
+  "tc": "TC-PRI-2",
+  "title": "TC-PRI-2 G7 R3+R4 · a30_f15_s1.jpg → INVALID",
+  "file": "01-rules.spec.ts",
+  "status": "failed",
+  "screenshot": "evidence/bughunt/screenshots/TC-PRI-2.png",
+  "errors": [
+   "Error: data-status\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: \"INVALID\"\nReceived: \"WARN\"\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/01-rules.spec.ts:46:8",
+   "Error: data-original-status\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: \"INVALID\"\nReceived: \"WARN\"\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/01-rules.spec.ts:47:8",
+   "Error: แถวมีคำกำกับสถานะ (ไม่ใช้สีอย่างเดียว): ได้ a30_f15_s1.jpg U1 · ส่งเมื่อ 21/12/2569 04:04:55 · ชุด 1 ! W คาด มีคำ INVALID\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n   at fixtures.ts:237\n\n  235 |   ok(name: string, cond: boolean, actual: unknown, expected: string) {\n  236 |     this.checks.push({ name, actual: fmt(actual), expected, ok: !!cond });\n> 237 |     expect.soft(cond, `${name}: ได้ ${fmt(actual)} คาด ${expected}`).toBe(true);\n      |                                                                      ^\n  238 |     void paint(this.page, this.tc, this.caption, this.checks);\n  239 |     return !!cond;\n  240 |   }\n    at UI.ok (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:237:70)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/01-rules.spec.ts:52:8"
+  ]
+ },
+ {
+  "tc": "TC-G2-2",
+  "title": "TC-G2-2 G2 ชนิดไฟล์ txt · GIF ปลอม · PNG · .jpeg · .JPG",
+  "file": "02-batch.spec.ts",
+  "status": "failed",
+  "screenshot": "evidence/bughunt/screenshots/TC-G2-2.png",
+  "errors": [
+   "Error: สถานะ a8_f6_s6.png\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: \"OK\"\nReceived: \"WARN\"\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/02-batch.spec.ts:83:6"
+  ]
+ },
+ {
+  "tc": "TC-G4-1",
+  "title": "TC-G4-1 G4 ลำดับ 4 ด่วน : 1 ปกติ เมื่อมีปกติรอ",
+  "file": "03-queue.spec.ts",
+  "status": "failed",
+  "screenshot": "evidence/bughunt/screenshots/TC-G4-1.png",
+  "errors": [
+   "Error: ลำดับการหยิบตาม seq\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: \"ดดดดปดดดดปดดปปปปปปปป\"\nReceived: \"ดดดดดปดดดดดปปปปปปปปป\"\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/03-queue.spec.ts:34:6"
+  ]
+ },
+ {
+  "tc": "TC-G8-3",
+  "title": "TC-G8-3 G8 ตัวเลือกสถานะ 4 ค่า · ห้ามแก้เป็น ERROR · ห้ามแก้รายการ ERROR และ QUEUED",
+  "file": "04-override.spec.ts",
+  "status": "failed",
+  "screenshot": "evidence/bughunt/screenshots/TC-G8-3.png",
+  "errors": [
+   "Error: สถานะ a8_f6_s6 ยัง\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: \"OK\"\nReceived: \"WARN\"\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/04-override.spec.ts:97:6"
+  ]
+ },
+ {
+  "tc": "TC-G9-1",
+  "title": "TC-G9-1 G9 สูตรอัตราปกติ ตัวหารมี ALERT ไม่นับ INVALID ERROR และ NA",
+  "file": "05-report.spec.ts",
+  "status": "failed",
+  "screenshot": "evidence/bughunt/screenshots/TC-G9-1.png",
+  "errors": [
+   "Error: U1 rate · alert · total\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Array [\n-   \"50.0\",\n+   \"0.0\",\n    \"red\",\n    \"8\",\n  ]\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/05-report.spec.ts:47:6",
+   "Error: U1 ok · warn · alert · invalid · error\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   \"3\",\n-   \"2\",\n+   \"0\",\n+   \"5\",\n    \"1\",\n    \"1\",\n    \"1\",\n  ]\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/05-report.spec.ts:48:6"
+  ]
+ },
+ {
+  "tc": "TC-G9-2",
+  "title": "TC-G9-2 G9 ปัดครึ่งขึ้น 33.3 · 66.7 · 6.3",
+  "file": "05-report.spec.ts",
+  "status": "failed",
+  "screenshot": "evidence/bughunt/screenshots/TC-G9-2.png",
+  "errors": [
+   "Error: U1 1 ÷ 3\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: \"33.3\"\nReceived: \"0.0\"\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/05-report.spec.ts:59:6",
+   "Error: U2 2 ÷ 3\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: \"66.7\"\nReceived: \"0.0\"\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/05-report.spec.ts:60:6",
+   "Error: U1 1 ÷ 16 = 6.25\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: \"6.3\"\nReceived: \"0.0\"\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/05-report.spec.ts:69:6"
+  ]
+ },
+ {
+  "tc": "TC-G9-3",
+  "title": "TC-G9-3 G9 ใช้สถานะหลังแก้ 60.0 → 80.0 → 75.0 และ CSV",
+  "file": "05-report.spec.ts",
+  "status": "failed",
+  "screenshot": "evidence/bughunt/screenshots/TC-G9-3.png",
+  "errors": [
+   "Error: ก่อนแก้ U1\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: \"60.0\"\nReceived: \"0.0\"\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/05-report.spec.ts:77:6",
+   "Error: หลังแก้ WARN → OK\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: \"80.0\"\nReceived: \"20.0\"\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/05-report.spec.ts:93:6",
+   "Error: หลังแก้ OK → INVALID: rate · n-invalid\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Array [\n-   \"75.0\",\n+   \"25.0\",\n    \"1\",\n  ]\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/05-report.spec.ts:97:6",
+   "Error: CSV บรรทัด U1\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: \"2026-12-21,U1,5,3,1,0,1,0,75.0\"\nReceived: \"2026-12-21,U1,5,1,3,0,1,0,25.0\"\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/05-report.spec.ts:99:6"
+  ]
+ },
+ {
+  "tc": "TC-G9-5",
+  "title": "TC-G9-5 G9 ปัดด้วยจำนวนเต็ม 23 ÷ 80 = 28.8 (ไม่ใช่ 28.7)",
+  "file": "05-report.spec.ts",
+  "status": "failed",
+  "screenshot": "evidence/bughunt/screenshots/TC-G9-5.png",
+  "errors": [
+   "Error: U1 rate · alert · total\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Array [\n-   \"28.8\",\n+   \"0.0\",\n    \"red\",\n    \"80\",\n  ]\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/05-report.spec.ts:132:6",
+   "Error: CSV บรรทัด U1\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: \"2026-12-21,U1,80,23,57,0,0,0,28.8\"\nReceived: \"2026-12-21,U1,80,0,80,0,0,0,0.0\"\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/05-report.spec.ts:134:6"
+  ]
+ },
+ {
+  "tc": "TC-G10-1",
+  "title": "TC-G10-1 G10 สีแดงต่ำกว่า 60.0: 59.9 แดง · 60.0 · 60.1 ไม่แดง",
+  "file": "05-report.spec.ts",
+  "status": "failed",
+  "screenshot": "evidence/bughunt/screenshots/TC-G10-1.png",
+  "errors": [
+   "Error: 82 ÷ 137 → rate · alert\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 1\n+ Received  + 1\n\n  Array [\n-   \"59.9\",\n+   \"0.0\",\n    \"red\",\n  ]\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/05-report.spec.ts:157:6",
+   "Error: 3 ÷ 5 → rate · alert\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   \"60.0\",\n-   \"none\",\n+   \"0.0\",\n+   \"red\",\n  ]\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/05-report.spec.ts:160:6",
+   "Error: 83 ÷ 138 → rate · alert\n\nexpect(received).toEqual(expected) // deep equality\n\n- Expected  - 2\n+ Received  + 2\n\n  Array [\n-   \"60.1\",\n-   \"none\",\n+   \"0.0\",\n+   \"red\",\n  ]\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/05-report.spec.ts:162:6"
+  ]
+ },
+ {
+  "tc": "TC-G11-1",
+  "title": "TC-G11-1 G11 CSV ตรงกับ report-row ทั้งวันนี้และวันก่อน",
+  "file": "05-report.spec.ts",
+  "status": "failed",
+  "screenshot": "evidence/bughunt/screenshots/TC-G11-1.png",
+  "errors": [
+   "Error: บรรทัด U1\n\nexpect(received).toEqual(expected) // deep equality\n\nExpected: \"2026-12-21,U1,8,3,2,1,1,1,50.0\"\nReceived: \"2026-12-21,U1,8,0,5,1,1,1,0.0\"\n\n   at fixtures.ts:231\n\n  229 |     const ok = JSON.stringify(actual) === JSON.stringify(expected);\n  230 |     this.checks.push({ name, actual: fmt(actual), expected: fmt(expected), ok });\n> 231 |     expect.soft(actual, name).toEqual(expected);\n      |                               ^\n  232 |     void paint(this.page, this.tc, this.caption, this.checks);\n  233 |     return ok;\n  234 |   }\n    at UI.check (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:231:31)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/05-report.spec.ts:178:6"
+  ]
+ },
+ {
+  "tc": "TC-FR11-1",
+  "title": "TC-FR11-1 FR-11 ไฟล์ผลการเทรนและการวัดผล (ระยะ M และ C)",
+  "file": "07-system.spec.ts",
+  "status": "failed",
+  "screenshot": "evidence/bughunt/screenshots/TC-FR11-1.png",
+  "errors": [
+   "Error: มีไฟล์ hw/results/train/train-config.json: ได้ ไม่มี คาด มี\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n   at fixtures.ts:237\n\n  235 |   ok(name: string, cond: boolean, actual: unknown, expected: string) {\n  236 |     this.checks.push({ name, actual: fmt(actual), expected, ok: !!cond });\n> 237 |     expect.soft(cond, `${name}: ได้ ${fmt(actual)} คาด ${expected}`).toBe(true);\n      |                                                                      ^\n  238 |     void paint(this.page, this.tc, this.caption, this.checks);\n  239 |     return !!cond;\n  240 |   }\n    at UI.ok (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:237:70)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/07-system.spec.ts:99:28",
+   "Error: มีไฟล์ hw/results/train/val-log.csv: ได้ ไม่มี คาด มี\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n   at fixtures.ts:237\n\n  235 |   ok(name: string, cond: boolean, actual: unknown, expected: string) {\n  236 |     this.checks.push({ name, actual: fmt(actual), expected, ok: !!cond });\n> 237 |     expect.soft(cond, `${name}: ได้ ${fmt(actual)} คาด ${expected}`).toBe(true);\n      |                                                                      ^\n  238 |     void paint(this.page, this.tc, this.caption, this.checks);\n  239 |     return !!cond;\n  240 |   }\n    at UI.ok (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:237:70)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/07-system.spec.ts:99:28",
+   "Error: มีไฟล์ hw/results/train/model-card.json: ได้ ไม่มี คาด มี\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n   at fixtures.ts:237\n\n  235 |   ok(name: string, cond: boolean, actual: unknown, expected: string) {\n  236 |     this.checks.push({ name, actual: fmt(actual), expected, ok: !!cond });\n> 237 |     expect.soft(cond, `${name}: ได้ ${fmt(actual)} คาด ${expected}`).toBe(true);\n      |                                                                      ^\n  238 |     void paint(this.page, this.tc, this.caption, this.checks);\n  239 |     return !!cond;\n  240 |   }\n    at UI.ok (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:237:70)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/07-system.spec.ts:99:28",
+   "Error: มีไฟล์ hw/results/quality/predictions.jsonl: ได้ ไม่มี คาด มี\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n   at fixtures.ts:237\n\n  235 |   ok(name: string, cond: boolean, actual: unknown, expected: string) {\n  236 |     this.checks.push({ name, actual: fmt(actual), expected, ok: !!cond });\n> 237 |     expect.soft(cond, `${name}: ได้ ${fmt(actual)} คาด ${expected}`).toBe(true);\n      |                                                                      ^\n  238 |     void paint(this.page, this.tc, this.caption, this.checks);\n  239 |     return !!cond;\n  240 |   }\n    at UI.ok (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:237:70)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/07-system.spec.ts:99:28",
+   "Error: มีไฟล์ hw/results/quality/baseline_predictions.jsonl: ได้ ไม่มี คาด มี\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n   at fixtures.ts:237\n\n  235 |   ok(name: string, cond: boolean, actual: unknown, expected: string) {\n  236 |     this.checks.push({ name, actual: fmt(actual), expected, ok: !!cond });\n> 237 |     expect.soft(cond, `${name}: ได้ ${fmt(actual)} คาด ${expected}`).toBe(true);\n      |                                                                      ^\n  238 |     void paint(this.page, this.tc, this.caption, this.checks);\n  239 |     return !!cond;\n  240 |   }\n    at UI.ok (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:237:70)\n    at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/07-system.spec.ts:99:28"
+  ]
+ }
+]

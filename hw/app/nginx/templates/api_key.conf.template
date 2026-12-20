@@ -1,0 +1,7 @@
+# NGINX โหมดจำลอง · แม่แบบของ /etc/nginx/api_key.conf (DESIGN หัวข้อ 5 · รูปแบบเดียวกับ ai/serve/api_key.conf.example)
+# ไม่มี key จริงในไฟล์นี้ · ตอนเริ่ม container สคริปต์ 20-envsubst-on-templates.sh ของ image nginx แทนตัวแปร AI_API_KEY
+# ด้วยค่าจาก environment (docker-compose.yml ส่ง AI_API_KEY จาก .env · ค่าเริ่มของโหมดจำลอง = mock-key)
+# แล้วเขียนผลเป็น /etc/nginx/api_key.conf ภายใน container ซึ่ง nginx.conf include ใน server{}
+# key ใช้ได้เฉพาะ A-Z a-z 0-9 . _ ~ + / = - (เหมือน cluster.sh) · ถ้ามี " หรือ $ ทำให้ nginx เปิดไม่ขึ้น (ไม่รับ key มั่ว)
+set $key_ok 0;
+if ($http_authorization = "Bearer ${AI_API_KEY}") { set $key_ok 1; }

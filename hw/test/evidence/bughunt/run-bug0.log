@@ -1,0 +1,131 @@
+npm notice run coolercheck-e2e@1.0.0 npx
+npm notice run 'playwright' test -c bughunt-bug0.config.ts -g TC-R1-5|TC-R4-6|TC-PRI-2|TC-G2-2|TC-G4-1|TC-G8-3|TC-G9-1|TC-G9-2|TC-G9-3|TC-G9-5|TC-G10-1|TC-G11-1|TC-FR11-1
+
+Running 13 tests using 1 worker
+
+  ✓   1 tests/01-rules.spec.ts:35:3 › TC-R1-5 R1 T=20 · a8_f6_s6.jpg → OK (5.5s)
+  ✓   2 tests/01-rules.spec.ts:35:3 › TC-R4-6 R4 T=46 · a20_f20_s6.jpg → INVALID (5.0s)
+  ✓   3 tests/01-rules.spec.ts:35:3 › TC-PRI-2 G7 R3+R4 · a30_f15_s1.jpg → INVALID (5.1s)
+  ✓   4 tests/02-batch.spec.ts:65:1 › TC-G2-2 G2 ชนิดไฟล์ txt · GIF ปลอม · PNG · .jpeg · .JPG (6.3s)
+  ✓   5 tests/03-queue.spec.ts:15:1 › TC-G4-1 G4 ลำดับ 4 ด่วน : 1 ปกติ เมื่อมีปกติรอ (5.8s)
+  ✓   6 tests/04-override.spec.ts:79:1 › TC-G8-3 G8 ตัวเลือกสถานะ 4 ค่า · ห้ามแก้เป็น ERROR · ห้ามแก้รายการ ERROR และ QUEUED (7.4s)
+  ✓   7 tests/05-report.spec.ts:37:1 › TC-G9-1 G9 สูตรอัตราปกติ ตัวหารมี ALERT ไม่นับ INVALID ERROR และ NA (6.6s)
+  ✓   8 tests/05-report.spec.ts:53:1 › TC-G9-2 G9 ปัดครึ่งขึ้น 33.3 · 66.7 · 6.3 (7.1s)
+  ✓   9 tests/05-report.spec.ts:72:1 › TC-G9-3 G9 ใช้สถานะหลังแก้ 60.0 → 80.0 → 75.0 และ CSV (7.9s)
+  ✓  10 tests/05-report.spec.ts:125:1 › TC-G9-5 G9 ปัดด้วยจำนวนเต็ม 23 ÷ 80 = 28.8 (ไม่ใช่ 28.7) (6.9s)
+  ✓  11 tests/05-report.spec.ts:139:1 › TC-G10-1 G10 สีแดงต่ำกว่า 60.0: 59.9 แดง · 60.0 · 60.1 ไม่แดง (17.1s)
+  ✓  12 tests/05-report.spec.ts:168:1 › TC-G11-1 G11 CSV ตรงกับ report-row ทั้งวันนี้และวันก่อน (7.6s)
+  ✘  13 tests/07-system.spec.ts:93:1 › TC-FR11-1 FR-11 ไฟล์ผลการเทรนและการวัดผล (ระยะ M และ C) (4.3s)
+
+
+  1) tests/07-system.spec.ts:93:1 › TC-FR11-1 FR-11 ไฟล์ผลการเทรนและการวัดผล (ระยะ M และ C) ────────
+
+    Error: มีไฟล์ hw/results/train/train-config.json: ได้ ไม่มี คาด มี
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+       at fixtures.ts:237
+
+      235 |   ok(name: string, cond: boolean, actual: unknown, expected: string) {
+      236 |     this.checks.push({ name, actual: fmt(actual), expected, ok: !!cond });
+    > 237 |     expect.soft(cond, `${name}: ได้ ${fmt(actual)} คาด ${expected}`).toBe(true);
+          |                                                                      ^
+      238 |     void paint(this.page, this.tc, this.caption, this.checks);
+      239 |     return !!cond;
+      240 |   }
+        at UI.ok (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:237:70)
+        at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/07-system.spec.ts:99:28
+
+    Error: มีไฟล์ hw/results/train/val-log.csv: ได้ ไม่มี คาด มี
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+       at fixtures.ts:237
+
+      235 |   ok(name: string, cond: boolean, actual: unknown, expected: string) {
+      236 |     this.checks.push({ name, actual: fmt(actual), expected, ok: !!cond });
+    > 237 |     expect.soft(cond, `${name}: ได้ ${fmt(actual)} คาด ${expected}`).toBe(true);
+          |                                                                      ^
+      238 |     void paint(this.page, this.tc, this.caption, this.checks);
+      239 |     return !!cond;
+      240 |   }
+        at UI.ok (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:237:70)
+        at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/07-system.spec.ts:99:28
+
+    Error: มีไฟล์ hw/results/train/model-card.json: ได้ ไม่มี คาด มี
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+       at fixtures.ts:237
+
+      235 |   ok(name: string, cond: boolean, actual: unknown, expected: string) {
+      236 |     this.checks.push({ name, actual: fmt(actual), expected, ok: !!cond });
+    > 237 |     expect.soft(cond, `${name}: ได้ ${fmt(actual)} คาด ${expected}`).toBe(true);
+          |                                                                      ^
+      238 |     void paint(this.page, this.tc, this.caption, this.checks);
+      239 |     return !!cond;
+      240 |   }
+        at UI.ok (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:237:70)
+        at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/07-system.spec.ts:99:28
+
+    Error: มีไฟล์ hw/results/quality/predictions.jsonl: ได้ ไม่มี คาด มี
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+       at fixtures.ts:237
+
+      235 |   ok(name: string, cond: boolean, actual: unknown, expected: string) {
+      236 |     this.checks.push({ name, actual: fmt(actual), expected, ok: !!cond });
+    > 237 |     expect.soft(cond, `${name}: ได้ ${fmt(actual)} คาด ${expected}`).toBe(true);
+          |                                                                      ^
+      238 |     void paint(this.page, this.tc, this.caption, this.checks);
+      239 |     return !!cond;
+      240 |   }
+        at UI.ok (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:237:70)
+        at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/07-system.spec.ts:99:28
+
+    Error: มีไฟล์ hw/results/quality/baseline_predictions.jsonl: ได้ ไม่มี คาด มี
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+       at fixtures.ts:237
+
+      235 |   ok(name: string, cond: boolean, actual: unknown, expected: string) {
+      236 |     this.checks.push({ name, actual: fmt(actual), expected, ok: !!cond });
+    > 237 |     expect.soft(cond, `${name}: ได้ ${fmt(actual)} คาด ${expected}`).toBe(true);
+          |                                                                      ^
+      238 |     void paint(this.page, this.tc, this.caption, this.checks);
+      239 |     return !!cond;
+      240 |   }
+        at UI.ok (/workspace/plans/cwn6a/repo/hw/test/e2e/tests/fixtures.ts:237:70)
+        at /workspace/plans/cwn6a/repo/hw/test/e2e/tests/07-system.spec.ts:99:28
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts-bug0/07-system-TC-FR11-1-FR-11--002ac-รนและการวัดผล-ระยะ-M-และ-C-/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../evidence/bughunt/artifacts-bug0/07-system-TC-FR11-1-FR-11--002ac-รนและการวัดผล-ระยะ-M-และ-C-/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/artifacts-bug0/07-system-TC-FR11-1-FR-11--002ac-รนและการวัดผล-ระยะ-M-และ-C-/error-context.md
+
+  1 failed
+    tests/07-system.spec.ts:93:1 › TC-FR11-1 FR-11 ไฟล์ผลการเทรนและการวัดผล (ระยะ M และ C) ─────────
+  12 passed (1.6m)
+EXIT 1

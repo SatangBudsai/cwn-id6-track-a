@@ -19,7 +19,7 @@
 #   HW_ROOT         /root/hw        SERVING_DIR  $HW_ROOT/results/serving (nginx_access.log · nginx_error.log · สำเนา conf)
 #   RUN_DIR         /tmp/hw-serve   (pid · ล็อกของ server · conf ที่ render แล้ว)
 #   PROCS=4 (1–4 process ต่อ GPU · เท่ากันทั้ง 2 ใบ)   MAX_BATCH=32   BATCH_WAIT_MS=5
-#   MODEL_PATH (ai/serve/best.pt)  TRAIN_CONFIG (train-config.json)  FAKE_MODEL=1 (ทดสอบโดยไม่มี GPU)
+#   MODEL_PATH ($HW_ROOT/results/train/weights/best.pt · ที่ train.py/eval_val.py เขียน)  TRAIN_CONFIG (train-config.json)  FAKE_MODEL=1 (ทดสอบโดยไม่มี GPU)
 #   PYTHON=python3  NGINX_BIN=nginx  NGINX_PORT=8080  WAIT_SECS=300  STOP_GRACE=5
 #
 # process ของกลุ่ม GPU 0 ได้ CUDA_VISIBLE_DEVICES=0 · กลุ่ม GPU 1 ได้ CUDA_VISIBLE_DEVICES=1
@@ -47,7 +47,7 @@ NGINX_PORT="${NGINX_PORT:-8080}"
 WAIT_SECS="${WAIT_SECS:-300}"
 STOP_GRACE="${STOP_GRACE:-5}"
 FAKE_MODEL="${FAKE_MODEL:-0}"
-export MODEL_PATH="${MODEL_PATH:-$HERE/best.pt}"
+export MODEL_PATH="${MODEL_PATH:-$HW_ROOT/results/train/weights/best.pt}"
 export FAKE_MODEL BATCH_WAIT_MS
 
 ACTIVE_CONF="$RUN_DIR/nginx.active.conf"

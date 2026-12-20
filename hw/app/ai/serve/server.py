@@ -12,7 +12,7 @@ API contract (DESIGN.md หัวข้อ 5):
 
 ตัวแปรสภาพแวดล้อม:
   PORT (8101)  HOST (127.0.0.1)  MAX_BATCH (32)  BATCH_WAIT_MS (5)
-  MODEL_PATH (best.pt)  TRAIN_CONFIG (train-config.json ที่มี conf_threshold และ imgsz)
+  MODEL_PATH (<hw>/results/train/weights/best.pt)  TRAIN_CONFIG (train-config.json ที่มี conf_threshold และ imgsz)
   CONF_THRESHOLD / IMGSZ (ทับค่าจาก TRAIN_CONFIG)  DEVICE (0 = GPU ตัวแรกที่ CUDA_VISIBLE_DEVICES ให้เห็น)
   HALF (1 = FP16 บน GPU)
   FAKE_MODEL=1  ใช้โมเดลปลอมไม่ต้องมี torch/ultralytics (ทดสอบ contract · nginx · cluster.sh)
@@ -65,7 +65,7 @@ FAKE_INFER_S = _env_float("FAKE_INFER_MS", 8.0) / 1000.0
 FAKE_PER_IMAGE_S = _env_float("FAKE_PER_IMAGE_MS", 2.0) / 1000.0
 DEVICE = os.environ.get("DEVICE", "0")
 HALF = os.environ.get("HALF", "1").strip().lower() in ("1", "true", "yes")
-MODEL_PATH = os.environ.get("MODEL_PATH", str(HERE / "best.pt"))
+MODEL_PATH = os.environ.get("MODEL_PATH", str(HERE.parent.parent.parent / "results" / "train" / "weights" / "best.pt"))
 TRAIN_CONFIG = os.environ.get("TRAIN_CONFIG", "")
 INSTANCE = os.environ.get("INSTANCE_ID", f"{HOST}:{PORT}")
 

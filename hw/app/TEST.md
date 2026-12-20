@@ -160,3 +160,83 @@ V16-SPEC PASS
 
 `docker compose -p cwn6a-fix down -v` (container · network · volume) และลบ image `cwn6a-fix-*` · ลบ repo ชั่วคราว · ลบ `web/node_modules` `web/.next` `__pycache__` ใน app
 
+
+## 7. แก้ไขรอบ FIX2 (2026-12-21)
+
+### สิ่งที่แก้
+
+| ไฟล์ | การแก้ | เหตุผล |
+|---|---|---|
+| `nginx/nginx.conf` | ลบ `map` ที่รับ `Bearer <อะไรก็ได้>` · ใช้ `include /etc/nginx/api_key.conf;` ใน `server{}` แทน (รูปแบบเดียวกับ DESIGN หัวข้อ 5 และ `ai/serve/nginx.conf`) | DESIGN 5.1: key ไม่ตรงต้องตอบ 401 · เดิมรับ key อะไรก็ได้ |
+| `nginx/templates/api_key.conf.template` (ใหม่) | `set $key_ok 0; if ($http_authorization = "Bearer ${AI_API_KEY}") { set $key_ok 1; }` | ไม่มี key จริงในไฟล์ · entrypoint ของ image `nginx:1.27-alpine` (`20-envsubst-on-templates.sh`) แทนค่าตอนเริ่ม container แล้วเขียน `/etc/nginx/api_key.conf` ภายใน container |
+| `docker-compose.yml` | nginx: `AI_API_KEY: ${AI_API_KEY:-mock-key}` · `NGINX_ENVSUBST_OUTPUT_DIR=/etc/nginx` · `NGINX_ENVSUBST_FILTER=^AI_API_KEY$` · mount `./nginx/templates` · web: `AI_API_KEY` ค่าเริ่มจาก `''` เป็น `mock-key` | NGINX กับ web ใช้ key ตัวเดียวกันจาก `.env` · ค่าเริ่มของโหมดจำลอง = `mock-key` (ตรง `.env.example`) · filter ทำให้แทนเฉพาะ `AI_API_KEY` (`$key_ok` `$http_authorization` ไม่ถูกแตะ) |
+| `ai/train/common.py` | เพิ่ม `release_dir(out)` = `<out>/weights` · `atomic_copy()` (เขียนไฟล์ชั่วคราว `.<ชื่อ>.tmp-<pid>` ในโฟลเดอร์เดียวกัน → fsync → `os.replace`) · `RELEASE_NAMES` | ที่เดียวที่กำหนดที่อยู่ release |
+| `ai/train/train.py` | `best.pt` `baseline.pt` เขียนที่ `<out>/weights/` (ค่าเริ่ม `<hw>/results/train/weights/`) ด้วย `atomic_copy` · ไม่สร้าง `<work>/release` อีก · ตอนเริ่มลบเฉพาะ `best.pt` `baseline.pt` และไฟล์ชั่วคราวเก่าใน weights/ (ไม่ `rmtree`) | README_hw: weights ต้องอยู่ใน `~/hw/results/train/weights/` ที่ recorder เฝ้า ก่อน `teardown` (K5) · `~/cc-work/release` ไม่ถูกเฝ้า |
+| `ai/train/eval_val.py` | `best.pt` ที่เลือกจาก validation เขียนแบบ atomic ที่ `<out>/weights/` · `model-card.json` คิด sha256 จากไฟล์ที่นั่น | เหตุผลเดียวกัน |
+| `ai/train/check_outputs.py` | `--release` ค่าเริ่ม `<out>/weights` · **ต้องมี** `best.pt` และ `baseline.pt` เป็นไฟล์จริง (เดิมไม่มีไฟล์ก็ข้ามไปเฉย ๆ) · FAIL ถ้าโฟลเดอร์ release ไม่ใช่ `<out>/weights` หรือมีไฟล์ชั่วคราวค้าง | ให้ check_outputs จับปัญหา K5 ได้ |
+| `ai/eval/eval_hidden.py` | ตัวอย่างใน docstring ใช้ `~/hw/results/train/weights/{baseline,best}.pt` · `--up` โดยไม่ใส่ `--model-path` ใช้ `$HW_ROOT/results/train/weights/` ตาม `--model` | ทุกจุดที่อ้างที่เก่า |
+| `ai/serve/cluster.sh` · `ai/serve/server.py` | ค่าเริ่ม `MODEL_PATH` จาก `ai/serve/best.pt` → `$HW_ROOT/results/train/weights/best.pt` (server.py: `<hw>/results/train/weights/best.pt`) | ชี้ไปที่ไฟล์ release จริง |
+
+`.gitignore` ที่ราก repo มี `weights/` และ `*.pt` อยู่แล้ว → weights ไม่หลุดเข้า commit (ตรวจใน clone: `!! hw/results/train/weights/`) · ไม่ได้แก้ `recorder.py` · `test/smoke.mjs` · โค้ดเว็บ · กติกาธุรกิจ
+
+### ทดสอบ 1 · train.py --smoke (CPU · venv ultralytics 8.4.250 / torch 2.16.0+cpu)
+
+- `train.py --smoke --work /tmp/fix2-smoke/work --out /tmp/fix2-smoke/results` → exit 0 ใน 20.9 วินาที · `baseline.pt saved at end of epoch 3` · 10 epoch 30 step · eval_val เลือก e010 `conf_threshold=0.18` · check_outputs **80 PASS · 0 FAIL** · `results/weights/` มี `best.pt` (19,121,690 B) `baseline.pt` (19,120,794 B) ไม่มีไฟล์ชั่วคราวค้าง · ไม่มีโฟลเดอร์ `work/release`
+- ใน clone ชั่วคราว รันโดยไม่ใส่ `--out` (ค่าเริ่ม) → ไฟล์อยู่ที่ `<clone>/hw/results/train/weights/{best,baseline}.pt` · check_outputs 80/0 · รัน `check_outputs.py --smoke` แยกโดยไม่ใส่ `--release` → 80/0
+- ทดสอบว่า check_outputs จับผิดได้ (สำเนาผล): ลบ `baseline.pt` → `FAIL release baseline.pt is a regular file` · มี `.best.pt.tmp-123` ค้าง → `FAIL no temp files left` · `--release old/release` → `FAIL release folder is <out>/weights` · คืนสภาพแล้ว 80/0
+- `cluster.sh`: `HW_ROOT=/root/hw` → `MODEL_PATH=/root/hw/results/train/weights/best.pt` · `bash -n` และ `py_compile` ทุกไฟล์ที่แก้ผ่าน
+
+### ทดสอบ 2 · git clone ชั่วคราวตามโครง `hw/app` จริง
+
+1. `git clone` repo นี้ไป `/tmp/fix2-src` · วางไฟล์ที่แก้ของ FIX2 ทับ (เฉพาะไฟล์ใน `git status` ของ hw/app) · commit ใน repo ชั่วคราว · `git clone` ต่อไป `/tmp/fix2-clone`
+2. ใน `hw/app` ของ clone: `cp .env.example .env && COMPOSE_PROJECT_NAME=cwn6a-fix2 WEB_PORT=127.0.0.1: docker compose up -d --build` → exit 0 (14.8 วินาที · layer จาก cache) · 5 service `healthy` (พอร์ตเว็บสุ่ม `127.0.0.1:32773` · ไม่ชนงานอื่น)
+3. ล็อก nginx: `20-envsubst-on-templates.sh: Running envsubst on /etc/nginx/templates/api_key.conf.template to /etc/nginx/api_key.conf` · `nginx -t` ผ่าน
+
+**401 ผ่าน docker network** (`node` ใน container web → `POST http://nginx:8080/v1/detect` พร้อมภาพ JPEG)
+
+| กรณี | `.env` = ค่าเริ่ม (`mock-key`) | `.env` เปลี่ยนเป็น key อื่น |
+|---|---|---|
+| ไม่มี `Authorization` | **401** (ไม่มี X-Upstream = ไม่ถึง upstream) | **401** |
+| `Bearer wrong-key` | **401** | **401** |
+| `mock-key` (ไม่มีคำ Bearer) · `Bearer MOCK-KEY` · `Bearer mock-keyX` | 401 · 401 · 401 | 401 · 401 · 401 |
+| `Bearer mock-key` (ค่าเริ่มเดิม) | 200 | **401** |
+| `Bearer <AI_API_KEY ของ .env>` | **200** `X-Upstream=172.21.0.4:8000` | **200** |
+| `GET /healthz` ไม่มี key | 200 | 200 |
+
+- กรณีเปลี่ยน key: แก้ `AI_API_KEY` ใน `.env` แล้ว `docker compose up -d nginx web` · Dispatcher ใช้ key ใหม่ได้: `smoke.mjs --only V2,V15` → 2/2 PASS
+- `logs/nginx_access.log`: คำขอ 401 ถูกบันทึกรูปแบบ `hw` เช่น `8be31b5b…|1797797179.636|-|-|0.000|401|POST|/v1/detect|hw-6a-6ne9uh` (11 บรรทัด 401)
+
+**smoke V1–V17 กับ clone** (`BASE=http://127.0.0.1:32773 SMOKE_DOCKER=1 COMPOSE_PROJECT_NAME=cwn6a-fix2 node test/smoke.mjs` · Node v22.23.5)
+
+```
+PASS V1 health · seed 4 บัญชี · login-error · build-stamp (533 ms)
+PASS V2 R1 สต็อกรวม (725 ms)
+PASS V3 R2 ยี่ห้อหมด (0 ms)
+PASS V4 R3 ยี่ห้อใกล้หมด (1 ms)
+PASS V5 R4 ภาพใช้ไม่ได้ (0 ms)
+PASS V6 G7 ลำดับสถานะ (0 ms)
+PASS V7 G1 ขนาดชุด · G2 ขนาด/ชนิดไฟล์ (403 ms)
+PASS V8 G3 ชุดด่วน ≤ 5 (152 ms)
+PASS V9 G4 ลำดับ 4:1 ตาม data-seq (677 ms)
+PASS V10 G5 ลองซ้ำ ≤ 3 · ERROR · ส่งใหม่ (4611 ms)
+PASS V11 G6 เพดาน 200 · 429 Retry-After (248 ms)
+PASS V12 G8 แก้ผล · สิทธิ์ · เหตุผล ≥ 10 (427 ms)
+PASS V13 G9 อัตราปกติ · G10 สีแดง · G11 CSV (397 ms)
+PASS V14 G12 สิทธิ์ หน้า/API/SQL (491 ms)
+PASS V15 least_conn 2 upstream · upstream_stats (690 ms)
+PASS V16 failover proxy_next_upstream · connect 2s (13798 ms)
+PASS V17 BUG_MODE =0 (ค่าขอบถูกต้อง) (1084 ms)
+SUMMARY 17/17 pass · BASE=http://127.0.0.1:32773
+FAILED: -
+```
+
+`git status --porcelain --ignored` ของ clone หลังทดสอบ: มีเพียง `!! hw/app/.env` `!! hw/app/logs/nginx_access.log` `!! hw/app/logs/nginx_error.log`
+
+### เก็บกวาด
+
+`docker compose -p cwn6a-fix2 down -v` (container · network `cwn6a-fix2_default` · volume `cwn6a-fix2_db-data`) · ลบ image `cwn6a-fix2-*` 3 ตัว · ตรวจแล้วไม่เหลือ container/volume/network ชื่อ `fix2` · ลบ `/tmp/fix2-src` `/tmp/fix2-clone` `/tmp/fix2-smoke` · ลบ `__pycache__` ใน `ai/`
+
+### ข้อจำกัด
+
+- ยังไม่ได้ทดสอบบนเครื่อง GPU จริงกับ `recorder.py` (ไม่เช่าเครื่องตามกติกา) · การเห็น sha256 ใน heartbeat (K5) ยืนยันได้เมื่อรันจริงเท่านั้น · ที่ทดสอบได้คือไฟล์จริงอยู่ใน `results/train/weights/` ซึ่งอยู่ใต้ `--watch ~/hw/results`
+- key ของโหมดจำลองต้องใช้เฉพาะ `A-Z a-z 0-9 . _ ~ + / = -` (เหมือน `cluster.sh`) · ถ้ามี `"` หรือ `$` nginx จะเปิดไม่ขึ้น (ไม่ได้ทดสอบกรณีนี้)

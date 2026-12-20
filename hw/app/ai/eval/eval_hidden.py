@@ -13,11 +13,12 @@
 
 ใช้บนเครื่องที่เช่า (phase = eval) · 2 รอบด้วย conf_threshold และ imgsz เดียวกัน:
   echo eval > ~/hw/PHASE
-  MODEL_PATH=~/cc-work/release/baseline.pt bash ai/serve/cluster.sh up-c3
+  MODEL_PATH=~/hw/results/train/weights/baseline.pt bash ai/serve/cluster.sh up-c3
   NONCE=... python3 ai/eval/eval_hidden.py --model baseline     # -> results/quality/baseline_predictions.jsonl
-  MODEL_PATH=~/cc-work/release/best.pt bash ai/serve/cluster.sh up-c3
+  MODEL_PATH=~/hw/results/train/weights/best.pt bash ai/serve/cluster.sh up-c3
   NONCE=... python3 ai/eval/eval_hidden.py --model trained      # -> results/quality/predictions.jsonl
-  (หรือใส่ --model-path <pt> --up ให้สคริปต์เรียก cluster.sh up-c3 เอง)
+  (หรือใส่ --up ให้สคริปต์เรียก cluster.sh up-c3 เอง · --model-path ค่าเริ่ม
+   $HW_ROOT/results/train/weights/{baseline,best}.pt ตาม --model · ที่ train.py/eval_val.py เขียนไว้)
 """
 from __future__ import annotations
 
@@ -43,6 +44,7 @@ from common import answer_from_boxes  # noqa: E402  (ai/train/common.py · B09)
 CONCURRENCY = 4
 CLASSES = ("coca-cola", "fanta", "sprite")
 OUT_NAME = {"baseline": "baseline_predictions.jsonl", "trained": "predictions.jsonl"}
+WEIGHTS_NAME = {"baseline": "baseline.pt", "trained": "best.pt"}  # ใน $HW_ROOT/results/train/weights/
 
 
 def log(msg: str) -> None:
@@ -99,7 +101,8 @@ def main() -> int:
     ap.add_argument("--no-verify", action="store_true", help="ไม่ตรวจ sha256 (ทดสอบเท่านั้น)")
     ap.add_argument("--overwrite", action="store_true",
                     help="เขียนทับไฟล์เดิม (= ส่งทุกรายการใหม่ · ใช้เมื่อรอบเดิมไม่ได้ใช้จริงเท่านั้น)")
-    ap.add_argument("--model-path", type=Path, default=None, help="ใช้กับ --up: weights ที่ให้ cluster.sh โหลด")
+    ap.add_argument("--model-path", type=Path, default=None,
+                    help="ใช้กับ --up: weights ที่ให้ cluster.sh โหลด (ค่าเริ่ม $HW_ROOT/results/train/weights/{baseline|best}.pt)")
     ap.add_argument("--up", action="store_true", help="เรียก cluster.sh up-c3 (MODEL_PATH=--model-path) ก่อนวัด")
     ap.add_argument("--expect-conf", type=float, default=None,
                     help="conf_threshold ที่ต้องได้ทุกบรรทัด (ค่าเริ่ม: จาก results/train/train-config.json ถ้ามี)")
@@ -131,9 +134,8 @@ def main() -> int:
             except (TypeError, ValueError):
                 expect = None
     if a.up:
-        if not a.model_path:
-            ap.error("--up ต้องมี --model-path")
-        cluster_up(a.model_path)
+        # ค่าเริ่ม = ไฟล์ release ที่ train.py/eval_val.py เขียน (cluster.sh ตรวจว่ามีไฟล์จริง)
+        cluster_up(a.model_path or (S.hw_root() / "results" / "train" / "weights" / WEIGHTS_NAME[a.model]))
 
     log(f"{a.model}: {len(order)} รายการ · ORDER[0..2] = {order[:3]} · พร้อมกัน {CONCURRENCY} · -> {out}")
     lock = threading.Lock()

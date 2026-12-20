@@ -1,0 +1,6 @@
+#!/bin/bash
+# usage: sub.sh <label> <urgent:0|1> files...
+label=$1; urg=$2; shift 2
+FILES=$(printf '%s\n' "$@" | python3 -c "import sys,json;print(json.dumps([l for l in sys.stdin.read().split('\n') if l]))")
+cd "${WORKDIR:-/tmp/d12}"  # โฟลเดอร์ที่มี .playwright/cli.config.json
+playwright-cli run-code "async (page) => { await page.goto('http://127.0.0.1:3471/submit'); const before = await (await page.request.get('http://127.0.0.1:3471/api/items')).json(); await page.getByTestId('submit-files').setInputFiles($FILES); if ($urg) await page.getByTestId('submit-urgent').check(); const respP = page.waitForResponse(r => r.url().includes('/api/submit')); await page.getByTestId('submit-send').click(); const resp = await respP; await page.waitForTimeout(800); const e = page.getByTestId('submit-error'); const err = (await e.count()) && (await e.isVisible()) ? await e.innerText() : ''; const after = await (await page.request.get('http://127.0.0.1:3471/api/items')).json(); const ok = await page.locator('main').innerText(); return '$label' + ' => HTTP ' + resp.status() + ' retry-after=' + (resp.headers()['retry-after']||'-') + ' | submit-error=[' + err + '] | items ' + (before.items||[]).length + '->' + (after.items||[]).length + ' | msg=' + (ok.match(/✓[^\n]*/)||[''])[0]; }" 2>&1 | sed -n '/### Result/{n;p}'
