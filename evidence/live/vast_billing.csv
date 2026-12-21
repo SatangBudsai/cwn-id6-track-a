@@ -1,0 +1,6 @@
+instance_id,label,item_type,description,period_start_utc,period_end_utc,amount_usd
+67060892,hw-6a-6ne9uh,gpu,3.810 hours at $0.411/hour,2026-12-21T00:00:00Z,2026-12-21T00:00:00Z,1.5650
+67060892,hw-6a-6ne9uh,disk,3.866 hours at $0.022/hour,2026-12-21T00:00:00Z,2026-12-21T00:00:00Z,0.0860
+67060892,hw-6a-6ne9uh,bwd,1.0 GB Downloaded at $0.003/GB,2026-12-21T00:00:00Z,2026-12-21T00:00:00Z,0.0030
+67060892,hw-6a-6ne9uh,bwu,0.3 GB Uploaded at $0.003/GB,2026-12-21T00:00:00Z,2026-12-21T00:00:00Z,0.0010
+67060892,hw-6a-6ne9uh,total,Instance 67060892 Charges - 1 day,2026-12-21T00:00:00Z,2026-12-21T00:00:00Z,1.6550
