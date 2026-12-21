@@ -49,12 +49,12 @@
  },
  {
   "tc": "TC-FR11-1",
-  "status": "failed",
-  "srcSec": 6.2,
+  "status": "passed",
+  "srcSec": 6.1,
   "waitSec": 0,
-  "gifSec": 6.2,
-  "frames": 62,
-  "sizeKB": 144,
+  "gifSec": 6.1,
+  "frames": 61,
+  "sizeKB": 113,
   "colors": 64,
   "mode": "จริง",
   "uniform": 1
