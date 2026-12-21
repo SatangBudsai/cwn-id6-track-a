@@ -749,7 +749,7 @@ def plt_setup():
     import matplotlib.pyplot as plt
     from matplotlib import font_manager as fm
     have = {f.name for f in fm.fontManager.ttflist}
-    pref = ["Noto Sans Thai", "Noto Sans Thai UI", "Sarabun", "Garuda", "Loma", "Laksaman", "Waree", "Umpush", "Kinnari"]
+    pref = ["Noto Sans Thai", "Noto Sans Thai UI", "Sarabun", "Garuda", "Loma", "Laksaman", "Waree", "Umpush", "Kinnari", "Leelawadee UI", "Leelawadee", "Tahoma"]  # Linux · Windows
     fam = [f for f in pref if f in have]
     if not fam:
         raise Missing("ไม่พบฟอนต์ไทยในเครื่อง (ติดตั้ง fonts-noto หรือ fonts-thai-tlwg เช่น `apt install fonts-thai-tlwg`)")
