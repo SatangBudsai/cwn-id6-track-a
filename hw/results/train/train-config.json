@@ -1,0 +1,66 @@
+{
+  "tag": "hw-6a-6ne9uh",
+  "base_model": "yolo11s.pt",
+  "method": "finetune",
+  "seed": 4086300790,
+  "epochs": 40,
+  "batch_size": 16,
+  "learning_rate": 0.01,
+  "image_size": 960,
+  "lora_rank": null,
+  "gpus": 1,
+  "conf_threshold": 0.4,
+  "selected_checkpoint": "e038.pt (epoch 38, val status_agreement)",
+  "selection_status": "done: validation only (status_agreement)",
+  "epochs_planned": 40,
+  "optimizer": "SGD",
+  "nbs": 16,
+  "baseline_checkpoint": "end of epoch 3 → baseline.pt",
+  "time_budget_min": 50.0,
+  "device": "0",
+  "nonce_source": "env",
+  "data": {
+    "yaml": "results/train/data.yaml",
+    "names": [
+      "coca-cola",
+      "fanta",
+      "sprite"
+    ]
+  },
+  "inference": {
+    "imgsz": 960,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "raw_min_conf": 0.1,
+    "conf_decimals": 4,
+    "classes": [
+      "coca-cola",
+      "fanta",
+      "sprite"
+    ]
+  },
+  "smoke": false,
+  "stop_reason": "completed planned epochs",
+  "partial_last_epoch": false,
+  "optimizer_steps": 3880,
+  "train_seconds": 723.4,
+  "process_seconds": 739.0,
+  "selection": {
+    "metric": "status_agreement",
+    "split": "val",
+    "grid": "0.10-0.90 step 0.01",
+    "candidates": [
+      21,
+      22,
+      24,
+      25,
+      27,
+      28,
+      29,
+      32,
+      38,
+      39,
+      40
+    ]
+  }
+}

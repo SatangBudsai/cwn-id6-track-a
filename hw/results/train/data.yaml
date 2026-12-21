@@ -1,0 +1,11 @@
+# CoolerCheck · soda-bottles v4 (Roboflow 100, CC BY 4.0) · class ids remapped by NAME (PROBLEM §2)
+# answer keys: 0 coca-cola → cola · 1 fanta → fanta · 2 sprite → sprite · Test Set removed (not used)
+path: <data-dir>/dataset
+train: train/images
+val: val/images
+
+nc: 3
+names:
+  0: coca-cola
+  1: fanta
+  2: sprite

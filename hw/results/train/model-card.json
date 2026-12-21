@@ -1,0 +1,21 @@
+{
+  "tag": "hw-6a-6ne9uh",
+  "base_model": "yolo11s.pt",
+  "train_seconds": 723.4,
+  "best_epoch": 38,
+  "files": [
+    {
+      "name": "best.pt",
+      "sha256": "610c9f23e442df09076658bcaa249ba1ba51fb2d1fdd2d4171446fcd74855cd6",
+      "bytes": 19191699
+    },
+    {
+      "name": "baseline.pt",
+      "sha256": "d2319c3694fa2127c0f43bbdaeb7a25488860ed476cd2547a4e144c35e023f30",
+      "bytes": 19187219
+    }
+  ],
+  "best_epoch_basis": "max val status_agreement over candidate epochs (eval_val.py)",
+  "conf_threshold": 0.4,
+  "image_size": 960
+}

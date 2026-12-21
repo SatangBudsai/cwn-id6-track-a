@@ -1,0 +1,148 @@
+{
+  "tag": "hw-6a-6ne9uh",
+  "split": "val",
+  "M": 486,
+  "conf_threshold": 0.4,
+  "imgsz": 960,
+  "selected_epoch": 38,
+  "selected_checkpoint": "e038.pt",
+  "baseline": {
+    "M": 486,
+    "status_agreement": 73.5,
+    "agree_count": 357,
+    "wape_cola": 37.7,
+    "wape_fanta": 12.0,
+    "wape_sprite": 14.6,
+    "wape_total": 15.9
+  },
+  "trained": {
+    "M": 486,
+    "status_agreement": 97.9,
+    "agree_count": 476,
+    "wape_cola": 5.6,
+    "wape_fanta": 3.8,
+    "wape_sprite": 5.2,
+    "wape_total": 4.3
+  },
+  "delta_status_agreement": 24.4,
+  "baseline_best_own_threshold": {
+    "thr": 0.6,
+    "status_agreement": 87.7,
+    "note": "info only; baseline is scored at the trained model's threshold"
+  },
+  "candidates": {
+    "21": {
+      "thr": 0.36,
+      "status_agreement": 96.5,
+      "wape_total": 4.7,
+      "plateau": [
+        0.36,
+        0.36
+      ]
+    },
+    "22": {
+      "thr": 0.29,
+      "status_agreement": 96.3,
+      "wape_total": 3.1,
+      "plateau": [
+        0.29,
+        0.29
+      ]
+    },
+    "24": {
+      "thr": 0.33,
+      "status_agreement": 96.9,
+      "wape_total": 4.0,
+      "plateau": [
+        0.33,
+        0.33
+      ]
+    },
+    "25": {
+      "thr": 0.35,
+      "status_agreement": 97.1,
+      "wape_total": 4.8,
+      "plateau": [
+        0.35,
+        0.35
+      ]
+    },
+    "27": {
+      "thr": 0.37,
+      "status_agreement": 97.3,
+      "wape_total": 4.3,
+      "plateau": [
+        0.37,
+        0.37
+      ]
+    },
+    "28": {
+      "thr": 0.35,
+      "status_agreement": 96.3,
+      "wape_total": 3.5,
+      "plateau": [
+        0.35,
+        0.35
+      ]
+    },
+    "29": {
+      "thr": 0.37,
+      "status_agreement": 96.9,
+      "wape_total": 4.4,
+      "plateau": [
+        0.36,
+        0.37
+      ]
+    },
+    "32": {
+      "thr": 0.35,
+      "status_agreement": 97.3,
+      "wape_total": 4.4,
+      "plateau": [
+        0.35,
+        0.35
+      ]
+    },
+    "38": {
+      "thr": 0.4,
+      "status_agreement": 97.9,
+      "wape_total": 4.3,
+      "plateau": [
+        0.4,
+        0.4
+      ]
+    },
+    "39": {
+      "thr": 0.36,
+      "status_agreement": 96.3,
+      "wape_total": 4.0,
+      "plateau": [
+        0.35,
+        0.38
+      ]
+    },
+    "40": {
+      "thr": 0.33,
+      "status_agreement": 97.3,
+      "wape_total": 2.8,
+      "plateau": [
+        0.33,
+        0.33
+      ]
+    }
+  },
+  "status_agreement_at_selected_thr": {
+    "21": 96.1,
+    "22": 95.5,
+    "24": 95.9,
+    "25": 96.1,
+    "27": 96.9,
+    "28": 95.9,
+    "29": 96.1,
+    "32": 96.3,
+    "38": 97.9,
+    "39": 95.9,
+    "40": 97.3
+  },
+  "rule": "max status_agreement → min wape_total → widest threshold plateau; thr = plateau middle"
+}
