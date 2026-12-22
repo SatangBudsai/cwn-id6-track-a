@@ -1,0 +1,6 @@
+{
+  "_source": "ค่าที่ตั้งจริง อ่านจากบรรทัด 'เปิด server :<port> · CUDA_VISIBLE_DEVICES=<gpu> · MAX_BATCH=<n> · รอ <ms> ms' ใน ~/hw-run/logs (session.log · load.log · failover.log) ของ instance 67060892 · สำเนาล็อกเก็บที่เครื่องเรา",
+  "c1": {"max_batch": 1, "batch_wait_ms": 5, "procs": {"gpu0": 1, "gpu1": 0}, "ports": [8101]},
+  "c2": {"max_batch": 32, "batch_wait_ms": 5, "procs": {"gpu0": 1, "gpu1": 0}, "ports": [8101]},
+  "c3": {"max_batch": 32, "batch_wait_ms": 5, "procs": {"gpu0": 4, "gpu1": 4}, "ports": [8101, 8102, 8103, 8104, 8201, 8202, 8203, 8204]}
+}

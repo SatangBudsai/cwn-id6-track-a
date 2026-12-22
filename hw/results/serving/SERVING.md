@@ -75,13 +75,11 @@
 
 | แบบ | จำนวน process | upstream ใน NGINX | `MAX_BATCH` | รอ batch | `max-num-seqs` | `max_fails` | `fail_timeout` | การกระจายงาน | ไฟล์ที่อ่าน |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| c1 | 1 (GPU 0) | 1 | 1 (นิยามของแบบ c1: ทีละรูป) | — | ไม่ใช้ (แทร็ก B) | 1 | 10s | `least_conn` | `nginx_c1.conf` |
-| c2 | 1 (GPU 0) | 1 | ⚠ ไม่มีบันทึกในไฟล์ผล | — | ไม่ใช้ (แทร็ก B) | 1 | 10s | `least_conn` | `nginx_c2.conf` |
-| c3 | 4 (GPU 0) + 4 (GPU 1) | 8 | ⚠ ไม่มีบันทึกในไฟล์ผล | — | ไม่ใช้ (แทร็ก B) | 1 | 10s | `least_conn` | `nginx.conf` |
+| c1 | 1 (GPU 0) | 1 | 1 | 5 ms | ไม่ใช้ (แทร็ก B) | 1 | 10s | `least_conn` | `nginx_c1.conf` |
+| c2 | 1 (GPU 0) | 1 | 32 | 5 ms | ไม่ใช้ (แทร็ก B) | 1 | 10s | `least_conn` | `nginx_c2.conf` |
+| c3 | 4 (GPU 0) + 4 (GPU 1) | 8 | 32 | 5 ms | ไม่ใช้ (แทร็ก B) | 1 | 10s | `least_conn` | `nginx.conf` |
 
 จำนวน process · `max_fails` · `fail_timeout` อ่านจากสำเนา NGINX ที่ระบบบันทึกไว้ใน `results/serving/` (ไม่ใช่ค่าที่พิมพ์ในเอกสาร) · `MAX_BATCH` อ่านจาก `results/serving/serving-config.json` ถ้ามี (รูปแบบ `{"c2": {"max_batch": …, "batch_wait_ms": …}, …}` · เป็นผลของ `cluster.sh up-*`)
-
-> ⚠ ไม่พบ `MAX_BATCH` ของ c2/c3 ในไฟล์ผล · ไม่เดาค่า · ให้เก็บผลของ `cluster.sh up-c2` / `up-c3` ลง `serving-config.json` แล้วรันสคริปต์ใหม่
 
 ## 4. Failover (แบบที่ 3)
 
